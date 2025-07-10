@@ -79,7 +79,7 @@
             "value": "Native"
           },
           "C_NUM_OF_PROBES": {
-            "value": "20"
+            "value": "22"
           },
           "C_PROBE0_WIDTH": {
             "value": "16"
@@ -108,6 +108,21 @@
           "C_PROBE19_WIDTH": {
             "value": "16"
           },
+          "C_PROBE20_WIDTH": {
+            "value": "16"
+          },
+          "C_PROBE21_WIDTH": {
+            "value": "16"
+          },
+          "C_PROBE23_WIDTH": {
+            "value": "1"
+          },
+          "C_PROBE24_WIDTH": {
+            "value": "1"
+          },
+          "C_PROBE25_WIDTH": {
+            "value": "1"
+          },
           "C_PROBE2_WIDTH": {
             "value": "3"
           },
@@ -128,8 +143,8 @@
       "axi_core_0": {
         "vlnv": "xilinx.com:module_ref:axi_core:1.0",
         "ip_revision": "1",
-        "xci_name": "design_1_axi_core_0_0",
-        "xci_path": "ip/design_1_axi_core_0_0/design_1_axi_core_0_0.xci",
+        "xci_name": "design_1_axi_core_0_2",
+        "xci_path": "ip/design_1_axi_core_0_2/design_1_axi_core_0_2.xci",
         "inst_hier_path": "axi_core_0",
         "reference_info": {
           "ref_type": "hdl",
@@ -445,6 +460,16 @@
             "direction": "O",
             "left": "15",
             "right": "0"
+          },
+          "p_inc": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "p_next_inc": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
           }
         },
         "addressing": {
@@ -539,10 +564,22 @@
           "ila_0/probe19"
         ]
       },
+      "axi_core_0_p_inc": {
+        "ports": [
+          "axi_core_0/p_inc",
+          "ila_0/probe20"
+        ]
+      },
       "axi_core_0_p_mem_ready": {
         "ports": [
           "axi_core_0/p_mem_ready",
           "ila_0/probe5"
+        ]
+      },
+      "axi_core_0_p_next_inc": {
+        "ports": [
+          "axi_core_0/p_next_inc",
+          "ila_0/probe21"
         ]
       },
       "axi_core_0_p_opcode": {

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Thu Jul 10 16:53:33 2025" VIVADOVERSION="2023.2">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Thu Jul 10 21:17:14 2025" VIVADOVERSION="2023.2">
 
   <SYSTEMINFO ARCH="artix7" BOARD="digilentinc.com:arty-a7-100:part0:1.1" DEVICE="7a100t" NAME="design_1" PACKAGE="csg324" SPEEDGRADE="-1"/>
 
@@ -42,7 +42,7 @@
         <PARAMETER NAME="READ_STAT_DATA" VALUE="&quot;111&quot;"/>
         <PARAMETER NAME="READ_STAT_DATA_Rx" VALUE="&quot;001&quot;"/>
         <PARAMETER NAME="TRANSMITTING" VALUE="&quot;101&quot;"/>
-        <PARAMETER NAME="Component_Name" VALUE="design_1_axi_core_0_0"/>
+        <PARAMETER NAME="Component_Name" VALUE="design_1_axi_core_0_2"/>
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
       </PARAMETERS>
       <PORTS>
@@ -146,6 +146,11 @@
             <CONNECTION INSTANCE="ila_0" PORT="probe19"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="O" LEFT="15" NAME="p_inc" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_0_p_inc">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ila_0" PORT="probe20"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="O" NAME="p_mem_ready" SIGIS="undef" SIGNAME="axi_core_0_p_mem_ready">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ila_0" PORT="probe5"/>
@@ -154,6 +159,11 @@
         <PORT DIR="O" LEFT="15" NAME="p_next_A" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_0_p_next_A">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ila_0" PORT="probe16"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="15" NAME="p_next_inc" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_0_p_next_inc">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ila_0" PORT="probe21"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="3" NAME="p_opcode" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_0_p_opcode">
@@ -707,7 +717,7 @@
         <PARAMETER NAME="C_MU_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_NEXT_SLAVE" VALUE="0"/>
         <PARAMETER NAME="C_NUM_MONITOR_SLOTS" VALUE="1"/>
-        <PARAMETER NAME="C_NUM_OF_PROBES" VALUE="20"/>
+        <PARAMETER NAME="C_NUM_OF_PROBES" VALUE="22"/>
         <PARAMETER NAME="C_PIPE_IFACE" VALUE="1"/>
         <PARAMETER NAME="C_PROBE0_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE0_TYPE" VALUE="0"/>
@@ -1149,7 +1159,7 @@
         <PARAMETER NAME="C_PROBE209_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_PROBE20_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE20_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_PROBE20_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="C_PROBE20_WIDTH" VALUE="16"/>
         <PARAMETER NAME="C_PROBE210_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE210_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_PROBE210_WIDTH" VALUE="1"/>
@@ -1182,7 +1192,7 @@
         <PARAMETER NAME="C_PROBE219_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_PROBE21_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE21_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_PROBE21_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="C_PROBE21_WIDTH" VALUE="16"/>
         <PARAMETER NAME="C_PROBE220_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE220_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_PROBE220_WIDTH" VALUE="1"/>
@@ -3918,6 +3928,16 @@
         <PORT DIR="I" LEFT="15" NAME="probe19" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_0_p_in_writeData">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_core_0" PORT="p_in_writeData"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="15" NAME="probe20" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_0_p_inc">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_core_0" PORT="p_inc"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="15" NAME="probe21" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_0_p_next_inc">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_core_0" PORT="p_next_inc"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>

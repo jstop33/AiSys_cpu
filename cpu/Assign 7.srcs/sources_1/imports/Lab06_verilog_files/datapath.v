@@ -56,7 +56,10 @@ module datapath #(parameter WORD_SIZE = 16)(
         output [WORD_SIZE-1:0] p_next_A,
         output [63:0] p_rf,
         output [5:0] p_in_addr,
-        output [15:0] p_in_writeData
+        output [15:0] p_in_writeData,
+        output [15:0] p_inc,
+        output [15:0] p_next_inc
+        
     );
     reg [WORD_SIZE-1:0] ALUOut;
     wire  ALU_Cout;
@@ -156,6 +159,9 @@ module datapath #(parameter WORD_SIZE = 16)(
     wire [WORD_SIZE-1:0] ALUOut_branch;
     
     reg r_output_valid;
+    
+    reg [15:0] inc;
+    reg [15:0] next_inc;
    
     assign out_i_data = 16'bz; // out_data�� ������
     assign out_d_data = EX_rt_data;  // out�� ���� �и�   
@@ -185,6 +191,8 @@ module datapath #(parameter WORD_SIZE = 16)(
     assign p_MEM_valid = MEM_valid;
     assign p_EX_rs_data = EX_rs_data;
     assign p_next_A = next_A;
+    assign p_inc = inc;
+    assign p_next_inc = next_inc;
     
     
     reg [WORD_SIZE-1:0] ALU_input1;
@@ -355,16 +363,19 @@ module datapath #(parameter WORD_SIZE = 16)(
             2'b00: begin 
                 next_r_num_inst = r_num_inst;
                 r_output_valid = 0;
+                next_inc = inc;
             end
             2'b01: begin 
                 next_r_num_inst = r_num_inst + 1;
                 r_output_port = 16'bx;
                 r_output_valid = 0;
+                next_inc = inc + 1;
             end
             2'b10: begin 
                 next_r_num_inst = r_num_inst + 1;
                 r_output_port = MEM_rs_data;
                 r_output_valid = 1; // added
+                next_inc = inc + 1;
             end       
         endcase 
     end 
@@ -468,6 +479,7 @@ module datapath #(parameter WORD_SIZE = 16)(
            end 
            // 
            r_num_inst <= next_r_num_inst;
+           inc <= next_inc;
        end    
     end
 endmodule

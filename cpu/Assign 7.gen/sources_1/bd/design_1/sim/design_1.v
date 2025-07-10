@@ -2,7 +2,7 @@
 //Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-//Date        : Thu Jul 10 16:53:32 2025
+//Date        : Thu Jul 10 21:17:14 2025
 //Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -49,7 +49,9 @@ module design_1
   wire axi_core_0_p_i_data_valid;
   wire [5:0]axi_core_0_p_in_addr;
   wire [15:0]axi_core_0_p_in_writeData;
+  wire [15:0]axi_core_0_p_inc;
   wire axi_core_0_p_mem_ready;
+  wire [15:0]axi_core_0_p_next_inc;
   wire [3:0]axi_core_0_p_opcode;
   wire [15:0]axi_core_0_p_output_port;
   wire axi_core_0_p_output_valid;
@@ -68,7 +70,7 @@ module design_1
   assign reset_0_1 = reset_0;
   assign rx_0_1 = rx_0;
   assign tx_0 = axi_uartlite_0_tx;
-  design_1_axi_core_0_0 axi_core_0
+  design_1_axi_core_0_2 axi_core_0
        (.araddr(axi_core_0_interface_aximm_ARADDR),
         .arready(axi_core_0_interface_aximm_ARREADY),
         .arvalid(axi_core_0_interface_aximm_ARVALID),
@@ -89,8 +91,10 @@ module design_1
         .p_i_data_valid(axi_core_0_p_i_data_valid),
         .p_in_addr(axi_core_0_p_in_addr),
         .p_in_writeData(axi_core_0_p_in_writeData),
+        .p_inc(axi_core_0_p_inc),
         .p_mem_ready(axi_core_0_p_mem_ready),
         .p_next_A(axi_core_0_p_A),
+        .p_next_inc(axi_core_0_p_next_inc),
         .p_opcode(axi_core_0_p_opcode),
         .p_output_port(axi_core_0_p_output_port),
         .p_output_valid(axi_core_0_p_output_valid),
@@ -146,6 +150,8 @@ module design_1
         .probe18(axi_core_0_p_in_addr),
         .probe19(axi_core_0_p_in_writeData),
         .probe2(axi_core_0_p_state),
+        .probe20(axi_core_0_p_inc),
+        .probe21(axi_core_0_p_next_inc),
         .probe3(axi_core_0_p_t_cpu_i_data),
         .probe4(axi_core_0_p_i_data_valid),
         .probe5(axi_core_0_p_mem_ready),

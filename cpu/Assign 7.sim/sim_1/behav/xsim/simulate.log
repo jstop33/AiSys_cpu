@@ -1,0 +1,3 @@
+Time resolution is 1 ps
+$finish called at time : 9016340 ns : File "/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sim_1/new/uart_mem_tb.v" Line 276
+INFO: xsimkernel Simulation Memory Usage: 114768 KB (Peak: 163644 KB), Simulation CPU Usage: 255060 ms

@@ -379,6 +379,42 @@
         <net name="design_1_i/axi_core_0_p_in_writeData[0]"/>
       </nets>
     </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq16&apos;hXXXX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe20[15:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_inc[15]"/>
+        <net name="design_1_i/axi_core_0_p_inc[14]"/>
+        <net name="design_1_i/axi_core_0_p_inc[13]"/>
+        <net name="design_1_i/axi_core_0_p_inc[12]"/>
+        <net name="design_1_i/axi_core_0_p_inc[11]"/>
+        <net name="design_1_i/axi_core_0_p_inc[10]"/>
+        <net name="design_1_i/axi_core_0_p_inc[9]"/>
+        <net name="design_1_i/axi_core_0_p_inc[8]"/>
+        <net name="design_1_i/axi_core_0_p_inc[7]"/>
+        <net name="design_1_i/axi_core_0_p_inc[6]"/>
+        <net name="design_1_i/axi_core_0_p_inc[5]"/>
+        <net name="design_1_i/axi_core_0_p_inc[4]"/>
+        <net name="design_1_i/axi_core_0_p_inc[3]"/>
+        <net name="design_1_i/axi_core_0_p_inc[2]"/>
+        <net name="design_1_i/axi_core_0_p_inc[1]"/>
+        <net name="design_1_i/axi_core_0_p_inc[0]"/>
+      </nets>
+    </probe>
     <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="CAPTURE_COMPARE_VALUE" value="eq1&apos;bX"/>
@@ -398,6 +434,42 @@
       </probeOptions>
       <nets>
         <net name="design_1_i/axi_core_0_p_mem_ready"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq16&apos;hXXXX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe21[15:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_next_inc[15]"/>
+        <net name="design_1_i/axi_core_0_p_next_inc[14]"/>
+        <net name="design_1_i/axi_core_0_p_next_inc[13]"/>
+        <net name="design_1_i/axi_core_0_p_next_inc[12]"/>
+        <net name="design_1_i/axi_core_0_p_next_inc[11]"/>
+        <net name="design_1_i/axi_core_0_p_next_inc[10]"/>
+        <net name="design_1_i/axi_core_0_p_next_inc[9]"/>
+        <net name="design_1_i/axi_core_0_p_next_inc[8]"/>
+        <net name="design_1_i/axi_core_0_p_next_inc[7]"/>
+        <net name="design_1_i/axi_core_0_p_next_inc[6]"/>
+        <net name="design_1_i/axi_core_0_p_next_inc[5]"/>
+        <net name="design_1_i/axi_core_0_p_next_inc[4]"/>
+        <net name="design_1_i/axi_core_0_p_next_inc[3]"/>
+        <net name="design_1_i/axi_core_0_p_next_inc[2]"/>
+        <net name="design_1_i/axi_core_0_p_next_inc[1]"/>
+        <net name="design_1_i/axi_core_0_p_next_inc[0]"/>
       </nets>
     </probe>
     <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">

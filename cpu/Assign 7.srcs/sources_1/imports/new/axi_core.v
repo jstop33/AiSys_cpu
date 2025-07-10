@@ -63,7 +63,9 @@ module axi_core (
     output [15:0] p_next_A,
     output [63:0] p_rf,
     output [5:0] p_in_addr,
-    output [15:0] p_in_writeData
+    output [15:0] p_in_writeData,
+    output [15:0] p_inc,
+    output [15:0] p_next_inc
         );
     
     
@@ -111,7 +113,7 @@ module axi_core (
     reg next_w_mem_data_valid;
     
 
-    cpu_top CPU(clk, !reset, output_port, output_valid, num_inst, w_mem_data, w_mem_data_valid, p_t_cpu_i_data, p_i_data_valid,p_mem_ready, p_fill, p_i_address, p_opcode,p_func_code,p_branch,p_MEM_valid, p_c_i_data_valid, p_EX_rs_data,p_next_A, p_rf,p_in_addr, p_in_writeData);
+    cpu_top CPU(clk, !reset, output_port, output_valid, num_inst, w_mem_data, w_mem_data_valid, p_t_cpu_i_data, p_i_data_valid,p_mem_ready, p_fill, p_i_address, p_opcode,p_func_code,p_branch,p_MEM_valid, p_c_i_data_valid, p_EX_rs_data,p_next_A, p_rf,p_in_addr, p_in_writeData, p_inc, p_next_inc);
     
     
     

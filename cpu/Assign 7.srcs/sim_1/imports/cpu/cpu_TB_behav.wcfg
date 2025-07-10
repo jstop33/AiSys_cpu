@@ -3,110 +3,116 @@
    <wave_state>
    </wave_state>
    <db_ref_list>
-      <db_ref path="cpu_io_TB_behav.wdb" id="1">
+      <db_ref path="uart_mem_tb_behav.wdb" id="1">
          <top_modules>
-            <top_module name="cpu_io_TB" />
             <top_module name="glbl" />
+            <top_module name="ipif_pkg" />
+            <top_module name="lib_pkg" />
+            <top_module name="uart_mem_tb" />
          </top_modules>
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="5.945250001 ms"></ZoomStartTime>
-      <ZoomEndTime time="10.645250002 ms"></ZoomEndTime>
-      <Cursor1Time time="6.728583334 ms"></Cursor1Time>
+      <ZoomStartTime time="216.143737111 ms"></ZoomStartTime>
+      <ZoomEndTime time="222.226390578 ms"></ZoomEndTime>
+      <Cursor1Time time="221.212615000 ms"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="166"></NameColumnWidth>
-      <ValueColumnWidth column_width="192"></ValueColumnWidth>
+      <ValueColumnWidth column_width="168"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="22" />
-   <wvobject fp_name="/cpu_io_TB/clk" type="logic">
+   <WVObjectSize size="23" />
+   <wvobject type="logic" fp_name="/uart_mem_tb/clk">
       <obj_property name="ElementShortName">clk</obj_property>
       <obj_property name="ObjectShortName">clk</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/reset_n" type="logic">
-      <obj_property name="ElementShortName">reset_n</obj_property>
-      <obj_property name="ObjectShortName">reset_n</obj_property>
+   <wvobject type="logic" fp_name="/uart_mem_tb/rst">
+      <obj_property name="ElementShortName">rst</obj_property>
+      <obj_property name="ObjectShortName">rst</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/dut/RsTx" type="logic">
-      <obj_property name="ElementShortName">RsTx</obj_property>
-      <obj_property name="ObjectShortName">RsTx</obj_property>
+   <wvobject type="logic" fp_name="/uart_mem_tb/uart_tx">
+      <obj_property name="ElementShortName">uart_tx</obj_property>
+      <obj_property name="ObjectShortName">uart_tx</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/dut/CPU/output_port" type="array">
-      <obj_property name="ElementShortName">output_port[15:0]</obj_property>
-      <obj_property name="ObjectShortName">output_port[15:0]</obj_property>
+   <wvobject type="logic" fp_name="/uart_mem_tb/uart_rx">
+      <obj_property name="ElementShortName">uart_rx</obj_property>
+      <obj_property name="ObjectShortName">uart_rx</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/dut/CPU/output_valid" type="logic">
-      <obj_property name="ElementShortName">output_valid</obj_property>
-      <obj_property name="ObjectShortName">output_valid</obj_property>
+   <wvobject type="other" fp_name="/uart_mem_tb/CLK_FREQ">
+      <obj_property name="ElementShortName">CLK_FREQ</obj_property>
+      <obj_property name="ObjectShortName">CLK_FREQ</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/dut/CPU/num_inst" type="array">
-      <obj_property name="ElementShortName">num_inst[15:0]</obj_property>
-      <obj_property name="ObjectShortName">num_inst[15:0]</obj_property>
-      <obj_property name="Radix">HEXRADIX</obj_property>
+   <wvobject type="array" fp_name="/uart_mem_tb/BIT_PERIOD">
+      <obj_property name="ElementShortName">BIT_PERIOD[31:0]</obj_property>
+      <obj_property name="ObjectShortName">BIT_PERIOD[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/dut/num_q" type="array">
-      <obj_property name="ElementShortName">num_q[7:0]</obj_property>
-      <obj_property name="ObjectShortName">num_q[7:0]</obj_property>
+   <wvobject type="array" fp_name="/uart_mem_tb/memory">
+      <obj_property name="ElementShortName">memory[0:255][15:0]</obj_property>
+      <obj_property name="ObjectShortName">memory[0:255][15:0]</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/dut/next_num_q" type="array">
-      <obj_property name="ElementShortName">next_num_q[7:0]</obj_property>
-      <obj_property name="ObjectShortName">next_num_q[7:0]</obj_property>
+   <wvobject type="array" fp_name="/uart_mem_tb/i">
+      <obj_property name="ElementShortName">i[31:0]</obj_property>
+      <obj_property name="ObjectShortName">i[31:0]</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/dut/CPU/output_valid" type="logic">
-      <obj_property name="ElementShortName">output_valid</obj_property>
-      <obj_property name="ObjectShortName">output_valid</obj_property>
+   <wvobject type="array" fp_name="/uart_mem_tb/dut/design_1_i/axi_core_0/inst/CPU/NUUT/fill">
+      <obj_property name="ElementShortName">fill[15:0]</obj_property>
+      <obj_property name="ObjectShortName">fill[15:0]</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/dut/rx_valid" type="logic">
-      <obj_property name="ElementShortName">rx_valid</obj_property>
-      <obj_property name="ObjectShortName">rx_valid</obj_property>
+   <wvobject type="array" fp_name="/uart_mem_tb/dut/design_1_i/axi_core_0/inst/CPU/NUUT/w_mem_data">
+      <obj_property name="ElementShortName">w_mem_data[15:0]</obj_property>
+      <obj_property name="ObjectShortName">w_mem_data[15:0]</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/dut/RsTx" type="logic">
-      <obj_property name="ElementShortName">RsTx</obj_property>
-      <obj_property name="ObjectShortName">RsTx</obj_property>
+   <wvobject type="logic" fp_name="/uart_mem_tb/dut/design_1_i/axi_core_0/inst/CPU/NUUT/w_mem_data_valid">
+      <obj_property name="ElementShortName">w_mem_data_valid</obj_property>
+      <obj_property name="ObjectShortName">w_mem_data_valid</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/dut/data_reg" type="array">
-      <obj_property name="ElementShortName">data_reg[51:0][15:0]</obj_property>
-      <obj_property name="ObjectShortName">data_reg[51:0][15:0]</obj_property>
+   <wvobject type="array" fp_name="/uart_mem_tb/dut/design_1_i/axi_core_0/inst/state">
+      <obj_property name="ElementShortName">state[2:0]</obj_property>
+      <obj_property name="ObjectShortName">state[2:0]</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/dut/tx_valid" type="logic">
-      <obj_property name="ElementShortName">tx_valid</obj_property>
-      <obj_property name="ObjectShortName">tx_valid</obj_property>
+   <wvobject type="array" fp_name="/uart_mem_tb/dut/design_1_i/axi_core_0/inst/w_mem_data">
+      <obj_property name="ElementShortName">w_mem_data[15:0]</obj_property>
+      <obj_property name="ObjectShortName">w_mem_data[15:0]</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/dut/tx_counter" type="array">
-      <obj_property name="ElementShortName">tx_counter[1:0]</obj_property>
-      <obj_property name="ObjectShortName">tx_counter[1:0]</obj_property>
+   <wvobject type="logic" fp_name="/uart_mem_tb/dut/design_1_i/axi_core_0/inst/w_mem_data_valid">
+      <obj_property name="ElementShortName">w_mem_data_valid</obj_property>
+      <obj_property name="ObjectShortName">w_mem_data_valid</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/dut/tx_ready" type="logic">
-      <obj_property name="ElementShortName">tx_ready</obj_property>
-      <obj_property name="ObjectShortName">tx_ready</obj_property>
+   <wvobject type="array" fp_name="/uart_mem_tb/dut/design_1_i/axi_core_0/inst/CPU/NUUT/memory">
+      <obj_property name="ElementShortName">memory[0:255][15:0]</obj_property>
+      <obj_property name="ObjectShortName">memory[0:255][15:0]</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/dut/UART_T/state" type="array">
-      <obj_property name="ElementShortName">state[1:0]</obj_property>
-      <obj_property name="ObjectShortName">state[1:0]</obj_property>
+   <wvobject type="array" fp_name="/uart_mem_tb/dut/design_1_i/axi_uartlite_0/s_axi_rdata">
+      <obj_property name="ElementShortName">s_axi_rdata[31:0]</obj_property>
+      <obj_property name="ObjectShortName">s_axi_rdata[31:0]</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/dut/UART_T/counter_data" type="array">
-      <obj_property name="ElementShortName">counter_data[3:0]</obj_property>
-      <obj_property name="ObjectShortName">counter_data[3:0]</obj_property>
+   <wvobject type="array" fp_name="/uart_mem_tb/dut/design_1_i/axi_core_0/p_fill">
+      <obj_property name="ElementShortName">p_fill[15:0]</obj_property>
+      <obj_property name="ObjectShortName">p_fill[15:0]</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/dut/UART_T/data_to_xmit" type="array">
-      <obj_property name="ElementShortName">data_to_xmit[7:0]</obj_property>
-      <obj_property name="ObjectShortName">data_to_xmit[7:0]</obj_property>
+   <wvobject type="logic" fp_name="/uart_mem_tb/dut/design_1_i/axi_core_0/p_mem_ready">
+      <obj_property name="ElementShortName">p_mem_ready</obj_property>
+      <obj_property name="ObjectShortName">p_mem_ready</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/dut/UART_T/data_reg" type="array">
-      <obj_property name="ElementShortName">data_reg[7:0]</obj_property>
-      <obj_property name="ObjectShortName">data_reg[7:0]</obj_property>
+   <wvobject type="logic" fp_name="/uart_mem_tb/dut/design_1_i/axi_core_0/p_i_data_valid">
+      <obj_property name="ElementShortName">p_i_data_valid</obj_property>
+      <obj_property name="ObjectShortName">p_i_data_valid</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/dut/CPU/UUT/is_halted" type="logic">
-      <obj_property name="ElementShortName">is_halted</obj_property>
-      <obj_property name="ObjectShortName">is_halted</obj_property>
+   <wvobject type="array" fp_name="/uart_mem_tb/dut/design_1_i/axi_core_0/p_t_cpu_i_data">
+      <obj_property name="ElementShortName">p_t_cpu_i_data[63:0]</obj_property>
+      <obj_property name="ObjectShortName">p_t_cpu_i_data[63:0]</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/i_address" type="array">
-      <obj_property name="ElementShortName">i_address[15:0]</obj_property>
-      <obj_property name="ObjectShortName">i_address[15:0]</obj_property>
+   <wvobject type="array" fp_name="/uart_mem_tb/dut/design_1_i/axi_core_0/p_state">
+      <obj_property name="ElementShortName">p_state[2:0]</obj_property>
+      <obj_property name="ObjectShortName">p_state[2:0]</obj_property>
    </wvobject>
-   <wvobject fp_name="/cpu_io_TB/dut/CPU/UUT/DP/pc" type="array">
-      <obj_property name="ElementShortName">pc[15:0]</obj_property>
-      <obj_property name="ObjectShortName">pc[15:0]</obj_property>
+   <wvobject type="logic" fp_name="/uart_mem_tb/dut/design_1_i/axi_core_0/p_w_mem_data_valid">
+      <obj_property name="ElementShortName">p_w_mem_data_valid</obj_property>
+      <obj_property name="ObjectShortName">p_w_mem_data_valid</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/uart_mem_tb/dut/design_1_i/axi_core_0/p_w_mem_data">
+      <obj_property name="ElementShortName">p_w_mem_data[15:0]</obj_property>
+      <obj_property name="ObjectShortName">p_w_mem_data[15:0]</obj_property>
    </wvobject>
 </wave_config>

@@ -5,14 +5,773 @@
 <!-- Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.        -->
 
 <hwsession version="1" minor="2">
-  <device name="xc7a100t_0" gui_info=""/>
+  <device name="xc7a100t_0" gui_info="dashboard1=hw_ila_1[xc7a100t_0/hw_ila_1/Settings=ILA_SETTINGS_1;xc7a100t_0/hw_ila_1/Trigger Setup=ILA_TRIGGER_1;xc7a100t_0/hw_ila_1/Capture Setup=ILA_CAPTURE_1;xc7a100t_0/hw_ila_1/Status=ILA_STATUS_1;xc7a100t_0/hw_ila_1/Waveform=ILA_WAVE_1;],dashboard2=dashboard_1[xc7a100t_0/hw_ila_1/Settings=ILA_SETTINGS_1;xc7a100t_0/hw_ila_1/Trigger Setup=ILA_TRIGGER_1;xc7a100t_0/hw_ila_1/Capture Setup=ILA_CAPTURE_1;xc7a100t_0/hw_ila_1/Status=ILA_STATUS_1;]"/>
   <ObjectList object_type="hw_device" gui_info="">
     <Object name="xc7a100t_0" gui_info="">
-      <Properties Property="FULL_PROBES.FILE" value=""/>
-      <Properties Property="PROBES.FILE" value=""/>
-      <Properties Property="PROGRAM.HW_BITSTREAM" value="C:/Users/jungu/Desktop/AiSys/logiclabs/logiclabs.runs/impl_1/OT_top.bit"/>
+      <Properties Property="FULL_PROBES.FILE" value="$_project_name_.runs/impl_1/design_1_wrapper.ltx"/>
+      <Properties Property="PROBES.FILE" value="$_project_name_.runs/impl_1/design_1_wrapper.ltx"/>
+      <Properties Property="PROGRAM.HW_BITSTREAM" value="$_project_name_.runs/impl_1/design_1_wrapper.bit"/>
       <Properties Property="SLR.COUNT" value="1"/>
     </Object>
   </ObjectList>
-  <probeset name="hw project" active="false"/>
+  <ObjectList object_type="hw_ila" gui_info="">
+    <Object name="" gui_info="">
+      <Properties Property="CONTROL.TRIGGER_CONDITION" value="AND"/>
+      <Properties Property="CORE_REFRESH_RATE_MS" value="500"/>
+    </Object>
+    <Object name="design_1_i/ila_0" gui_info="">
+      <Properties Property="CONTROL.CAPTURE_MODE" value="BASIC"/>
+      <Properties Property="CONTROL.DATA_DEPTH" value="64"/>
+      <Properties Property="CONTROL.TRIGGER_CONDITION" value="AND"/>
+      <Properties Property="CONTROL.TRIGGER_MODE" value="BASIC_ONLY"/>
+      <Properties Property="CONTROL.TRIGGER_POSITION" value="30"/>
+      <Properties Property="CONTROL.WINDOW_COUNT" value="16"/>
+      <Properties Property="CORE_REFRESH_RATE_MS" value="500"/>
+    </Object>
+  </ObjectList>
+  <ObjectList object_type="hw_probe" gui_info="">
+    <Object name="design_1_i/axi_core_0_p_i_data_valid" gui_info=""/>
+    <Object name="design_1_i/axi_core_0_p_mem_ready" gui_info=""/>
+    <Object name="design_1_i/axi_core_0_p_num_of_read[15:0]" gui_info=""/>
+    <Object name="design_1_i/axi_core_0_p_output_valid" gui_info="Trigger Setup=0"/>
+    <Object name="design_1_i/axi_core_0_p_state[2:0]" gui_info=""/>
+    <Object name="design_1_i/axi_core_0_p_w_mem_data_valid" gui_info=""/>
+  </ObjectList>
+  <ObjectList object_type="hw_sysmon" gui_info="">
+    <Object name="XADC" gui_info="dashboard_1=[TEMPERATURE=-65281;SCAN_RATE=1000;TRACK_TIME=1;]"/>
+  </ObjectList>
+  <probeset name="hw project" active="false">
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq1&apos;bX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe8[0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_output_valid"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq16&apos;hXXXX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe16[15:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_A[15]"/>
+        <net name="design_1_i/axi_core_0_p_A[14]"/>
+        <net name="design_1_i/axi_core_0_p_A[13]"/>
+        <net name="design_1_i/axi_core_0_p_A[12]"/>
+        <net name="design_1_i/axi_core_0_p_A[11]"/>
+        <net name="design_1_i/axi_core_0_p_A[10]"/>
+        <net name="design_1_i/axi_core_0_p_A[9]"/>
+        <net name="design_1_i/axi_core_0_p_A[8]"/>
+        <net name="design_1_i/axi_core_0_p_A[7]"/>
+        <net name="design_1_i/axi_core_0_p_A[6]"/>
+        <net name="design_1_i/axi_core_0_p_A[5]"/>
+        <net name="design_1_i/axi_core_0_p_A[4]"/>
+        <net name="design_1_i/axi_core_0_p_A[3]"/>
+        <net name="design_1_i/axi_core_0_p_A[2]"/>
+        <net name="design_1_i/axi_core_0_p_A[1]"/>
+        <net name="design_1_i/axi_core_0_p_A[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq16&apos;hXXXX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe15[15:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_MEM_rs_data[15]"/>
+        <net name="design_1_i/axi_core_0_p_MEM_rs_data[14]"/>
+        <net name="design_1_i/axi_core_0_p_MEM_rs_data[13]"/>
+        <net name="design_1_i/axi_core_0_p_MEM_rs_data[12]"/>
+        <net name="design_1_i/axi_core_0_p_MEM_rs_data[11]"/>
+        <net name="design_1_i/axi_core_0_p_MEM_rs_data[10]"/>
+        <net name="design_1_i/axi_core_0_p_MEM_rs_data[9]"/>
+        <net name="design_1_i/axi_core_0_p_MEM_rs_data[8]"/>
+        <net name="design_1_i/axi_core_0_p_MEM_rs_data[7]"/>
+        <net name="design_1_i/axi_core_0_p_MEM_rs_data[6]"/>
+        <net name="design_1_i/axi_core_0_p_MEM_rs_data[5]"/>
+        <net name="design_1_i/axi_core_0_p_MEM_rs_data[4]"/>
+        <net name="design_1_i/axi_core_0_p_MEM_rs_data[3]"/>
+        <net name="design_1_i/axi_core_0_p_MEM_rs_data[2]"/>
+        <net name="design_1_i/axi_core_0_p_MEM_rs_data[1]"/>
+        <net name="design_1_i/axi_core_0_p_MEM_rs_data[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq2&apos;hX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq2&apos;hX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe13[1:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq2&apos;hX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_MEM_valid[1]"/>
+        <net name="design_1_i/axi_core_0_p_MEM_valid[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq1&apos;bX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe12[0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_branch"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq1&apos;bX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe14[0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_c_i_data_valid"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq16&apos;hXXXX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe6[15:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_fill[15]"/>
+        <net name="design_1_i/axi_core_0_p_fill[14]"/>
+        <net name="design_1_i/axi_core_0_p_fill[13]"/>
+        <net name="design_1_i/axi_core_0_p_fill[12]"/>
+        <net name="design_1_i/axi_core_0_p_fill[11]"/>
+        <net name="design_1_i/axi_core_0_p_fill[10]"/>
+        <net name="design_1_i/axi_core_0_p_fill[9]"/>
+        <net name="design_1_i/axi_core_0_p_fill[8]"/>
+        <net name="design_1_i/axi_core_0_p_fill[7]"/>
+        <net name="design_1_i/axi_core_0_p_fill[6]"/>
+        <net name="design_1_i/axi_core_0_p_fill[5]"/>
+        <net name="design_1_i/axi_core_0_p_fill[4]"/>
+        <net name="design_1_i/axi_core_0_p_fill[3]"/>
+        <net name="design_1_i/axi_core_0_p_fill[2]"/>
+        <net name="design_1_i/axi_core_0_p_fill[1]"/>
+        <net name="design_1_i/axi_core_0_p_fill[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq6&apos;hXX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq6&apos;hXX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe11[5:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq6&apos;hXX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_func_code[5]"/>
+        <net name="design_1_i/axi_core_0_p_func_code[4]"/>
+        <net name="design_1_i/axi_core_0_p_func_code[3]"/>
+        <net name="design_1_i/axi_core_0_p_func_code[2]"/>
+        <net name="design_1_i/axi_core_0_p_func_code[1]"/>
+        <net name="design_1_i/axi_core_0_p_func_code[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq16&apos;hXXXX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe7[15:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_i_address[15]"/>
+        <net name="design_1_i/axi_core_0_p_i_address[14]"/>
+        <net name="design_1_i/axi_core_0_p_i_address[13]"/>
+        <net name="design_1_i/axi_core_0_p_i_address[12]"/>
+        <net name="design_1_i/axi_core_0_p_i_address[11]"/>
+        <net name="design_1_i/axi_core_0_p_i_address[10]"/>
+        <net name="design_1_i/axi_core_0_p_i_address[9]"/>
+        <net name="design_1_i/axi_core_0_p_i_address[8]"/>
+        <net name="design_1_i/axi_core_0_p_i_address[7]"/>
+        <net name="design_1_i/axi_core_0_p_i_address[6]"/>
+        <net name="design_1_i/axi_core_0_p_i_address[5]"/>
+        <net name="design_1_i/axi_core_0_p_i_address[4]"/>
+        <net name="design_1_i/axi_core_0_p_i_address[3]"/>
+        <net name="design_1_i/axi_core_0_p_i_address[2]"/>
+        <net name="design_1_i/axi_core_0_p_i_address[1]"/>
+        <net name="design_1_i/axi_core_0_p_i_address[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq1&apos;bX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe4[0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_i_data_valid"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq6&apos;hXX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq6&apos;hXX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="BINARY"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe18[5:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq6&apos;hXX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_in_addr[5]"/>
+        <net name="design_1_i/axi_core_0_p_in_addr[4]"/>
+        <net name="design_1_i/axi_core_0_p_in_addr[3]"/>
+        <net name="design_1_i/axi_core_0_p_in_addr[2]"/>
+        <net name="design_1_i/axi_core_0_p_in_addr[1]"/>
+        <net name="design_1_i/axi_core_0_p_in_addr[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq16&apos;hXXXX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe19[15:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_in_writeData[15]"/>
+        <net name="design_1_i/axi_core_0_p_in_writeData[14]"/>
+        <net name="design_1_i/axi_core_0_p_in_writeData[13]"/>
+        <net name="design_1_i/axi_core_0_p_in_writeData[12]"/>
+        <net name="design_1_i/axi_core_0_p_in_writeData[11]"/>
+        <net name="design_1_i/axi_core_0_p_in_writeData[10]"/>
+        <net name="design_1_i/axi_core_0_p_in_writeData[9]"/>
+        <net name="design_1_i/axi_core_0_p_in_writeData[8]"/>
+        <net name="design_1_i/axi_core_0_p_in_writeData[7]"/>
+        <net name="design_1_i/axi_core_0_p_in_writeData[6]"/>
+        <net name="design_1_i/axi_core_0_p_in_writeData[5]"/>
+        <net name="design_1_i/axi_core_0_p_in_writeData[4]"/>
+        <net name="design_1_i/axi_core_0_p_in_writeData[3]"/>
+        <net name="design_1_i/axi_core_0_p_in_writeData[2]"/>
+        <net name="design_1_i/axi_core_0_p_in_writeData[1]"/>
+        <net name="design_1_i/axi_core_0_p_in_writeData[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq1&apos;bX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe5[0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_mem_ready"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq16&apos;hXXXX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe0[15:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_num_of_read[15]"/>
+        <net name="design_1_i/axi_core_0_p_num_of_read[14]"/>
+        <net name="design_1_i/axi_core_0_p_num_of_read[13]"/>
+        <net name="design_1_i/axi_core_0_p_num_of_read[12]"/>
+        <net name="design_1_i/axi_core_0_p_num_of_read[11]"/>
+        <net name="design_1_i/axi_core_0_p_num_of_read[10]"/>
+        <net name="design_1_i/axi_core_0_p_num_of_read[9]"/>
+        <net name="design_1_i/axi_core_0_p_num_of_read[8]"/>
+        <net name="design_1_i/axi_core_0_p_num_of_read[7]"/>
+        <net name="design_1_i/axi_core_0_p_num_of_read[6]"/>
+        <net name="design_1_i/axi_core_0_p_num_of_read[5]"/>
+        <net name="design_1_i/axi_core_0_p_num_of_read[4]"/>
+        <net name="design_1_i/axi_core_0_p_num_of_read[3]"/>
+        <net name="design_1_i/axi_core_0_p_num_of_read[2]"/>
+        <net name="design_1_i/axi_core_0_p_num_of_read[1]"/>
+        <net name="design_1_i/axi_core_0_p_num_of_read[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq4&apos;hX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq4&apos;hX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe10[3:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq4&apos;hX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_opcode[3]"/>
+        <net name="design_1_i/axi_core_0_p_opcode[2]"/>
+        <net name="design_1_i/axi_core_0_p_opcode[1]"/>
+        <net name="design_1_i/axi_core_0_p_opcode[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq16&apos;hXXXX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe9[15:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_output_port[15]"/>
+        <net name="design_1_i/axi_core_0_p_output_port[14]"/>
+        <net name="design_1_i/axi_core_0_p_output_port[13]"/>
+        <net name="design_1_i/axi_core_0_p_output_port[12]"/>
+        <net name="design_1_i/axi_core_0_p_output_port[11]"/>
+        <net name="design_1_i/axi_core_0_p_output_port[10]"/>
+        <net name="design_1_i/axi_core_0_p_output_port[9]"/>
+        <net name="design_1_i/axi_core_0_p_output_port[8]"/>
+        <net name="design_1_i/axi_core_0_p_output_port[7]"/>
+        <net name="design_1_i/axi_core_0_p_output_port[6]"/>
+        <net name="design_1_i/axi_core_0_p_output_port[5]"/>
+        <net name="design_1_i/axi_core_0_p_output_port[4]"/>
+        <net name="design_1_i/axi_core_0_p_output_port[3]"/>
+        <net name="design_1_i/axi_core_0_p_output_port[2]"/>
+        <net name="design_1_i/axi_core_0_p_output_port[1]"/>
+        <net name="design_1_i/axi_core_0_p_output_port[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq1&apos;b1"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe8[0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq1&apos;b1"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_output_valid"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq64&apos;hXXXX_XXXX_XXXX_XXXX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq64&apos;hXXXX_XXXX_XXXX_XXXX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe17[63:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq64&apos;hXXXX_XXXX_XXXX_XXXX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_rf[63]"/>
+        <net name="design_1_i/axi_core_0_p_rf[62]"/>
+        <net name="design_1_i/axi_core_0_p_rf[61]"/>
+        <net name="design_1_i/axi_core_0_p_rf[60]"/>
+        <net name="design_1_i/axi_core_0_p_rf[59]"/>
+        <net name="design_1_i/axi_core_0_p_rf[58]"/>
+        <net name="design_1_i/axi_core_0_p_rf[57]"/>
+        <net name="design_1_i/axi_core_0_p_rf[56]"/>
+        <net name="design_1_i/axi_core_0_p_rf[55]"/>
+        <net name="design_1_i/axi_core_0_p_rf[54]"/>
+        <net name="design_1_i/axi_core_0_p_rf[53]"/>
+        <net name="design_1_i/axi_core_0_p_rf[52]"/>
+        <net name="design_1_i/axi_core_0_p_rf[51]"/>
+        <net name="design_1_i/axi_core_0_p_rf[50]"/>
+        <net name="design_1_i/axi_core_0_p_rf[49]"/>
+        <net name="design_1_i/axi_core_0_p_rf[48]"/>
+        <net name="design_1_i/axi_core_0_p_rf[47]"/>
+        <net name="design_1_i/axi_core_0_p_rf[46]"/>
+        <net name="design_1_i/axi_core_0_p_rf[45]"/>
+        <net name="design_1_i/axi_core_0_p_rf[44]"/>
+        <net name="design_1_i/axi_core_0_p_rf[43]"/>
+        <net name="design_1_i/axi_core_0_p_rf[42]"/>
+        <net name="design_1_i/axi_core_0_p_rf[41]"/>
+        <net name="design_1_i/axi_core_0_p_rf[40]"/>
+        <net name="design_1_i/axi_core_0_p_rf[39]"/>
+        <net name="design_1_i/axi_core_0_p_rf[38]"/>
+        <net name="design_1_i/axi_core_0_p_rf[37]"/>
+        <net name="design_1_i/axi_core_0_p_rf[36]"/>
+        <net name="design_1_i/axi_core_0_p_rf[35]"/>
+        <net name="design_1_i/axi_core_0_p_rf[34]"/>
+        <net name="design_1_i/axi_core_0_p_rf[33]"/>
+        <net name="design_1_i/axi_core_0_p_rf[32]"/>
+        <net name="design_1_i/axi_core_0_p_rf[31]"/>
+        <net name="design_1_i/axi_core_0_p_rf[30]"/>
+        <net name="design_1_i/axi_core_0_p_rf[29]"/>
+        <net name="design_1_i/axi_core_0_p_rf[28]"/>
+        <net name="design_1_i/axi_core_0_p_rf[27]"/>
+        <net name="design_1_i/axi_core_0_p_rf[26]"/>
+        <net name="design_1_i/axi_core_0_p_rf[25]"/>
+        <net name="design_1_i/axi_core_0_p_rf[24]"/>
+        <net name="design_1_i/axi_core_0_p_rf[23]"/>
+        <net name="design_1_i/axi_core_0_p_rf[22]"/>
+        <net name="design_1_i/axi_core_0_p_rf[21]"/>
+        <net name="design_1_i/axi_core_0_p_rf[20]"/>
+        <net name="design_1_i/axi_core_0_p_rf[19]"/>
+        <net name="design_1_i/axi_core_0_p_rf[18]"/>
+        <net name="design_1_i/axi_core_0_p_rf[17]"/>
+        <net name="design_1_i/axi_core_0_p_rf[16]"/>
+        <net name="design_1_i/axi_core_0_p_rf[15]"/>
+        <net name="design_1_i/axi_core_0_p_rf[14]"/>
+        <net name="design_1_i/axi_core_0_p_rf[13]"/>
+        <net name="design_1_i/axi_core_0_p_rf[12]"/>
+        <net name="design_1_i/axi_core_0_p_rf[11]"/>
+        <net name="design_1_i/axi_core_0_p_rf[10]"/>
+        <net name="design_1_i/axi_core_0_p_rf[9]"/>
+        <net name="design_1_i/axi_core_0_p_rf[8]"/>
+        <net name="design_1_i/axi_core_0_p_rf[7]"/>
+        <net name="design_1_i/axi_core_0_p_rf[6]"/>
+        <net name="design_1_i/axi_core_0_p_rf[5]"/>
+        <net name="design_1_i/axi_core_0_p_rf[4]"/>
+        <net name="design_1_i/axi_core_0_p_rf[3]"/>
+        <net name="design_1_i/axi_core_0_p_rf[2]"/>
+        <net name="design_1_i/axi_core_0_p_rf[1]"/>
+        <net name="design_1_i/axi_core_0_p_rf[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq3&apos;hX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq3&apos;hX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe2[2:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq3&apos;hX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+        <Option Id="ENUM.IDLE" value="eq3&apos;b100"/>
+        <Option Id="ENUM.INPUT_ADDR" value="eq3&apos;b010"/>
+        <Option Id="ENUM.INPUT_DATA" value="eq3&apos;b011"/>
+        <Option Id="ENUM.READ_STAT_ADDR" value="eq3&apos;b110"/>
+        <Option Id="ENUM.READ_STAT_ADDR_Rx" value="eq3&apos;b000"/>
+        <Option Id="ENUM.READ_STAT_DATA" value="eq3&apos;b111"/>
+        <Option Id="ENUM.READ_STAT_DATA_Rx" value="eq3&apos;b001"/>
+        <Option Id="ENUM.TRANSMITTING" value="eq3&apos;b101"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_state[2]"/>
+        <net name="design_1_i/axi_core_0_p_state[1]"/>
+        <net name="design_1_i/axi_core_0_p_state[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq64&apos;hXXXX_XXXX_XXXX_XXXX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq64&apos;hXXXX_XXXX_XXXX_XXXX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe3[63:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq64&apos;hXXXX_XXXX_XXXX_XXXX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[63]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[62]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[61]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[60]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[59]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[58]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[57]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[56]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[55]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[54]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[53]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[52]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[51]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[50]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[49]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[48]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[47]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[46]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[45]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[44]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[43]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[42]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[41]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[40]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[39]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[38]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[37]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[36]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[35]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[34]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[33]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[32]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[31]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[30]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[29]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[28]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[27]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[26]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[25]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[24]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[23]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[22]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[21]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[20]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[19]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[18]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[17]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[16]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[15]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[14]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[13]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[12]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[11]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[10]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[9]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[8]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[7]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[6]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[5]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[4]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[3]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[2]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[1]"/>
+        <net name="design_1_i/axi_core_0_p_t_cpu_i_data[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq16&apos;hXXXX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe0[15:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq16&apos;hXXXX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_w_mem_data[15]"/>
+        <net name="design_1_i/axi_core_0_p_w_mem_data[14]"/>
+        <net name="design_1_i/axi_core_0_p_w_mem_data[13]"/>
+        <net name="design_1_i/axi_core_0_p_w_mem_data[12]"/>
+        <net name="design_1_i/axi_core_0_p_w_mem_data[11]"/>
+        <net name="design_1_i/axi_core_0_p_w_mem_data[10]"/>
+        <net name="design_1_i/axi_core_0_p_w_mem_data[9]"/>
+        <net name="design_1_i/axi_core_0_p_w_mem_data[8]"/>
+        <net name="design_1_i/axi_core_0_p_w_mem_data[7]"/>
+        <net name="design_1_i/axi_core_0_p_w_mem_data[6]"/>
+        <net name="design_1_i/axi_core_0_p_w_mem_data[5]"/>
+        <net name="design_1_i/axi_core_0_p_w_mem_data[4]"/>
+        <net name="design_1_i/axi_core_0_p_w_mem_data[3]"/>
+        <net name="design_1_i/axi_core_0_p_w_mem_data[2]"/>
+        <net name="design_1_i/axi_core_0_p_w_mem_data[1]"/>
+        <net name="design_1_i/axi_core_0_p_w_mem_data[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq1&apos;bX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe1[0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="design_1_i/axi_core_0_p_w_mem_data_valid"/>
+      </nets>
+    </probe>
+  </probeset>
 </hwsession>

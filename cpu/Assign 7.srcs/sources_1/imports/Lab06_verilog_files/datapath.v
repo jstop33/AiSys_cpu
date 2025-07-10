@@ -50,8 +50,13 @@ module datapath #(parameter WORD_SIZE = 16)(
         input RegWrite,
         input d_MemWrite,
         input d_MemRead,
-        input isWWD
-               
+        input isWWD,
+        output [1:0] p_MEM_valid,
+        output [WORD_SIZE-1:0] p_EX_rs_data,
+        output [WORD_SIZE-1:0] p_next_A,
+        output [63:0] p_rf,
+        output [5:0] p_in_addr,
+        output [15:0] p_in_writeData
     );
     reg [WORD_SIZE-1:0] ALUOut;
     wire  ALU_Cout;
@@ -64,7 +69,7 @@ module datapath #(parameter WORD_SIZE = 16)(
     reg [WORD_SIZE-1:0] B;
     wire [WORD_SIZE-1:0] next_B;
     wire brCond;
-    wire [WORD_SIZE-1:0] ALU; // clock¿¡ ¸ÂÃç¼­¸¸ ALU¿¡¼­ ALUOutÀ¸·Î
+    wire [WORD_SIZE-1:0] ALU; // clockï¿½ï¿½ ï¿½ï¿½ï¿½ç¼­ï¿½ï¿½ ALUï¿½ï¿½ï¿½ï¿½ ALUOutï¿½ï¿½ï¿½ï¿½
     
 
     reg next_r_writeM;
@@ -120,7 +125,7 @@ module datapath #(parameter WORD_SIZE = 16)(
     reg  ID_RegWrite; // WB;
     reg  EX_RegWrite; 
     reg  MEM_RegWrite; 
-    // num_inst ÂÊ Á¶ÀÛ -> valid 00ÀÌ¸é flush³ª stall µÈ ¸í·É¾î, valid 01ÀÌ¸é validÇÑ ¸í·É¾î, valid 10 ÀÌ¸é isWWD
+    // num_inst ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ -> valid 00ï¿½Ì¸ï¿½ flushï¿½ï¿½ stall ï¿½ï¿½ ï¿½ï¿½É¾ï¿½, valid 01ï¿½Ì¸ï¿½ validï¿½ï¿½ ï¿½ï¿½É¾ï¿½, valid 10 ï¿½Ì¸ï¿½ isWWD
     reg  [1:0] IF_valid;
     reg  [1:0] ID_valid;
     reg  [1:0] EX_valid; 
@@ -152,11 +157,11 @@ module datapath #(parameter WORD_SIZE = 16)(
     
     reg r_output_valid;
    
-    assign out_i_data = 16'bz; // out_data·Î ³»º¸³¿
-    assign out_d_data = EX_rt_data;  // outÀº µû·Î ºÐ¸®   
+    assign out_i_data = 16'bz; // out_dataï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    assign out_d_data = EX_rt_data;  // outï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ð¸ï¿½   
     assign IR_Ready = r_IR_Ready;
     assign d_address = r_d_address;
-    assign i_address = r_i_address;
+    assign i_address = pc;
     assign num_inst = next_r_num_inst;
     assign output_port = r_output_port; 
     assign opcode = r_opcode;
@@ -176,6 +181,11 @@ module datapath #(parameter WORD_SIZE = 16)(
     assign rs = r_rs;
     assign rt = r_rt;
     assign output_valid = r_output_valid;
+    
+    assign p_MEM_valid = MEM_valid;
+    assign p_EX_rs_data = EX_rs_data;
+    assign p_next_A = next_A;
+    
     
     reg [WORD_SIZE-1:0] ALU_input1;
     reg [WORD_SIZE-1:0] ALU_input2;
@@ -204,8 +214,10 @@ module datapath #(parameter WORD_SIZE = 16)(
     reg [WORD_SIZE-1:0] in_writeData;
     reg [1:0] AS_WB_valid;
     reg [1:0] AS_WB_RegWrite;
+    assign p_in_addr = {in_addr3, in_addr2, in_addr1};
+    assign p_in_writeData = in_writeData;
     RF rf (
-        .write(in_RegWrite), // drop°ú ÇÔ²² ¾²ÀÓ
+        .write(in_RegWrite), // dropï¿½ï¿½ ï¿½Ô²ï¿½ ï¿½ï¿½ï¿½ï¿½
         .clk(clk),
         .reset_n(reset_n),
         .addr1(in_addr1),
@@ -213,18 +225,19 @@ module datapath #(parameter WORD_SIZE = 16)(
         .addr3(in_addr3),
         .data1(next_A),
         .data2(next_B),
-        .data3(in_writeData)
+        .data3(in_writeData),
+        .p_rf(p_rf)
     );
     always @(*) begin 
         r_i_ReadM = 1;
         r_i_WriteM = 0;
     end
-    always @(*) begin // ¸Þ¸ð¸® ÂÊ access
+    always @(*) begin // ï¿½Þ¸ï¿½ ï¿½ï¿½ access
             //r_d_address = ALUOut;       
             r_i_address = pc;
     end
-    // MDR ÂÊÀº ±×³É data ³Ö¾îÁÖ±â¸¸ ÇÏ¸é µÊ. 
-    always @(*) begin // ±×´ë·Î IR¿¡ ³Ö¾îÁÖ±â¸¸ ÇÏ¸é µÊ.  
+    // MDR ï¿½ï¿½ï¿½ï¿½ ï¿½×³ï¿½ data ï¿½Ö¾ï¿½ï¿½Ö±â¸¸ ï¿½Ï¸ï¿½ ï¿½ï¿½. 
+    always @(*) begin // ï¿½×´ï¿½ï¿½ IRï¿½ï¿½ ï¿½Ö¾ï¿½ï¿½Ö±â¸¸ ï¿½Ï¸ï¿½ ï¿½ï¿½.  
         next_IR = in_i_data; 
         next_IF_valid = 2'b01;
         if (IFflush) begin 
@@ -249,12 +262,12 @@ module datapath #(parameter WORD_SIZE = 16)(
         r_func_code = IR[5:0];
     end
     // ID
-    always @(*) begin // register ÂÊ Á¶ÀÛ
+    always @(*) begin // register ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
         in_addr1 = IR[11:10]; 
         in_addr2 = IR[9:8];
     end
-    // ID ´Ü°èÀÇ branch decode -> branch_alu°¡ ÀÚµ¿ ÆÇ´ÜÇÔ
-    // ID valid Ã³¸®
+    // ID ï¿½Ü°ï¿½ï¿½ï¿½ branch decode -> branch_aluï¿½ï¿½ ï¿½Úµï¿½ ï¿½Ç´ï¿½ï¿½ï¿½
+    // ID valid Ã³ï¿½ï¿½
     always @(*) begin 
         if(IF_valid == 2'b01 && isWWD) begin 
             next_ID_valid = 2'b10;
@@ -263,11 +276,11 @@ module datapath #(parameter WORD_SIZE = 16)(
             next_ID_valid = IF_valid;
         end
     end
-    // ID PCSource °è»ê
+    // ID PCSource ï¿½ï¿½ï¿½
     always @(*) begin 
         next_ID_immediate = {{8{IR[7]}},IR[7:0]};
     end
-    always @(*) begin // pcÂÊ Á¶ÀÛ -> nextPC¸¦ ÁØºñÇØ³õ°í drop -> ¿©±â drop ¿©ºÎ´Â mux¸¦ 
+    always @(*) begin // pcï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ -> nextPCï¿½ï¿½ ï¿½Øºï¿½ï¿½Ø³ï¿½ï¿½ï¿½ drop -> ï¿½ï¿½ï¿½ï¿½ drop ï¿½ï¿½ï¿½Î´ï¿½ muxï¿½ï¿½ 
         next_pc = next_IF_pc;
         case(PCSource) 
             2'b00: next_pc = next_IF_pc;
@@ -276,12 +289,12 @@ module datapath #(parameter WORD_SIZE = 16)(
             2'b11: next_pc = next_A; // $rs  
         endcase    
     end 
-    // control signal ÀúÀå
+    // control signal ï¿½ï¿½ï¿½ï¿½
     always @(*) begin 
        next_ID_RegWrite = RegWrite;
        next_ID_d_MemWrite = d_MemWrite;
     end 
-    // nextA, nextB´Â ¹Ù·Î register outputÀ¸·Î ¿¬°áÇØÀÖÀ½ -> clk¿¡ ¸ÂÃç¼­ A,B¿¡ ³ÖÀ¸¸é µÊ.
+    // nextA, nextBï¿½ï¿½ ï¿½Ù·ï¿½ register outputï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ -> clkï¿½ï¿½ ï¿½ï¿½ï¿½ç¼­ A,Bï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½.
     always @(*) begin // ALU Input 
         ALU_input1 = A;
         if(ID_ALUSrc) begin 
@@ -299,7 +312,7 @@ module datapath #(parameter WORD_SIZE = 16)(
             2'b10: next_EX_w_addr = 2'b10;
         endcase     
     end
-    // MEM ÂÊ
+    // MEM ï¿½ï¿½
     always @(*) begin 
         r_d_WriteM = EX_d_MemWrite;
         r_d_ReadM = EX_d_MemRead;
@@ -310,11 +323,11 @@ module datapath #(parameter WORD_SIZE = 16)(
             r_d_address = 16'bx;
         end 
         
-        // write data´Â ¾Õ¿¡¼­ Ã³¸®
+        // write dataï¿½ï¿½ ï¿½Õ¿ï¿½ï¿½ï¿½ Ã³ï¿½ï¿½
         next_MEM_ReadData = in_d_data;
         
     end
-    // WB ÂÊ
+    // WB ï¿½ï¿½
     always @(*) begin 
         in_RegWrite = (MEM_RegWrite && (MEM_valid != 2'b00));
         in_addr3 = MEM_w_addr;
@@ -335,12 +348,13 @@ module datapath #(parameter WORD_SIZE = 16)(
         r_rs = IR[11:10];
         r_rt = IR[9:8];
     end
-    // ³¡´Ü¿¡¼­ MEM_valid Ã³¸® -> WB_valid°°Àº °ÍÀÌ ¸¸µé¾îÁö¸é ÁÁÀ» µí. ±×·±µ¥ ¾ê´Â asychronousÇÏ°Ô ¹Þ¾Æ¾ßÇÔ
+    // ï¿½ï¿½ï¿½Ü¿ï¿½ï¿½ï¿½ MEM_valid Ã³ï¿½ï¿½ -> WB_validï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½. ï¿½×·ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ asychronousï¿½Ï°ï¿½ ï¿½Þ¾Æ¾ï¿½ï¿½ï¿½
 
     always @(*) begin 
         case(MEM_valid) 
             2'b00: begin 
                 next_r_num_inst = r_num_inst;
+                r_output_valid = 0;
             end
             2'b01: begin 
                 next_r_num_inst = r_num_inst + 1;
@@ -359,9 +373,7 @@ module datapath #(parameter WORD_SIZE = 16)(
     end
     always @(posedge clk) begin 
        if(!reset_n) begin
-            r_output_valid <= 0;
             pc <= 16'b0;
-            //IR <= 16'b0;
             ID_d_MemWrite <= 0; // MEM
             EX_d_MemWrite <= 0;
             ID_d_MemRead <= 0; // MEM

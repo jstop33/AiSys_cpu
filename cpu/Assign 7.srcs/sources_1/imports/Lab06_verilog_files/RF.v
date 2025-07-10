@@ -29,14 +29,18 @@ module RF(
     input[1:0] addr3,
     output[15:0] data1,
     output [15:0] data2,
-    input[15:0] data3
+    input[15:0] data3,
+    
+    output [63:0] p_rf
     );
     
     reg [15:0] r_data1;
     reg [15:0] r_data2;
     reg [15:0] rf [3:0];
-    assign data1 = r_data1;
-    assign data2 = r_data2;
+    assign data1 = rf[addr1];
+    assign data2 = rf[addr2];
+    assign p_rf = {rf[3],rf[2],rf[1],rf[0]};
+    /***
     always @(*) begin 
             case (addr1)
                 2'b00: r_data1 = rf[0];
@@ -51,14 +55,15 @@ module RF(
                 2'b11: r_data2 = rf[3];  
             endcase
     end
+    ***/
     always @(posedge clk) begin
         if (!reset_n) begin
-            //rf[0] <= 16'b0;
-            //rf[1] <= 16'b0;
-            //rf[2] <= 16'b0;
-            //rf[3] <= 16'b0;
-            r_data1 <= 16'b0;
-            r_data2 <= 16'b0;
+            rf[0] <= 16'b0;
+            rf[1] <= 16'b0;
+            rf[2] <= 16'b0;
+            rf[3] <= 16'b0;
+            //r_data1 <= 16'b0;
+            //r_data2 <= 16'b0;
         end
         else begin
             if (write) begin

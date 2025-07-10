@@ -1,0 +1,47 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"1.0",
+   "Default View_TopLeft":"-308,188",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.5.8 2022-09-21 7111 VDI=41 GEI=38 GUI=JA:10.0 TLS
+#  -string -flagsOSRD
+preplace port port-id_clk_0 -pg 1 -lvl 0 -x 0 -y 160 -defaultsOSRD
+preplace port port-id_reset_0 -pg 1 -lvl 0 -x 0 -y 440 -defaultsOSRD
+preplace port port-id_rx_0 -pg 1 -lvl 0 -x 0 -y 20 -defaultsOSRD
+preplace port port-id_tx_0 -pg 1 -lvl 3 -x 600 -y 120 -defaultsOSRD
+preplace inst ila_0 -pg 1 -lvl 2 -x 460 -y 440 -defaultsOSRD
+preplace inst axi_core_0 -pg 1 -lvl 1 -x 170 -y 430 -defaultsOSRD
+preplace inst axi_uartlite_0 -pg 1 -lvl 2 -x 460 -y 110 -defaultsOSRD
+preplace netloc axi_core_0_reset_n 1 1 1 330 130n
+preplace netloc clk_0_1 1 0 2 20 160 340
+preplace netloc reset_0_1 1 0 1 N 440
+preplace netloc rx_0_1 1 0 3 NJ 20 NJ 20 580
+preplace netloc axi_uartlite_0_tx 1 2 1 N 120
+preplace netloc axi_core_0_p_w_mem_data 1 1 1 N 260
+preplace netloc axi_core_0_p_w_mem_data_valid 1 1 1 N 280
+preplace netloc axi_core_0_p_state 1 1 1 N 300
+preplace netloc axi_core_0_p_t_cpu_i_data 1 1 1 N 320
+preplace netloc axi_core_0_p_i_data_valid 1 1 1 N 340
+preplace netloc axi_core_0_p_mem_ready 1 1 1 N 360
+preplace netloc axi_core_0_p_fill 1 1 1 N 380
+preplace netloc axi_core_0_p_i_address 1 1 1 N 400
+preplace netloc axi_core_0_p_output_valid 1 1 1 N 420
+preplace netloc axi_core_0_p_output_port 1 1 1 N 440
+preplace netloc axi_core_0_p_opcode 1 1 1 N 460
+preplace netloc axi_core_0_p_func_code 1 1 1 N 480
+preplace netloc axi_core_0_p_branch 1 1 1 N 500
+preplace netloc axi_core_0_p_MEM_valid 1 1 1 N 520
+preplace netloc axi_core_0_p_c_i_data_valid 1 1 1 N 540
+preplace netloc axi_core_0_p_MEM_rs_data 1 1 1 N 560
+preplace netloc axi_core_0_p_A 1 1 1 N 580
+preplace netloc axi_core_0_p_rf 1 1 1 N 600
+preplace netloc axi_core_0_p_in_addr 1 1 1 N 620
+preplace netloc axi_core_0_p_in_writeData 1 1 1 N 640
+preplace netloc axi_core_0_interface_aximm 1 1 1 320 90n
+levelinfo -pg 1 0 170 460 600
+pagesize -pg 1 -db -bbox -sgen -110 0 680 700
+"
+}
+{
+   "da_clkrst_cnt":"1"
+}

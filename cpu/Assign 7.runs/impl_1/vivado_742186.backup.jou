@@ -1,0 +1,14 @@
+#-----------------------------------------------------------
+# Vivado v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Thu Jul 10 16:57:21 2025
+# Process ID: 742186
+# Current directory: /home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1
+# Command line: vivado -log design_1_wrapper.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source design_1_wrapper.tcl -notrace
+# Log file: /home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.vdi
+# Journal file: /home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/vivado.jou
+# Running On: fpgatest, OS: Linux, CPU Frequency: 2500.000 MHz, CPU Physical cores: 14, Host memory: 16435 MB
+#-----------------------------------------------------------
+source design_1_wrapper.tcl -notrace

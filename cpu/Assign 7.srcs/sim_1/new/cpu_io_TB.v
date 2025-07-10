@@ -31,30 +31,20 @@ module cpu_io_TB(
 	reg reset_n;	// active-low RESET signal
 	reg clk;		// clock signal	
 	
-	// Instruction memory interface
-	wire i_readM;
-	wire i_writeM;
-	wire [`WORD_SIZE-1:0] i_address;
-	wire [4*`WORD_SIZE-1:0] f_cpu_i_data;		
-	wire [4*`WORD_SIZE-1:0] t_cpu_i_data;	
-	
-	// Data memory interface
-	wire d_readM;
-	wire d_writeM;
-	wire [`WORD_SIZE-1:0] d_address;
-	wire [4*`WORD_SIZE-1:0] f_cpu_d_data;
-	wire [4*`WORD_SIZE-1:0] t_cpu_d_data;
-    wire i_data_valid;
-    wire d_data_valid; 
-    
 	// for debuging purpose
 	wire [`WORD_SIZE-1:0] num_inst;		// number of instruction during execution
 	wire [`WORD_SIZE-1:0] output_port;	// this will be used for a "WWD" instruction
 	wire is_halted;				// set if the cpu is halted
 	wire output_valid;
-	wire RsTx;
+	wire rx_0;
 
-    cpu_io dut(clk, !reset_n, RsTx);
+    design_1_wrapper
+    dut 
+    
+   (clk,
+    !reset_n,
+    rx_0,
+    tx_0);
     //host_emulator HOST (clk, !reset_n, RsRx, RsTx, num_inst_in, num_inst);
     	// initialize inputs
 	initial begin

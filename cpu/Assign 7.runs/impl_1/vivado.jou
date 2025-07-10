@@ -1,14 +1,14 @@
 #-----------------------------------------------------------
 # Vivado v2023.2 (64-bit)
-# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+# SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
 # IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
 # SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
-# Start of session at: Thu Jun 26 09:55:28 2025
-# Process ID: 32228
-# Current directory: C:/Users/jungu/Desktop/AiSys/AiSys_cpu/cpu/Assign 7.runs/impl_1
-# Command line: vivado.exe -log cpu_io.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source cpu_io.tcl -notrace
-# Log file: C:/Users/jungu/Desktop/AiSys/AiSys_cpu/cpu/Assign 7.runs/impl_1/cpu_io.vdi
-# Journal file: C:/Users/jungu/Desktop/AiSys/AiSys_cpu/cpu/Assign 7.runs/impl_1\vivado.jou
-# Running On: BOOK-ELUD8M5EVV, OS: Windows, CPU Frequency: 2496 MHz, CPU Physical cores: 12, Host memory: 33968 MB
+# Start of session at: Thu Jul 10 16:58:48 2025
+# Process ID: 788586
+# Current directory: /home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1
+# Command line: vivado -log design_1_wrapper.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source design_1_wrapper.tcl -notrace
+# Log file: /home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.vdi
+# Journal file: /home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/vivado.jou
+# Running On: fpgatest, OS: Linux, CPU Frequency: 2500.000 MHz, CPU Physical cores: 14, Host memory: 16435 MB
 #-----------------------------------------------------------
-source cpu_io.tcl -notrace
+source design_1_wrapper.tcl -notrace

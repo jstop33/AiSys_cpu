@@ -78,7 +78,7 @@ module cache(
     reg [`WORD_SIZE - 1:0]  next_data_store [0:5];
     reg [`WORD_SIZE - 1:0]  next_addr_store [0:5];
     
-    reg block; // 00 block ¾øÀ½, 01Àº read Áß, 10 Àº write Áß 
+    reg block; // 00 block ï¿½ï¿½ï¿½ï¿½, 01ï¿½ï¿½ read ï¿½ï¿½, 10 ï¿½ï¿½ write ï¿½ï¿½ 
     reg next_block;
     
     reg [1:0] ls; // 0 -> load, 1 -> store, 2 -> idle 
@@ -104,7 +104,7 @@ module cache(
     assign t_cpu_data_valid = r_t_cpu_data_valid;
     
     
-    // ´©±¸ ±âÁØÀ¸·Î ÀÛ¾÷ÇÏ´À³Ä ¼¼ÆÃ
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Û¾ï¿½ï¿½Ï´ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     always @(*) begin 
         
         if (block == 0) begin 
@@ -124,7 +124,7 @@ module cache(
             end     
         end       
     end
-    // next_buffer Á¶ÀÛ
+    // next_buffer ï¿½ï¿½ï¿½ï¿½
 
     
     
@@ -138,7 +138,7 @@ module cache(
                 2'b11: r_cpu_data = data_line[4*`WORD_SIZE-1:3*`WORD_SIZE];                 
             endcase
     end 
-    // hit && miss Ãë±Þ (initial)
+    // hit && miss ï¿½ï¿½ï¿½ (initial)
     
     always @(*) begin 
         next_num_access = num_access;
@@ -226,7 +226,7 @@ module cache(
             end 
         end
         
-        // f_cpu_write Ç×»ó Ãë±Þ
+        // f_cpu_write ï¿½×»ï¿½ ï¿½ï¿½ï¿½
         if(f_cpu_Write == 1) begin 
                     next_data_store[next_num_q] = f_cpu_data;
                     next_addr_store[next_num_q] = f_cpu_address;                  
@@ -234,7 +234,7 @@ module cache(
 
         end
         
-        // read ¿Ã¶ó¿ÔÀ» ¶§ Ãë±Þ
+        // read ï¿½Ã¶ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½
         if (t_mem_Read) begin 
             if(mem_data_valid) begin 
                 next_data_bank = f_mem_data;
@@ -268,6 +268,8 @@ module cache(
             num_q <= 3'd0; 
             num_miss <= 16'd0;
             num_access <= 16'd0;
+            r_t_mem_Read <=  0;
+            r_t_mem_Write <= 0;
         end
         else begin 
                 num_access <= next_num_access;
@@ -275,7 +277,7 @@ module cache(
                 data_bank[idx] <= next_data_bank;
                 r_t_mem_Write <= next_t_mem_Write;
                 r_t_mem_Read <= next_t_mem_Read;
-                dirty[idx] <= next_dirty; // ÀÌ¹Ì ÀûÀ¸·¯ ³»·Á°¨ -> dirty°¡ ÇÊ¿ä¾øÀ½
+                dirty[idx] <= next_dirty; // ï¿½Ì¹ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ -> dirtyï¿½ï¿½ ï¿½Ê¿ï¿½ï¿½ï¿½ï¿½
                 tag_bank[idx] <= next_tag;
                 r_mem_data <= next_r_mem_data;
                 valid[idx] <= next_valid;   

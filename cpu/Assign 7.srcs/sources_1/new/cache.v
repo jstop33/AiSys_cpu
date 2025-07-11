@@ -66,19 +66,15 @@ module cache(
     reg [`WORD_SIZE - 1:0] r_t_mem_address;
     reg [`WORD_SIZE - 1:0] next_r_t_mem_address;
     reg next_valid;
-    reg r_f_cpu_Write = 0;
-    reg next_r_f_cpu_Write = 0;
     
     reg [2:0] num_q;
     reg [2:0] next_num_q;
     reg [`WORD_SIZE - 1:0] address;
     reg [`WORD_SIZE - 1:0] data;
-    reg [`WORD_SIZE - 1:0]  data_store [0:5];
-    reg [`WORD_SIZE - 1:0]  addr_store [0:5];
     reg [`WORD_SIZE - 1:0]  next_data_store [0:5];
     reg [`WORD_SIZE - 1:0]  next_addr_store [0:5];
     
-    reg block; // 00 block ����, 01�� read ��, 10 �� write �� 
+    reg block; 
     reg next_block;
     
     reg [1:0] ls; // 0 -> load, 1 -> store, 2 -> idle 
@@ -108,8 +104,6 @@ module cache(
     always @(*) begin 
         
         if (block == 0) begin 
-            address = 16'bx;
-            data = 16'bx;
             ls = 2'b10;
             if(num_q == 3'd0) begin 
                 if(f_cpu_Read) begin    
@@ -124,7 +118,6 @@ module cache(
             end     
         end       
     end
-    // next_buffer ����
 
     
     
@@ -192,14 +185,12 @@ module cache(
                     next_data_store[2] = data_store[3];
                     next_data_store[3] = data_store[4];
                     next_data_store[4] = data_store[5];
-                    next_data_store[5] = 16'bx;
                 
                     next_addr_store[0] = addr_store[1];
                     next_addr_store[1] = addr_store[2];
                     next_addr_store[2] = addr_store[3];
                     next_addr_store[3] = addr_store[4];
                     next_addr_store[4] = addr_store[5];
-                    next_addr_store[5] = 16'bx;
                 end 
                 
             end
@@ -271,7 +262,6 @@ module cache(
             dirty[2'b10] <= 12'b0;
             dirty[2'b11] <= 12'b0;  
             block <= 0;
-            next_block <= 0; 
             num_q <= 3'd0; 
             num_miss <= 16'd0;
             num_access <= 16'd0;
@@ -288,7 +278,6 @@ module cache(
                 tag_bank[idx] <= next_tag;
                 r_mem_data <= next_r_mem_data;
                 valid[idx] <= next_valid;   
-                r_f_cpu_Write <= next_r_f_cpu_Write;  
                 block <= next_block;
                 num_q <= next_num_q;
                 r_t_mem_address <= next_r_t_mem_address;

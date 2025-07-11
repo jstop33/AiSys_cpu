@@ -90,7 +90,6 @@ module cpu(
         DP (
         .clk(Clk),
         .reset_n (Reset_N),
-        .IR_Ready(IR_Ready),
         .num_inst(num_inst),
         .output_port (output_port),
         .output_valid (output_valid),

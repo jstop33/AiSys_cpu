@@ -3,9 +3,7 @@
 module datapath #(parameter WORD_SIZE = 16)(
         input clk,
         input reset_n,
-        //input inputReady,
-        
-        output [WORD_SIZE-1:0] address,
+
         output [WORD_SIZE-1:0] num_inst,
         output [WORD_SIZE-1:0]  output_port,
         output output_valid,
@@ -74,7 +72,6 @@ module datapath #(parameter WORD_SIZE = 16)(
     reg [WORD_SIZE-1:0] r_num_inst;
     reg [WORD_SIZE-1:0] r_output_port;
     reg [WORD_SIZE-1:0] next_r_output_port;
-    reg r_IR_Ready;
     reg next_r_IR_Ready;
     reg [3:0] r_opcode;
     reg [5:0] r_func_code;
@@ -144,7 +141,6 @@ module datapath #(parameter WORD_SIZE = 16)(
     
     reg [WORD_SIZE-1:0] MEM_ALUOut;
     
-    reg [WORD_SIZE-1:0] r_num_inst;
     reg [WORD_SIZE-1:0] next_r_num_inst;
     
     wire ALU_Cout_branch;
@@ -158,7 +154,6 @@ module datapath #(parameter WORD_SIZE = 16)(
    
     assign out_i_data = 16'bz; // out_data�� ������
     assign out_d_data = EX_rt_data;  // out�� ���� �и�   
-    assign IR_Ready = r_IR_Ready;
     assign d_address = r_d_address;
     assign i_address = pc;
     assign num_inst = next_r_num_inst;
@@ -182,6 +177,7 @@ module datapath #(parameter WORD_SIZE = 16)(
     assign output_valid = r_output_valid;
     
     assign p_next_A = next_A;
+    assign p_next_inc = next_inc;
     
     
     reg [WORD_SIZE-1:0] ALU_input1;
@@ -224,10 +220,6 @@ module datapath #(parameter WORD_SIZE = 16)(
         .data2(next_B),
         .data3(in_writeData)
     );
-    always @(*) begin 
-        r_i_ReadM = 1;
-        r_i_WriteM = 0;
-    end
     always @(*) begin // �޸� �� access
             //r_d_address = ALUOut;       
             r_i_address = pc;
@@ -237,11 +229,9 @@ module datapath #(parameter WORD_SIZE = 16)(
         next_IR = in_i_data; 
         next_IF_valid = 2'b01;
         if (IFflush) begin 
-            next_IR = 16'bx;
             next_IF_valid = 2'b00;
         end
         if(!i_data_valid) begin 
-            next_IR = 16'bx;
             next_IF_valid = 2'b00;
         end
     end
@@ -312,12 +302,9 @@ module datapath #(parameter WORD_SIZE = 16)(
     always @(*) begin 
         r_d_WriteM = EX_d_MemWrite;
         r_d_ReadM = EX_d_MemRead;
-        if (r_d_WriteM === 1 || r_d_ReadM === 1) begin 
+        if (r_d_WriteM == 1 || r_d_ReadM == 1) begin 
             r_d_address = ALUOut;
         end
-        else begin 
-            r_d_address = 16'bx;
-        end 
         
         // write data�� �տ��� ó��
         next_MEM_ReadData = in_d_data;
@@ -355,7 +342,6 @@ module datapath #(parameter WORD_SIZE = 16)(
             end
             2'b01: begin 
                 next_r_num_inst = r_num_inst + 1;
-                r_output_port = 16'bx;
                 r_output_valid = 0;
                 next_inc = inc + 1;
             end
@@ -398,7 +384,7 @@ module datapath #(parameter WORD_SIZE = 16)(
        end     
        else begin 
            // IF
-           if((d_ReadM !== 1 )|| (d_data_valid)) begin               
+           if((d_ReadM != 1 )|| (d_data_valid)) begin               
                if(!dataStall) begin
                    IF_valid <= next_IF_valid;
                    IR <= next_IR;

@@ -25,7 +25,7 @@ module cpu_top(
     input reset_n,
     output [`WORD_SIZE-1:0] output_port,
     output output_valid,
-    output num_inst,
+    output [`WORD_SIZE-1:0] num_inst,
     
     input [`WORD_SIZE -1: 0] w_mem_data,
     input w_mem_data_valid,

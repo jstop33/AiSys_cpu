@@ -19,8 +19,6 @@ output Cout
    assign bool = r_bool;
    assign C = r_C[15:0];
     always @(*) begin
-        r_bool = 1'bx;
-        r_C = 16'bx;
         r_Cout = 0;  
         case (OP)
         `OP_ADD : begin

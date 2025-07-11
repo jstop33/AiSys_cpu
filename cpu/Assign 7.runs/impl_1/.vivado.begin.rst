@@ -1,10 +1,10 @@
 <?xml version="1.0"?>
 <ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="629078" HostCore="20" HostMemory="16050648">
+    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="59956" HostCore="20" HostMemory="16050644">
     </Process>
 </ProcessHandle>
 <?xml version="1.0"?>
 <ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="673626" HostCore="20" HostMemory="16050648">
+    <Process Command="vivado" Owner="jstop33" Host="fpgatest" Pid="112895" HostCore="20" HostMemory="16050644">
     </Process>
 </ProcessHandle>

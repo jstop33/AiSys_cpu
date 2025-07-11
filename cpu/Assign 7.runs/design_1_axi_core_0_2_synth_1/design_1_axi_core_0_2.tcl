@@ -70,6 +70,12 @@ proc create_report { reportName command } {
   }
 }
 OPTRACE "design_1_axi_core_0_2_synth_1" START { ROLLUP_AUTO }
+set_param tcl.collectionResultDisplayLimit 0
+set_param chipscope.maxJobs 5
+set_param xicom.use_bs_reader 1
+set_param tcl.statsThreshold 360
+set_msg_config -id {Common 17-41} -limit 10000000
+set_msg_config -id {HDL-1065} -limit 10000
 set_param project.vivado.isBlockSynthRun true
 OPTRACE "Creating in-memory project" START { }
 set_param ips.modRefOverrideMrefDirPath {{/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.gen/sources_1/bd/mref}}

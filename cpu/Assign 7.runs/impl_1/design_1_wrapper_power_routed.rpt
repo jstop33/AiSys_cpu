@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-| Date             : Thu Jul 10 21:30:22 2025
+| Date             : Fri Jul 11 17:02:52 2025
 | Host             : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 | Command          : report_power -file design_1_wrapper_power_routed.rpt -pb design_1_wrapper_power_summary_routed.pb -rpx design_1_wrapper_power_routed.rpx
 | Design           : design_1_wrapper
@@ -30,14 +30,14 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.140        |
+| Total On-Chip Power (W)  | 0.153        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.042        |
+| Dynamic (W)              | 0.055        |
 | Device Static (W)        | 0.098        |
 | Effective TJA (C/W)      | 4.6          |
-| Max Ambient (C)          | 84.4         |
-| Junction Temperature (C) | 25.6         |
+| Max Ambient (C)          | 84.3         |
+| Junction Temperature (C) | 25.7         |
 | Confidence Level         | Low          |
 | Setting File             | ---          |
 | Simulation Activity File | ---          |
@@ -53,20 +53,20 @@ Table of Contents
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
 | Clocks                   |    <0.001 |        3 |       --- |             --- |
-| Slice Logic              |     0.019 |    29470 |       --- |             --- |
-|   LUT as Logic           |     0.017 |    14407 |     63400 |           22.72 |
-|   F7/F8 Muxes            |    <0.001 |     2468 |     63400 |            3.89 |
-|   Register               |    <0.001 |     9735 |    126800 |            7.68 |
-|   LUT as Shift Register  |    <0.001 |      426 |     19000 |            2.24 |
-|   CARRY4                 |    <0.001 |      128 |     15850 |            0.81 |
+| Slice Logic              |     0.024 |    42428 |       --- |             --- |
+|   LUT as Logic           |     0.023 |    21688 |     63400 |           34.21 |
+|   Register               |    <0.001 |    13256 |    126800 |           10.45 |
+|   F7/F8 Muxes            |    <0.001 |     2512 |     63400 |            3.96 |
+|   LUT as Shift Register  |    <0.001 |      754 |     19000 |            3.97 |
+|   CARRY4                 |    <0.001 |      205 |     15850 |            1.29 |
 |   LUT as Distributed RAM |    <0.001 |      176 |     19000 |            0.93 |
-|   BUFG                   |    <0.001 |        2 |        32 |            6.25 |
-|   Others                 |     0.000 |      525 |       --- |             --- |
-| Signals                  |     0.022 |    17070 |       --- |             --- |
-| Block RAM                |    <0.001 |      8.5 |       135 |            6.30 |
+|   BUFG                   |    <0.001 |        3 |        32 |            9.38 |
+|   Others                 |     0.000 |      916 |       --- |             --- |
+| Signals                  |     0.030 |    27610 |       --- |             --- |
+| Block RAM                |    <0.001 |       14 |       135 |           10.37 |
 | I/O                      |    <0.001 |        4 |       210 |            1.90 |
 | Static Power             |     0.098 |          |           |                 |
-| Total                    |     0.140 |          |           |                 |
+| Total                    |     0.153 |          |           |                 |
 +--------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -76,7 +76,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.057 |       0.042 |      0.015 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.071 |       0.055 |      0.015 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.018 |       0.000 |      0.018 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.004 |       0.000 |      0.004 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -85,7 +85,7 @@ Table of Contents
 | Vcco135   |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco12    |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vccaux_io |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
-| Vccbram   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccbram   |       1.000 |     0.001 |       0.000 |      0.001 |       NA    | Unspecified | NA         |
 | MGTAVcc   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | MGTAVtt   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vccadc    |       1.800 |     0.020 |       0.000 |      0.020 |       NA    | Unspecified | NA         |
@@ -145,13 +145,13 @@ Table of Contents
 +--------------------------+-----------+
 | Name                     | Power (W) |
 +--------------------------+-----------+
-| design_1_wrapper         |     0.042 |
+| design_1_wrapper         |     0.055 |
 |   dbg_hub                |     0.001 |
 |     inst                 |     0.001 |
 |       BSCANID.u_xsdbm_id |     0.001 |
-|   design_1_i             |     0.040 |
-|     axi_core_0           |     0.039 |
-|       inst               |     0.039 |
+|   design_1_i             |     0.053 |
+|     axi_core_0           |     0.052 |
+|       inst               |     0.052 |
 |     ila_0                |     0.001 |
 |       inst               |     0.001 |
 +--------------------------+-----------+

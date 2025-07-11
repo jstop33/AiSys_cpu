@@ -19,6 +19,7 @@
 // 
 //////////////////////////////////////////////////////////////////////////////////
 `define NUM_TEST 58
+`define WORD_SIZE 16
 
     
 module axi_core (
@@ -65,7 +66,12 @@ module axi_core (
     output [5:0] p_in_addr,
     output [15:0] p_in_writeData,
     output [15:0] p_inc,
-    output [15:0] p_next_inc
+    output [15:0] p_next_inc,
+    output [15:0] p_num_inst,
+    output p_cpu_rx_valid,
+    output p_buffer_decrease,
+    output [7:0] p_x_num_q,
+    output p_dataStall
         );
     
     
@@ -87,7 +93,7 @@ module axi_core (
     wire [15:0] output_port;
     wire [15:0] num_inst;
     wire output_valid;
-    reg [15:0] last_num_inst;
+    reg [15:0] last_p_next_inc;
     integer i;
     
     reg r_awvalid;
@@ -111,9 +117,10 @@ module axi_core (
     reg w_mem_data_valid;
     reg [15:0] next_w_mem_data;
     reg next_w_mem_data_valid;
-    
+    reg [`WORD_SIZE*10 - 1:0] r_queue;
 
-    cpu_top CPU(clk, !reset, output_port, output_valid, num_inst, w_mem_data, w_mem_data_valid, p_t_cpu_i_data, p_i_data_valid,p_mem_ready, p_fill, p_i_address, p_opcode,p_func_code,p_branch,p_MEM_valid, p_c_i_data_valid, p_EX_rs_data,p_next_A, p_rf,p_in_addr, p_in_writeData, p_inc, p_next_inc);
+    cpu_top CPU(clk, !reset, output_port, output_valid, num_inst, w_mem_data, w_mem_data_valid, p_t_cpu_i_data, p_i_data_valid,p_mem_ready, p_fill, p_i_address, p_opcode,p_func_code,p_branch,p_MEM_valid, p_c_i_data_valid, p_EX_rs_data,p_next_A, p_rf,p_in_addr, p_in_writeData, p_inc, p_next_inc
+    ,p_dataStall);
     
     
     
@@ -143,6 +150,24 @@ module axi_core (
     assign p_state = state;
     assign p_output_port = output_port;
     assign p_output_valid = output_valid;
+    assign p_num_inst = num_inst;
+    assign p_cpu_rx_valid = cpu_rx_valid;
+    assign p_buffer_decrease = buffer_decrease;
+    assign p_x_num_q = x_num_q;
+    assign queue = r_queue;
+    
+    always @(*) begin       
+       r_queue [ 1*`WORD_SIZE - 1: 0*`WORD_SIZE] = x_data_reg[0];
+       r_queue [ 2*`WORD_SIZE - 1: 1*`WORD_SIZE] = x_data_reg[1];
+       r_queue [ 3*`WORD_SIZE - 1: 2*`WORD_SIZE] = x_data_reg[2];
+       r_queue [ 4*`WORD_SIZE - 1: 3*`WORD_SIZE] = x_data_reg[3];
+       r_queue [ 5*`WORD_SIZE - 1: 4*`WORD_SIZE] = x_data_reg[4];
+       r_queue [ 6*`WORD_SIZE - 1: 5*`WORD_SIZE] = x_data_reg[5];
+       r_queue [ 7*`WORD_SIZE - 1: 6*`WORD_SIZE] = x_data_reg[6];
+       r_queue [ 8*`WORD_SIZE - 1: 7*`WORD_SIZE] = x_data_reg[7];
+       r_queue [ 9*`WORD_SIZE - 1: 8*`WORD_SIZE] = x_data_reg[8];
+       r_queue [ 10*`WORD_SIZE - 1: 9*`WORD_SIZE] = x_data_reg[9];
+    end 
     
     always @(*) begin // next_state and buffer for next edge
         buffer_decrease = 0;
@@ -231,23 +256,32 @@ module axi_core (
         end
         endcase
         // buffer decrease edit
-       cpu_rx_valid = output_valid && (num_inst != last_num_inst);
-       if (buffer_decrease) begin 
+       cpu_rx_valid = output_valid && (last_p_next_inc != p_next_inc);
+       next_x_num_q = x_num_q + cpu_rx_valid - buffer_decrease;
+       
+       if(buffer_decrease && cpu_rx_valid) begin 
            for (i = 0; i < `NUM_TEST - 1; i = i + 1) begin 
                 next_x_data_reg[i] = x_data_reg[i+1];
            end
-       end 
+           next_x_data_reg[x_num_q - 1] = output_port;      
+       end
+       else if (buffer_decrease) begin 
+           for (i = 0; i < `NUM_TEST - 1; i = i + 1) begin 
+                next_x_data_reg[i] = x_data_reg[i+1];
+           end
+       end
+       else if(cpu_rx_valid) begin 
+           for (i = 0; i < `NUM_TEST; i = i + 1) begin 
+                next_x_data_reg[i] = x_data_reg[i];
+           end
+           next_x_data_reg[x_num_q] = output_port;  
+       end
        else begin 
            for (i = 0; i < `NUM_TEST; i = i + 1) begin 
                 next_x_data_reg[i] = x_data_reg[i];
            end
-       end   
-       
-       next_x_num_q = x_num_q + cpu_rx_valid - buffer_decrease;
-       if (cpu_rx_valid == 1) begin 
-           next_x_data_reg[next_x_num_q - 1]= output_port;          
        end
-    end
+   end
       
     
    // output decode
@@ -333,7 +367,7 @@ module axi_core (
         if(reset) begin 
             state <= READ_STAT_ADDR_Rx; 
             x_num_q <= 8'd0; 
-            last_num_inst <= 16'd0;
+            last_p_next_inc <= 16'd0;
             concat <= 0;
             w_mem_data_valid = 0;    
             num_of_read <= 16'h0;
@@ -341,7 +375,7 @@ module axi_core (
         else begin 
             state <= next_state;
             x_num_q <= next_x_num_q;
-            last_num_inst <= num_inst;
+            last_p_next_inc <= p_next_inc;
             for (i = 0; i < `NUM_TEST; i = i + 1) begin 
                 x_data_reg[i] <= next_x_data_reg[i];
             end

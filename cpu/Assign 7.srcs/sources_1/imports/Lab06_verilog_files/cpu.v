@@ -38,7 +38,8 @@ module cpu(
         output [5:0] p_in_addr,
         output [15:0] p_in_writeData,
         output [15:0] p_inc,
-        output [15:0] p_next_inc
+        output [15:0] p_next_inc,
+        output p_dataStall
 );
     // Datapath - control Unit
     wire [3:0] opcode;
@@ -80,6 +81,7 @@ module cpu(
     assign p_func_code = func_code;
     assign p_branch = branch;
     assign p_c_i_data_valid = c_i_data_valid;
+    assign p_dataStall = dataStall;
     
  control_unit Control(
 

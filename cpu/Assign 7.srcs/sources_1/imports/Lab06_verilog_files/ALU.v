@@ -86,7 +86,7 @@ output Cout
             r_C[15:1] = A[14:0];
             r_C[0] = A[15];
         end
-        // Ãß°¡ ¿¬»ê
+        // ï¿½ß°ï¿½ ï¿½ï¿½ï¿½ï¿½
         `OP_BLLS8: begin
             r_C = {B[8:0],8'b0};
         end
@@ -94,7 +94,7 @@ output Cout
             r_C = ~ A + 1;
             r_Cout = r_C[16];
         end
-        // ³í¸® ¸í·É¾î
+        // ï¿½ï¿½ ï¿½ï¿½É¾ï¿½
         `OP_NEQ: begin 
             if(A^B == 16'b0) begin 
                 r_bool = 0;

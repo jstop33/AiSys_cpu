@@ -97,7 +97,12 @@ module design_1_axi_core_0_2 (
   p_in_addr,
   p_in_writeData,
   p_inc,
-  p_next_inc
+  p_next_inc,
+  p_num_inst,
+  p_cpu_rx_valid,
+  p_buffer_decrease,
+  p_x_num_q,
+  p_dataStall
 );
 
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm ARADDR" *)
@@ -167,6 +172,11 @@ output wire [5 : 0] p_in_addr;
 output wire [15 : 0] p_in_writeData;
 output wire [15 : 0] p_inc;
 output wire [15 : 0] p_next_inc;
+output wire [15 : 0] p_num_inst;
+output wire p_cpu_rx_valid;
+output wire p_buffer_decrease;
+output wire [7 : 0] p_x_num_q;
+output wire p_dataStall;
 
   axi_core #(
     .READ_STAT_ADDR_Rx(3'B000),
@@ -219,6 +229,11 @@ output wire [15 : 0] p_next_inc;
     .p_in_addr(p_in_addr),
     .p_in_writeData(p_in_writeData),
     .p_inc(p_inc),
-    .p_next_inc(p_next_inc)
+    .p_next_inc(p_next_inc),
+    .p_num_inst(p_num_inst),
+    .p_cpu_rx_valid(p_cpu_rx_valid),
+    .p_buffer_decrease(p_buffer_decrease),
+    .p_x_num_q(p_x_num_q),
+    .p_dataStall(p_dataStall)
   );
 endmodule

@@ -45,7 +45,8 @@ module cpu_top(
     output [5:0] p_in_addr,
     output [15:0] p_in_writeData,
     output [15:0] p_inc,
-    output [15:0] p_next_inc
+    output [15:0] p_next_inc,
+    output p_dataStall
     );
 	
 	// Instruction memory interface
@@ -75,7 +76,7 @@ module cpu_top(
 	assign p_i_address = i_address;
 
 	// instantiate the unit under test
-	cpu UUT (clk, mem_ready, i_readM, i_writeM, i_address, t_cpu_i_data, f_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, t_cpu_d_data,f_cpu_d_data, d_data_valid, num_inst, output_port,output_valid, is_halted, p_opcode, p_func_code, p_branch, p_MEM_valid, p_c_i_data_valid, p_EX_rs_data, p_next_A, p_rf,p_in_addr, p_in_writeData, p_inc, p_next_inc);
+	cpu UUT (clk, mem_ready, i_readM, i_writeM, i_address, t_cpu_i_data, f_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, t_cpu_d_data,f_cpu_d_data, d_data_valid, num_inst, output_port,output_valid, is_halted, p_opcode, p_func_code, p_branch, p_MEM_valid, p_c_i_data_valid, p_EX_rs_data, p_next_A, p_rf,p_in_addr, p_in_writeData, p_inc, p_next_inc, p_dataStall);
 	Memory NUUT(clk, reset_n, i_readM, i_writeM, i_address, f_cpu_i_data, t_cpu_i_data, i_data_valid, d_readM, d_writeM, d_address, f_cpu_d_data, t_cpu_d_data, d_data_valid, w_mem_data, w_mem_data_valid, mem_ready, p_fill);		
    
 endmodule

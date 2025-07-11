@@ -174,8 +174,6 @@ module cache(
         next_addr_store[3] = addr_store[3];
         next_addr_store[4] = addr_store[4];
         next_addr_store[5] = addr_store[5];
-
-        next_num_q = num_q;
         if (hit) begin          
             if(ls == 1) begin 
                 next_dirty = 1;  
@@ -202,7 +200,6 @@ module cache(
                     next_addr_store[3] = addr_store[4];
                     next_addr_store[4] = addr_store[5];
                     next_addr_store[5] = 16'bx;
-                    next_num_q = next_num_q - 1;
                 end 
                 
             end
@@ -227,12 +224,22 @@ module cache(
         end
         
         // f_cpu_write �׻� ���
-        if(f_cpu_Write == 1) begin 
-                    next_data_store[next_num_q] = f_cpu_data;
-                    next_addr_store[next_num_q] = f_cpu_address;                  
-                    next_num_q = next_num_q + 1;
-
+        if(f_cpu_Write && (hit && ls &&(num_q != 3'd0))) begin 
+            next_data_store[num_q - 1] = f_cpu_data;
+            next_addr_store[num_q - 1] = f_cpu_address;
+            next_num_q = num_q;                  
         end
+        else if (f_cpu_Write) begin 
+            next_data_store[num_q] = f_cpu_data;
+            next_addr_store[num_q] = f_cpu_address;  
+            next_num_q = num_q + 1;   
+        end
+        else if (hit && ls &&(num_q != 3'd0)) begin 
+            next_num_q = num_q - 1;
+        end 
+        else begin 
+            next_num_q = num_q;
+        end 
         
         // read �ö���� �� ���
         if (t_mem_Read) begin 

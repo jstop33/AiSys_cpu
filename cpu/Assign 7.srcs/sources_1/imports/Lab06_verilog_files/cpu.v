@@ -27,19 +27,7 @@ module cpu(
         output [`WORD_SIZE-1:0] output_port, 
         output output_valid,
         output is_halted,      
-        output [3:0] p_opcode,
-        output [5:0] p_func_code,
-        output p_branch,
-        output [1:0] p_MEM_valid,
-        output p_c_i_data_valid,
-        output [`WORD_SIZE-1:0] p_EX_rs_data,
-        output [`WORD_SIZE-1:0] p_next_A,
-        output [63:0] p_rf,
-        output [5:0] p_in_addr,
-        output [15:0] p_in_writeData,
-        output [15:0] p_inc,
-        output [15:0] p_next_inc,
-        output p_dataStall
+        output [15:0] p_next_inc
 );
     // Datapath - control Unit
     wire [3:0] opcode;
@@ -77,11 +65,6 @@ module cpu(
     wire c_i_data_valid;
     wire c_d_data_valid;
     
-    assign p_opcode = opcode;
-    assign p_func_code = func_code;
-    assign p_branch = branch;
-    assign p_c_i_data_valid = c_i_data_valid;
-    assign p_dataStall = dataStall;
     
  control_unit Control(
 
@@ -100,8 +83,6 @@ module cpu(
     .RegWrite(RegWrite),
     .d_MemRead(d_MemRead),
     .d_MemWrite(d_MemWrite),
-    //.i_ReadM(i_readM),
-    //.i_WriteM(i_writeM),
     .isWWD(isWWD)
     );
         
@@ -157,13 +138,6 @@ module cpu(
         .rt(rt),
         
         .dataStall(dataStall),
-        .p_MEM_valid(p_MEM_valid),
-        .p_EX_rs_data(p_EX_rs_data), 
-        .p_next_A(p_next_A),
-        .p_rf(p_rf),
-        .p_in_addr(p_in_addr),
-        .p_in_writeData(p_in_writeData),
-        .p_inc(p_inc),
         .p_next_inc(p_next_inc)
         );    
     datastall_unit 

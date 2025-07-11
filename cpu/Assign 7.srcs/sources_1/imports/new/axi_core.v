@@ -43,35 +43,8 @@ module axi_core (
     
     input clk,
     input reset,
-    output reset_n,
+    output reset_n
     
-    output [15:0] p_w_mem_data,
-    output p_w_mem_data_valid,
-    output [2:0] p_state,
-    output [63:0] p_t_cpu_i_data,
-    output p_i_data_valid,
-    output p_mem_ready,
-    output [15:0] p_fill,
-    output [15:0] p_i_address,
-    output p_output_valid,
-    output [15:0] p_output_port,
-    output [3:0] p_opcode,
-    output [5:0] p_func_code,
-    output p_branch,
-    output [1:0] p_MEM_valid,
-    output p_c_i_data_valid,
-    output [15:0] p_EX_rs_data,
-    output [15:0] p_next_A,
-    output [63:0] p_rf,
-    output [5:0] p_in_addr,
-    output [15:0] p_in_writeData,
-    output [15:0] p_inc,
-    output [15:0] p_next_inc,
-    output [15:0] p_num_inst,
-    output p_cpu_rx_valid,
-    output p_buffer_decrease,
-    output [7:0] p_x_num_q,
-    output p_dataStall
         );
     
     
@@ -119,8 +92,7 @@ module axi_core (
     reg next_w_mem_data_valid;
     reg [`WORD_SIZE*10 - 1:0] r_queue;
 
-    cpu_top CPU(clk, !reset, output_port, output_valid, num_inst, w_mem_data, w_mem_data_valid, p_t_cpu_i_data, p_i_data_valid,p_mem_ready, p_fill, p_i_address, p_opcode,p_func_code,p_branch,p_MEM_valid, p_c_i_data_valid, p_EX_rs_data,p_next_A, p_rf,p_in_addr, p_in_writeData, p_inc, p_next_inc
-    ,p_dataStall);
+    cpu_top CPU(clk, !reset, output_port, output_valid, num_inst, w_mem_data, w_mem_data_valid, p_next_inc);
     
     
     

@@ -3,12 +3,12 @@
 # SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
 # IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
 # SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
-# Start of session at: Fri Jul 11 16:59:33 2025
-# Process ID: 572934
+# Start of session at: Fri Jul 11 17:16:20 2025
+# Process ID: 628291
 # Current directory: /home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/design_1_axi_core_0_2_synth_1
 # Command line: vivado -log design_1_axi_core_0_2.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_axi_core_0_2.tcl
 # Log file: /home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/design_1_axi_core_0_2_synth_1/design_1_axi_core_0_2.vds
 # Journal file: /home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/design_1_axi_core_0_2_synth_1/vivado.jou
-# Running On: fpgatest, OS: Linux, CPU Frequency: 4562.594 MHz, CPU Physical cores: 14, Host memory: 16435 MB
+# Running On: fpgatest, OS: Linux, CPU Frequency: 4660.424 MHz, CPU Physical cores: 14, Host memory: 16435 MB
 #-----------------------------------------------------------
 source design_1_axi_core_0_2.tcl -notrace

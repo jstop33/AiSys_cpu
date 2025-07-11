@@ -51,13 +51,6 @@ module datapath #(parameter WORD_SIZE = 16)(
         input d_MemWrite,
         input d_MemRead,
         input isWWD,
-        output [1:0] p_MEM_valid,
-        output [WORD_SIZE-1:0] p_EX_rs_data,
-        output [WORD_SIZE-1:0] p_next_A,
-        output [63:0] p_rf,
-        output [5:0] p_in_addr,
-        output [15:0] p_in_writeData,
-        output [15:0] p_inc,
         output [15:0] p_next_inc
         
     );
@@ -188,11 +181,7 @@ module datapath #(parameter WORD_SIZE = 16)(
     assign rt = r_rt;
     assign output_valid = r_output_valid;
     
-    assign p_MEM_valid = MEM_valid;
-    assign p_EX_rs_data = EX_rs_data;
     assign p_next_A = next_A;
-    assign p_inc = inc;
-    assign p_next_inc = next_inc;
     
     
     reg [WORD_SIZE-1:0] ALU_input1;
@@ -233,8 +222,7 @@ module datapath #(parameter WORD_SIZE = 16)(
         .addr3(in_addr3),
         .data1(next_A),
         .data2(next_B),
-        .data3(in_writeData),
-        .p_rf(p_rf)
+        .data3(in_writeData)
     );
     always @(*) begin 
         r_i_ReadM = 1;

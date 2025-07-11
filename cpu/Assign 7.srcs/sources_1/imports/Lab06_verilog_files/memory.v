@@ -4,7 +4,7 @@
 `define WORD_SIZE 16	//	instead of 2^16 words to reduce memory
 			//	requirements in the Active-HDL simulator 
 
-module Memory(clk, reset_n, i_readM, i_writeM, i_address, in_i_data, out_i_data, i_data_valid,  d_readM, d_writeM, d_address, in_d_data, out_d_data, d_data_valid, w_mem_data, w_mem_data_valid, mem_ready, p_fill);
+module Memory(clk, reset_n, i_readM, i_writeM, i_address, in_i_data, out_i_data, i_data_valid,  d_readM, d_writeM, d_address, in_d_data, out_d_data, d_data_valid, w_mem_data, w_mem_data_valid, mem_ready);
 	input clk;
 	wire clk;
 	input reset_n;
@@ -37,7 +37,6 @@ module Memory(clk, reset_n, i_readM, i_writeM, i_address, in_i_data, out_i_data,
 	input [`WORD_SIZE-1:0] w_mem_data;
 	input w_mem_data_valid;
 	output mem_ready;
-	output [`WORD_SIZE - 1:0] p_fill;
 	
 	
 	reg [`WORD_SIZE-1:0] memory [0:`MEMORY_SIZE-1];
@@ -62,7 +61,6 @@ module Memory(clk, reset_n, i_readM, i_writeM, i_address, in_i_data, out_i_data,
 	assign d_data_valid = r_d_data_valid;
 	assign i_data_valid = r_i_data_valid;
 	assign mem_ready = r_mem_ready;
-	assign p_fill = fill;
 	
 	always @(*) begin
 	   if(i_readM || i_writeM) begin 

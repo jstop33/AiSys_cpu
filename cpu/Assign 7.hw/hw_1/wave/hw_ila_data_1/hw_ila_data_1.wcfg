@@ -9,213 +9,182 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="0"></ZoomStartTime>
-      <ZoomEndTime time="929"></ZoomEndTime>
-      <Cursor1Time time="80"></Cursor1Time>
+      <ZoomStartTime time="520"></ZoomStartTime>
+      <ZoomEndTime time="645"></ZoomEndTime>
+      <Cursor1Time time="624"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="286"></NameColumnWidth>
-      <ValueColumnWidth column_width="226"></ValueColumnWidth>
+      <NameColumnWidth column_width="364"></NameColumnWidth>
+      <ValueColumnWidth column_width="144"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="26" />
+   <WVObjectSize size="23" />
    <wave_markers>
    </wave_markers>
-   <wvobject type="array" fp_name="design_1_i/axi_core_0_p_A">
+   <wvobject type="logic" fp_name="design_1_i/&lt;const0&gt;">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_A[15:0]</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_A[15:0]</obj_property>
+      <obj_property name="ElementShortName">design_1_i/&lt;const0&gt;</obj_property>
+      <obj_property name="ObjectShortName">&lt;const0&gt;</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="design_1_i/&lt;const0&gt;_1">
+      <obj_property name="DisplayName">FullPathName</obj_property>
+      <obj_property name="ElementShortName">design_1_i/&lt;const0&gt;_1</obj_property>
+      <obj_property name="ObjectShortName">&lt;const0&gt;_1</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="design_1_i/&lt;const0&gt;_2">
+      <obj_property name="DisplayName">FullPathName</obj_property>
+      <obj_property name="ElementShortName">design_1_i/&lt;const0&gt;_2</obj_property>
+      <obj_property name="ObjectShortName">&lt;const0&gt;_2</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="design_1_i/&lt;const0&gt;_3">
+      <obj_property name="DisplayName">FullPathName</obj_property>
+      <obj_property name="ElementShortName">design_1_i/&lt;const0&gt;_3</obj_property>
+      <obj_property name="ObjectShortName">&lt;const0&gt;_3</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="design_1_i/&lt;const0&gt;_4">
+      <obj_property name="DisplayName">FullPathName</obj_property>
+      <obj_property name="ElementShortName">design_1_i/&lt;const0&gt;_4</obj_property>
+      <obj_property name="ObjectShortName">&lt;const0&gt;_4</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="design_1_i/&lt;const0&gt;_5">
+      <obj_property name="DisplayName">FullPathName</obj_property>
+      <obj_property name="ElementShortName">design_1_i/&lt;const0&gt;_5</obj_property>
+      <obj_property name="ObjectShortName">&lt;const0&gt;_5</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="design_1_i/axi_core_0_interface_aximm_ARADDR">
+      <obj_property name="DisplayName">FullPathName</obj_property>
+      <obj_property name="ElementShortName">design_1_i/axi_core_0_interface_aximm_ARADDR[31:0]</obj_property>
+      <obj_property name="ObjectShortName">axi_core_0_interface_aximm_ARADDR[31:0]</obj_property>
       <obj_property name="Radix">HEXRADIX</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/axi_core_0_p_branch">
+   <wvobject type="logic" fp_name="design_1_i/axi_core_0_interface_aximm_ARREADY">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_branch</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_branch</obj_property>
+      <obj_property name="ElementShortName">design_1_i/axi_core_0_interface_aximm_ARREADY</obj_property>
+      <obj_property name="ObjectShortName">axi_core_0_interface_aximm_ARREADY</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/axi_core_0_p_c_i_data_valid">
+   <wvobject type="logic" fp_name="design_1_i/axi_core_0_interface_aximm_ARVALID">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_c_i_data_valid</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_c_i_data_valid</obj_property>
+      <obj_property name="ElementShortName">design_1_i/axi_core_0_interface_aximm_ARVALID</obj_property>
+      <obj_property name="ObjectShortName">axi_core_0_interface_aximm_ARVALID</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="design_1_i/axi_core_0_p_fill">
+   <wvobject type="array" fp_name="design_1_i/axi_core_0_interface_aximm_AWADDR">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_fill[15:0]</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_fill[15:0]</obj_property>
+      <obj_property name="ElementShortName">design_1_i/axi_core_0_interface_aximm_AWADDR[31:0]</obj_property>
+      <obj_property name="ObjectShortName">axi_core_0_interface_aximm_AWADDR[31:0]</obj_property>
       <obj_property name="Radix">HEXRADIX</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="design_1_i/axi_core_0_p_func_code">
+   <wvobject type="logic" fp_name="design_1_i/axi_core_0_interface_aximm_AWREADY">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_func_code[5:0]</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_func_code[5:0]</obj_property>
-      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      <obj_property name="ElementShortName">design_1_i/axi_core_0_interface_aximm_AWREADY</obj_property>
+      <obj_property name="ObjectShortName">axi_core_0_interface_aximm_AWREADY</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="design_1_i/axi_core_0_p_i_address">
+   <wvobject type="logic" fp_name="design_1_i/axi_core_0_interface_aximm_AWVALID">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_i_address[15:0]</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_i_address[15:0]</obj_property>
+      <obj_property name="ElementShortName">design_1_i/axi_core_0_interface_aximm_AWVALID</obj_property>
+      <obj_property name="ObjectShortName">axi_core_0_interface_aximm_AWVALID</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="design_1_i/axi_core_0_interface_aximm_BREADY">
+      <obj_property name="DisplayName">FullPathName</obj_property>
+      <obj_property name="ElementShortName">design_1_i/axi_core_0_interface_aximm_BREADY</obj_property>
+      <obj_property name="ObjectShortName">axi_core_0_interface_aximm_BREADY</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="design_1_i/axi_core_0_interface_aximm_BRESP">
+      <obj_property name="DisplayName">FullPathName</obj_property>
+      <obj_property name="ElementShortName">design_1_i/axi_core_0_interface_aximm_BRESP[1:0]</obj_property>
+      <obj_property name="ObjectShortName">axi_core_0_interface_aximm_BRESP[1:0]</obj_property>
       <obj_property name="Radix">HEXRADIX</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/axi_core_0_p_i_data_valid">
+   <wvobject type="logic" fp_name="design_1_i/axi_core_0_interface_aximm_BVALID">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_i_data_valid</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_i_data_valid</obj_property>
+      <obj_property name="ElementShortName">design_1_i/axi_core_0_interface_aximm_BVALID</obj_property>
+      <obj_property name="ObjectShortName">axi_core_0_interface_aximm_BVALID</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="design_1_i/axi_core_0_p_in_addr">
+   <wvobject type="array" fp_name="design_1_i/axi_core_0_interface_aximm_RDATA">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_in_addr[5:0]</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_in_addr[5:0]</obj_property>
-      <obj_property name="Radix">BINARYRADIX</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="design_1_i/axi_core_0_p_in_writeData">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_in_writeData[15:0]</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_in_writeData[15:0]</obj_property>
+      <obj_property name="ElementShortName">design_1_i/axi_core_0_interface_aximm_RDATA[31:0]</obj_property>
+      <obj_property name="ObjectShortName">axi_core_0_interface_aximm_RDATA[31:0]</obj_property>
       <obj_property name="Radix">HEXRADIX</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/axi_core_0_p_mem_ready">
+   <wvobject type="logic" fp_name="design_1_i/axi_core_0_interface_aximm_RREADY">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_mem_ready</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_mem_ready</obj_property>
+      <obj_property name="ElementShortName">design_1_i/axi_core_0_interface_aximm_RREADY</obj_property>
+      <obj_property name="ObjectShortName">axi_core_0_interface_aximm_RREADY</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="design_1_i/axi_core_0_p_MEM_rs_data">
+   <wvobject type="array" fp_name="design_1_i/axi_core_0_interface_aximm_RRESP">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_MEM_rs_data[15:0]</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_MEM_rs_data[15:0]</obj_property>
+      <obj_property name="ElementShortName">design_1_i/axi_core_0_interface_aximm_RRESP[1:0]</obj_property>
+      <obj_property name="ObjectShortName">axi_core_0_interface_aximm_RRESP[1:0]</obj_property>
       <obj_property name="Radix">HEXRADIX</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="design_1_i/axi_core_0_p_MEM_valid">
+   <wvobject type="logic" fp_name="design_1_i/axi_core_0_interface_aximm_RVALID">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_MEM_valid[1:0]</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_MEM_valid[1:0]</obj_property>
+      <obj_property name="ElementShortName">design_1_i/axi_core_0_interface_aximm_RVALID</obj_property>
+      <obj_property name="ObjectShortName">axi_core_0_interface_aximm_RVALID</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="design_1_i/axi_core_0_interface_aximm_WDATA">
+      <obj_property name="DisplayName">FullPathName</obj_property>
+      <obj_property name="ElementShortName">design_1_i/axi_core_0_interface_aximm_WDATA[31:0]</obj_property>
+      <obj_property name="ObjectShortName">axi_core_0_interface_aximm_WDATA[31:0]</obj_property>
       <obj_property name="Radix">HEXRADIX</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="design_1_i/axi_core_0_p_opcode">
+   <wvobject type="logic" fp_name="design_1_i/axi_core_0_interface_aximm_WREADY">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_opcode[3:0]</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_opcode[3:0]</obj_property>
-      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      <obj_property name="ElementShortName">design_1_i/axi_core_0_interface_aximm_WREADY</obj_property>
+      <obj_property name="ObjectShortName">axi_core_0_interface_aximm_WREADY</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="design_1_i/axi_core_0_p_output_port">
+   <wvobject type="array" fp_name="design_1_i/axi_core_0_interface_aximm_WSTRB">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_output_port[15:0]</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_output_port[15:0]</obj_property>
+      <obj_property name="ElementShortName">design_1_i/axi_core_0_interface_aximm_WSTRB[3:0]</obj_property>
+      <obj_property name="ObjectShortName">axi_core_0_interface_aximm_WSTRB[3:0]</obj_property>
       <obj_property name="Radix">HEXRADIX</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/axi_core_0_p_output_valid">
+   <wvobject type="logic" fp_name="design_1_i/axi_core_0_interface_aximm_WVALID">
       <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_output_valid</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_output_valid</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="design_1_i/axi_core_0_p_rf">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_rf[63:0]</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_rf[63:0]</obj_property>
-      <obj_property name="Radix">HEXRADIX</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="design_1_i/axi_core_0_p_state">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_state[2:0]</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_state[2:0]</obj_property>
-      <obj_property name="Radix">HEXRADIX</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="design_1_i/axi_core_0_p_t_cpu_i_data">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_t_cpu_i_data[63:0]</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_t_cpu_i_data[63:0]</obj_property>
-      <obj_property name="Radix">HEXRADIX</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="design_1_i/axi_core_0_p_w_mem_data">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_w_mem_data[15:0]</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_w_mem_data[15:0]</obj_property>
-      <obj_property name="Radix">HEXRADIX</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/axi_core_0_p_w_mem_data_valid">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_w_mem_data_valid</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_w_mem_data_valid</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="design_1_i/axi_core_0_p_inc">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_inc[15:0]</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_inc[15:0]</obj_property>
-      <obj_property name="Radix">HEXRADIX</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="design_1_i/axi_core_0_p_next_inc">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_next_inc[15:0]</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_next_inc[15:0]</obj_property>
-      <obj_property name="Radix">HEXRADIX</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="design_1_i/axi_core_0_p_x_num_q">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_x_num_q[7:0]</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_x_num_q[7:0]</obj_property>
-      <obj_property name="Radix">HEXRADIX</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/axi_core_0_p_cpu_rx_valid">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_cpu_rx_valid</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_cpu_rx_valid</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/axi_core_0_p_buffer_decrease">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_buffer_decrease</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_buffer_decrease</obj_property>
-      <obj_property name="LABELRADIX">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="design_1_i/axi_core_0_p_dataStall">
-      <obj_property name="DisplayName">FullPathName</obj_property>
-      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_dataStall</obj_property>
-      <obj_property name="ObjectShortName">axi_core_0_p_dataStall</obj_property>
+      <obj_property name="ElementShortName">design_1_i/axi_core_0_interface_aximm_WVALID</obj_property>
+      <obj_property name="ObjectShortName">axi_core_0_interface_aximm_WVALID</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>

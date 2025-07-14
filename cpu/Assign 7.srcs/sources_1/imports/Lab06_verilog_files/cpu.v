@@ -64,6 +64,7 @@ module cpu(
     wire c_i_writeM;
     wire c_i_data_valid;
     wire c_d_data_valid;
+    wire [1:0] IF_valid;
     
     
  control_unit Control(
@@ -71,6 +72,7 @@ module cpu(
     .opcode(opcode),
     .func_code(func_code),
     .branch(branch),
+    .IF_valid(IF_valid),
     
     .ctrl_is_halted(ctrl_is_halted),
     
@@ -137,7 +139,8 @@ module cpu(
         .rt(rt),
         
         .dataStall(dataStall),
-        .p_next_inc(p_next_inc)
+        .p_next_inc(p_next_inc),
+        .c_IF_valid(IF_valid)
         );    
     datastall_unit 
         DS_UNIT(

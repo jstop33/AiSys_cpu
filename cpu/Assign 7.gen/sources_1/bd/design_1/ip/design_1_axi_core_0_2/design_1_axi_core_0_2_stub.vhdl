@@ -2,10 +2,10 @@
 -- Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
--- Date        : Fri Jul 11 21:07:41 2025
+-- Date        : Fri Jul 11 21:07:37 2025
 -- Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
--- Command     : write_vhdl -force -mode synth_stub {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign
---               7.gen/sources_1/bd/design_1/ip/design_1_axi_core_0_2/design_1_axi_core_0_2_stub.vhdl}
+-- Command     : write_vhdl -force -mode synth_stub -rename_top design_1_axi_core_0_2 -prefix
+--               design_1_axi_core_0_2_ design_1_axi_core_0_2_stub.vhdl
 -- Design      : design_1_axi_core_0_2
 -- Purpose     : Stub declaration of top-level module interface
 -- Device      : xc7a100tcsg324-1

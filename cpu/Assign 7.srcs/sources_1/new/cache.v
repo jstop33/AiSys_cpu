@@ -153,6 +153,7 @@ module cache(
         next_valid = valid[idx];
         next_tag = tag_bank[idx];
         next_r_t_mem_address = {address[15:2],2'b00};
+        next_block = block;
         
         next_data_store[0] = data_store[0];
         next_data_store[1] = data_store[1];

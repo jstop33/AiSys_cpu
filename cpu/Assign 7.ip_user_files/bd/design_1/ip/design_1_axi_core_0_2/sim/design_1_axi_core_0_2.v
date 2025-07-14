@@ -74,37 +74,7 @@ module design_1_axi_core_0_2 (
   wvalid,
   clk,
   reset,
-  reset_n,
-  p_w_mem_data,
-  p_w_mem_data_valid,
-  p_state,
-  p_t_cpu_i_data,
-  p_i_data_valid,
-  p_mem_ready,
-  p_fill,
-  p_i_address,
-  p_output_valid,
-  p_output_port,
-  p_opcode,
-  p_func_code,
-  p_branch,
-  p_MEM_valid,
-  p_c_i_data_valid,
-  p_EX_rs_data,
-  p_next_A,
-  p_rf,
-  p_in_addr,
-  p_in_writeData,
-  p_inc,
-  p_next_inc,
-  p_num_inst,
-  p_cpu_rx_valid,
-  p_buffer_decrease,
-  p_x_num_q,
-  queue,
-  p_dataStall,
-  p_c_i_address,
-  p_c_t_cpu_i_data
+  reset_n
 );
 
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm ARADDR" *)
@@ -152,36 +122,6 @@ input wire reset;
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME reset_n, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 reset_n RST" *)
 output wire reset_n;
-output wire [15 : 0] p_w_mem_data;
-output wire p_w_mem_data_valid;
-output wire [2 : 0] p_state;
-output wire [63 : 0] p_t_cpu_i_data;
-output wire p_i_data_valid;
-output wire p_mem_ready;
-output wire [15 : 0] p_fill;
-output wire [15 : 0] p_i_address;
-output wire p_output_valid;
-output wire [15 : 0] p_output_port;
-output wire [3 : 0] p_opcode;
-output wire [5 : 0] p_func_code;
-output wire p_branch;
-output wire [1 : 0] p_MEM_valid;
-output wire p_c_i_data_valid;
-output wire [15 : 0] p_EX_rs_data;
-output wire [15 : 0] p_next_A;
-output wire [63 : 0] p_rf;
-output wire [5 : 0] p_in_addr;
-output wire [15 : 0] p_in_writeData;
-output wire [15 : 0] p_inc;
-output wire [15 : 0] p_next_inc;
-output wire [15 : 0] p_num_inst;
-output wire p_cpu_rx_valid;
-output wire p_buffer_decrease;
-output wire [7 : 0] p_x_num_q;
-output wire [159 : 0] queue;
-output wire p_dataStall;
-output wire [15 : 0] p_c_i_address;
-output wire [15 : 0] p_c_t_cpu_i_data;
 
   axi_core #(
     .READ_STAT_ADDR_Rx(3'B000),
@@ -212,36 +152,6 @@ output wire [15 : 0] p_c_t_cpu_i_data;
     .wvalid(wvalid),
     .clk(clk),
     .reset(reset),
-    .reset_n(reset_n),
-    .p_w_mem_data(p_w_mem_data),
-    .p_w_mem_data_valid(p_w_mem_data_valid),
-    .p_state(p_state),
-    .p_t_cpu_i_data(p_t_cpu_i_data),
-    .p_i_data_valid(p_i_data_valid),
-    .p_mem_ready(p_mem_ready),
-    .p_fill(p_fill),
-    .p_i_address(p_i_address),
-    .p_output_valid(p_output_valid),
-    .p_output_port(p_output_port),
-    .p_opcode(p_opcode),
-    .p_func_code(p_func_code),
-    .p_branch(p_branch),
-    .p_MEM_valid(p_MEM_valid),
-    .p_c_i_data_valid(p_c_i_data_valid),
-    .p_EX_rs_data(p_EX_rs_data),
-    .p_next_A(p_next_A),
-    .p_rf(p_rf),
-    .p_in_addr(p_in_addr),
-    .p_in_writeData(p_in_writeData),
-    .p_inc(p_inc),
-    .p_next_inc(p_next_inc),
-    .p_num_inst(p_num_inst),
-    .p_cpu_rx_valid(p_cpu_rx_valid),
-    .p_buffer_decrease(p_buffer_decrease),
-    .p_x_num_q(p_x_num_q),
-    .queue(queue),
-    .p_dataStall(p_dataStall),
-    .p_c_i_address(p_c_i_address),
-    .p_c_t_cpu_i_data(p_c_t_cpu_i_data)
+    .reset_n(reset_n)
   );
 endmodule

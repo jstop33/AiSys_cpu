@@ -2,10 +2,10 @@
 -- Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
--- Date        : Fri Jul 11 21:07:42 2025
+-- Date        : Fri Jul 11 21:07:38 2025
 -- Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
--- Command     : write_vhdl -force -mode funcsim {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign
---               7.gen/sources_1/bd/design_1/ip/design_1_axi_core_0_2/design_1_axi_core_0_2_sim_netlist.vhdl}
+-- Command     : write_vhdl -force -mode funcsim -rename_top design_1_axi_core_0_2 -prefix
+--               design_1_axi_core_0_2_ design_1_axi_core_0_2_sim_netlist.vhdl
 -- Design      : design_1_axi_core_0_2
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -38,8 +38,6 @@ entity design_1_axi_core_0_2_ALU is
     \r_C_reg[7]_i_1_0\ : in STD_LOGIC;
     \ALUOut_reg[1]\ : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_axi_core_0_2_ALU : entity is "ALU";
 end design_1_axi_core_0_2_ALU;
 
 architecture STRUCTURE of design_1_axi_core_0_2_ALU is
@@ -6477,8 +6475,6 @@ entity design_1_axi_core_0_2_Memory is
     I407 : in STD_LOGIC_VECTOR ( 751 downto 0 );
     w_mem_data : in STD_LOGIC_VECTOR ( 15 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_axi_core_0_2_Memory : entity is "Memory";
 end design_1_axi_core_0_2_Memory;
 
 architecture STRUCTURE of design_1_axi_core_0_2_Memory is
@@ -189489,8 +189485,6 @@ entity design_1_axi_core_0_2_RF is
     \rf_reg[0][15]_0\ : in STD_LOGIC_VECTOR ( 15 downto 0 );
     clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_axi_core_0_2_RF : entity is "RF";
 end design_1_axi_core_0_2_RF;
 
 architecture STRUCTURE of design_1_axi_core_0_2_RF is
@@ -195156,8 +195150,6 @@ entity design_1_axi_core_0_2_cache is
     \memory_reg[202][0]\ : in STD_LOGIC;
     p_0_in1_in : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_axi_core_0_2_cache : entity is "cache";
 end design_1_axi_core_0_2_cache;
 
 architecture STRUCTURE of design_1_axi_core_0_2_cache is
@@ -313171,8 +313163,6 @@ entity design_1_axi_core_0_2_datapath is
     \r_C_reg[8]_i_8\ : in STD_LOGIC_VECTOR ( 3 downto 0 );
     \r_C_reg[12]_i_9\ : in STD_LOGIC_VECTOR ( 3 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_axi_core_0_2_datapath : entity is "datapath";
 end design_1_axi_core_0_2_datapath;
 
 architecture STRUCTURE of design_1_axi_core_0_2_datapath is
@@ -333035,8 +333025,6 @@ entity design_1_axi_core_0_2_cpu is
     \memory_reg[202][0]\ : in STD_LOGIC;
     \r_t_mem_address_reg[4]_rep__4\ : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_axi_core_0_2_cpu : entity is "cpu";
 end design_1_axi_core_0_2_cpu;
 
 architecture STRUCTURE of design_1_axi_core_0_2_cpu is
@@ -345912,8 +345900,6 @@ entity design_1_axi_core_0_2_cpu_top is
     \fill_reg[4]_rep__0\ : in STD_LOGIC;
     w_mem_data : in STD_LOGIC_VECTOR ( 15 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_axi_core_0_2_cpu_top : entity is "cpu_top";
 end design_1_axi_core_0_2_cpu_top;
 
 architecture STRUCTURE of design_1_axi_core_0_2_cpu_top is
@@ -371771,8 +371757,6 @@ entity design_1_axi_core_0_2_axi_core is
     wready : in STD_LOGIC;
     rvalid : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_axi_core_0_2_axi_core : entity is "axi_core";
 end design_1_axi_core_0_2_axi_core;
 
 architecture STRUCTURE of design_1_axi_core_0_2_axi_core is

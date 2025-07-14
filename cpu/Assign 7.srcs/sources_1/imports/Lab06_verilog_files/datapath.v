@@ -49,7 +49,8 @@ module datapath #(parameter WORD_SIZE = 16)(
         input d_MemWrite,
         input d_MemRead,
         input isWWD,
-        output [15:0] p_next_inc
+        output [15:0] p_next_inc,
+        output [1:0] c_IF_valid
         
     );
     reg [WORD_SIZE-1:0] ALUOut;
@@ -178,6 +179,7 @@ module datapath #(parameter WORD_SIZE = 16)(
     
     assign p_next_A = next_A;
     assign p_next_inc = next_inc;
+    assign c_IF_valid = IF_valid;
     
     
     reg [WORD_SIZE-1:0] ALU_input1;

@@ -884,14 +884,22 @@
                                 "id": 15,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
-                                "isVector": false,
+                                "isVector": true,
                                 "leftIndex": 0,
-                                "rightIndex": 0,
+                                "rightIndex": 1,
                                 "portIndex": 15,
                                 "nets": [
                                     {
                                         "name": "design_1_i/axi_core_0_p_ls",
-                                        "isBus": false
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_ls[1]"
+                                            },
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_ls[0]"
+                                            }
+                                        ]
                                     }
                                 ]
                             },
@@ -1680,6 +1688,102 @@
                                         ]
                                     }
                                 ]
+                            },
+                            {
+                                "name": "probe17",
+                                "id": 17,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 3,
+                                "portIndex": 17,
+                                "nets": [
+                                    {
+                                        "name": "design_1_i/axi_core_0_p_valid",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_valid[3]"
+                                            },
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_valid[2]"
+                                            },
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_valid[1]"
+                                            },
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_valid[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe18",
+                                "id": 18,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 15,
+                                "portIndex": 18,
+                                "nets": [
+                                    {
+                                        "name": "design_1_i/axi_core_0_p_address",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_address[15]"
+                                            },
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_address[14]"
+                                            },
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_address[13]"
+                                            },
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_address[12]"
+                                            },
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_address[11]"
+                                            },
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_address[10]"
+                                            },
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_address[9]"
+                                            },
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_address[8]"
+                                            },
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_address[7]"
+                                            },
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_address[6]"
+                                            },
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_address[5]"
+                                            },
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_address[4]"
+                                            },
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_address[3]"
+                                            },
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_address[2]"
+                                            },
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_address[1]"
+                                            },
+                                            {
+                                                "name": "design_1_i/axi_core_0_p_address[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -1697,7 +1801,7 @@
                         "pins": [
                             {
                                 "name": "probe0",
-                                "id": 17,
+                                "id": 19,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": false,
@@ -1713,7 +1817,7 @@
                             },
                             {
                                 "name": "probe1",
-                                "id": 18,
+                                "id": 20,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": true,
@@ -1827,7 +1931,7 @@
                             },
                             {
                                 "name": "probe2",
-                                "id": 19,
+                                "id": 21,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": true,
@@ -1851,7 +1955,7 @@
                             },
                             {
                                 "name": "probe3",
-                                "id": 20,
+                                "id": 22,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": false,
@@ -1867,7 +1971,7 @@
                             },
                             {
                                 "name": "probe4",
-                                "id": 21,
+                                "id": 23,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": false,
@@ -1883,7 +1987,7 @@
                             },
                             {
                                 "name": "probe5",
-                                "id": 22,
+                                "id": 24,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": true,
@@ -1997,7 +2101,7 @@
                             },
                             {
                                 "name": "probe6",
-                                "id": 23,
+                                "id": 25,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": false,
@@ -2013,7 +2117,7 @@
                             },
                             {
                                 "name": "probe7",
-                                "id": 24,
+                                "id": 26,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": false,
@@ -2029,7 +2133,7 @@
                             },
                             {
                                 "name": "probe8",
-                                "id": 25,
+                                "id": 27,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": false,
@@ -2045,7 +2149,7 @@
                             },
                             {
                                 "name": "probe9",
-                                "id": 26,
+                                "id": 28,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": false,
@@ -2061,7 +2165,7 @@
                             },
                             {
                                 "name": "probe10",
-                                "id": 27,
+                                "id": 29,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": true,
@@ -2175,7 +2279,7 @@
                             },
                             {
                                 "name": "probe11",
-                                "id": 28,
+                                "id": 30,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": false,
@@ -2191,7 +2295,7 @@
                             },
                             {
                                 "name": "probe12",
-                                "id": 29,
+                                "id": 31,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": false,
@@ -2207,7 +2311,7 @@
                             },
                             {
                                 "name": "probe13",
-                                "id": 30,
+                                "id": 32,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": true,
@@ -2231,7 +2335,7 @@
                             },
                             {
                                 "name": "probe14",
-                                "id": 31,
+                                "id": 33,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": true,
@@ -2345,7 +2449,7 @@
                             },
                             {
                                 "name": "probe15",
-                                "id": 32,
+                                "id": 34,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": true,
@@ -2375,7 +2479,7 @@
                             },
                             {
                                 "name": "probe16",
-                                "id": 33,
+                                "id": 35,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": false,
@@ -2391,7 +2495,7 @@
                             },
                             {
                                 "name": "probe17",
-                                "id": 34,
+                                "id": 36,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": true,
@@ -2407,7 +2511,7 @@
                             },
                             {
                                 "name": "probe17",
-                                "id": 35,
+                                "id": 37,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": true,
@@ -2423,7 +2527,7 @@
                             },
                             {
                                 "name": "probe17",
-                                "id": 36,
+                                "id": 38,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": true,
@@ -2439,7 +2543,7 @@
                             },
                             {
                                 "name": "probe18",
-                                "id": 37,
+                                "id": 39,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": true,
@@ -2455,7 +2559,7 @@
                             },
                             {
                                 "name": "probe18",
-                                "id": 38,
+                                "id": 40,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": true,
@@ -2471,7 +2575,7 @@
                             },
                             {
                                 "name": "probe18",
-                                "id": 39,
+                                "id": 41,
                                 "type": "DATA_TRIGGER",
                                 "direction": "IN",
                                 "isVector": true,

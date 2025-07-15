@@ -1,43 +1,45 @@
 {
    "ActiveEmotionalView":"Default View",
-   "Default View_ScaleFactor":"0.801575",
-   "Default View_TopLeft":"-237,2",
+   "Default View_ScaleFactor":"0.754074",
+   "Default View_TopLeft":"-359,3",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.5.8 2022-09-21 7111 VDI=41 GEI=38 GUI=JA:10.0 TLS
 #  -string -flagsOSRD
-preplace port port-id_clk_0 -pg 1 -lvl 0 -x 0 -y 170 -defaultsOSRD
-preplace port port-id_reset_0 -pg 1 -lvl 0 -x 0 -y 410 -defaultsOSRD
+preplace port port-id_clk_0 -pg 1 -lvl 0 -x 0 -y 160 -defaultsOSRD
+preplace port port-id_reset_0 -pg 1 -lvl 0 -x 0 -y 430 -defaultsOSRD
 preplace port port-id_rx_0 -pg 1 -lvl 0 -x 0 -y 20 -defaultsOSRD
 preplace port port-id_tx_0 -pg 1 -lvl 4 -x 790 -y 120 -defaultsOSRD
-preplace inst axi_core_0 -pg 1 -lvl 2 -x 370 -y 400 -defaultsOSRD
+preplace inst axi_core_0 -pg 1 -lvl 2 -x 370 -y 420 -defaultsOSRD
 preplace inst axi_uartlite_0 -pg 1 -lvl 3 -x 650 -y 110 -defaultsOSRD
-preplace inst ila_1 -pg 1 -lvl 1 -x 130 -y 240 -defaultsOSRD
-preplace inst ila_0 -pg 1 -lvl 3 -x 650 -y 410 -defaultsOSRD
-preplace netloc axi_core_0_reset_n 1 2 1 520 130n
-preplace netloc axi_uartlite_0_tx 1 3 1 N 120
-preplace netloc clk_0_1 1 0 3 20 170 230 160 530
-preplace netloc reset_0_1 1 0 2 N 410 N
-preplace netloc rx_0_1 1 0 4 NJ 20 N 20 NJ 20 770
-preplace netloc axi_core_0_p_next_inc 1 2 1 N 260
+preplace inst ila_1 -pg 1 -lvl 1 -x 130 -y 230 -defaultsOSRD
+preplace inst ila_0 -pg 1 -lvl 3 -x 650 -y 430 -defaultsOSRD
 preplace netloc axi_core_0_output_port 1 2 1 N 280
-preplace netloc axi_core_0_p_i_address 1 2 1 N 300
-preplace netloc axi_core_0_p_i_data_valid 1 2 1 N 320
-preplace netloc axi_core_0_p_c_i_address 1 2 1 N 340
 preplace netloc axi_core_0_p_A 1 2 1 N 380
-preplace netloc axi_core_0_p_B 1 2 1 N 400
 preplace netloc axi_core_0_p_ALUOp 1 2 1 N 420
+preplace netloc axi_core_0_p_B 1 2 1 N 400
 preplace netloc axi_core_0_p_addr 1 2 1 N 440
-preplace netloc axi_core_0_p_rf 1 2 1 N 460
-preplace netloc axi_core_0_p_output_valid 1 2 1 N 480
+preplace netloc axi_core_0_p_c_d_readM 1 2 1 N 520
+preplace netloc axi_core_0_p_c_i_address 1 2 1 N 340
 preplace netloc axi_core_0_p_c_i_data 1 2 1 N 360
 preplace netloc axi_core_0_p_d_readM 1 2 1 N 500
 preplace netloc axi_core_0_p_data_bank 1 2 1 N 580
-preplace netloc axi_core_0_p_ls 1 2 1 N 560
 preplace netloc axi_core_0_p_hit 1 2 1 N 540
-preplace netloc axi_core_0_p_c_d_readM 1 2 1 N 520
+preplace netloc axi_core_0_p_i_address 1 2 1 N 300
+preplace netloc axi_core_0_p_i_data_valid 1 2 1 N 320
+preplace netloc axi_core_0_p_ls 1 2 1 N 560
+preplace netloc axi_core_0_p_next_inc 1 2 1 N 260
+preplace netloc axi_core_0_p_output_valid 1 2 1 N 480
+preplace netloc axi_core_0_p_rf 1 2 1 N 460
+preplace netloc axi_core_0_reset_n 1 2 1 520 130n
+preplace netloc axi_uartlite_0_tx 1 3 1 N 120
+preplace netloc clk_0_1 1 0 3 20 160 230 160 530
+preplace netloc reset_0_1 1 0 2 N 430 N
+preplace netloc rx_0_1 1 0 4 NJ 20 N 20 NJ 20 770
+preplace netloc axi_core_0_p_valid 1 2 1 N 600
+preplace netloc axi_core_0_p_address 1 2 1 N 620
 preplace netloc axi_core_0_interface_aximm 1 0 3 30 150 N 150 510
 levelinfo -pg 1 0 130 370 650 790
-pagesize -pg 1 -db -bbox -sgen -110 0 870 640
+pagesize -pg 1 -db -bbox -sgen -110 0 870 680
 "
 }
 {

@@ -41,8 +41,10 @@ module cpu(
         output p_c_d_readM,
         
         output p_hit,
-        output p_ls,
-        output [16* `WORD_SIZE - 1: 0] p_data_bank
+        output [1:0] p_ls,
+        output [16* `WORD_SIZE - 1: 0] p_data_bank,
+        output [3:0] p_valid,
+        output [`WORD_SIZE-1:0] p_address
         
 );
     // Datapath - control Unit
@@ -220,6 +222,8 @@ module cpu(
             .mem_data_valid(d_data_valid),
             .p_hit(p_hit),
             .p_ls(p_ls),
-            .p_data_bank(p_data_bank)
+            .p_data_bank(p_data_bank),
+            .p_valid(p_valid),
+            .p_address(p_address)
         );
 endmodule

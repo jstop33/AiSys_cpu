@@ -91,7 +91,9 @@ module design_1_axi_core_0_2 (
   p_c_d_readM,
   p_hit,
   p_ls,
-  p_data_bank
+  p_data_bank,
+  p_valid,
+  p_address
 );
 
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm ARADDR" *)
@@ -154,8 +156,10 @@ output wire p_output_valid;
 output wire p_d_readM;
 output wire p_c_d_readM;
 output wire p_hit;
-output wire p_ls;
+output wire [1 : 0] p_ls;
 output wire [255 : 0] p_data_bank;
+output wire [3 : 0] p_valid;
+output wire [15 : 0] p_address;
 
   axi_core #(
     .READ_STAT_ADDR_Rx(3'B000),
@@ -203,6 +207,8 @@ output wire [255 : 0] p_data_bank;
     .p_c_d_readM(p_c_d_readM),
     .p_hit(p_hit),
     .p_ls(p_ls),
-    .p_data_bank(p_data_bank)
+    .p_data_bank(p_data_bank),
+    .p_valid(p_valid),
+    .p_address(p_address)
   );
 endmodule

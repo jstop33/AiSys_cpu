@@ -65,9 +65,10 @@ module axi_core (
     output p_c_d_readM,
       
     output p_hit,
-    output p_ls,
-    output [16* `WORD_SIZE - 1: 0] p_data_bank
-    
+    output [1:0] p_ls,
+    output [16* `WORD_SIZE - 1: 0] p_data_bank,
+    output [3:0] p_valid,
+    output [`WORD_SIZE-1:0] p_address   
         );
     
     
@@ -115,7 +116,8 @@ module axi_core (
     reg [`WORD_SIZE*10 - 1:0] r_queue;
 
     cpu_top CPU(clk, !reset, output_port, output_valid, num_inst, w_mem_data, w_mem_data_valid, p_next_inc
-    ,p_i_address, p_i_data_valid, p_c_i_address, p_c_i_data, p_A, p_B,p_ALUOp, p_addr,p_rf,p_d_readM, p_c_d_readM, p_hit, p_ls, p_data_bank);
+    ,p_i_address, p_i_data_valid, p_c_i_address, p_c_i_data, p_A, p_B,p_ALUOp, p_addr,p_rf,p_d_readM, p_c_d_readM, p_hit, p_ls, p_data_bank
+    , p_valid, p_address);
     
     
     

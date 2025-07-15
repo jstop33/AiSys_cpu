@@ -368,11 +368,23 @@
             "direction": "O"
           },
           "p_ls": {
-            "direction": "O"
+            "direction": "O",
+            "left": "1",
+            "right": "0"
           },
           "p_data_bank": {
             "direction": "O",
             "left": "255",
+            "right": "0"
+          },
+          "p_valid": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "p_address": {
+            "direction": "O",
+            "left": "15",
             "right": "0"
           }
         },
@@ -410,16 +422,25 @@
             "value": "Native"
           },
           "C_NUM_OF_PROBES": {
-            "value": "17"
+            "value": "19"
           },
           "C_PROBE10_WIDTH": {
             "value": "64"
           },
-          "C_PROBE15_WIDTH": {
+          "C_PROBE14_WIDTH": {
             "value": "1"
+          },
+          "C_PROBE15_WIDTH": {
+            "value": "2"
           },
           "C_PROBE16_WIDTH": {
             "value": "256"
+          },
+          "C_PROBE17_WIDTH": {
+            "value": "4"
+          },
+          "C_PROBE18_WIDTH": {
+            "value": "16"
           },
           "C_PROBE3_WIDTH": {
             "value": "1"
@@ -468,6 +489,12 @@
         "ports": [
           "axi_core_0/p_addr",
           "ila_0/probe9"
+        ]
+      },
+      "axi_core_0_p_address": {
+        "ports": [
+          "axi_core_0/p_address",
+          "ila_0/probe18"
         ]
       },
       "axi_core_0_p_c_d_readM": {
@@ -540,6 +567,12 @@
         "ports": [
           "axi_core_0/p_rf",
           "ila_0/probe10"
+        ]
+      },
+      "axi_core_0_p_valid": {
+        "ports": [
+          "axi_core_0/p_valid",
+          "ila_0/probe17"
         ]
       },
       "axi_core_0_reset_n": {

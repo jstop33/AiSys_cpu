@@ -74,7 +74,24 @@ module design_1_axi_core_0_2 (
   wvalid,
   clk,
   reset,
-  reset_n
+  reset_n,
+  p_next_inc,
+  output_port,
+  p_i_address,
+  p_i_data_valid,
+  p_c_i_address,
+  p_c_i_data,
+  p_A,
+  p_B,
+  p_ALUOp,
+  p_addr,
+  p_rf,
+  p_output_valid,
+  p_d_readM,
+  p_c_d_readM,
+  p_hit,
+  p_ls,
+  p_data_bank
 );
 
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm ARADDR" *)
@@ -122,6 +139,23 @@ input wire reset;
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME reset_n, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 reset_n RST" *)
 output wire reset_n;
+output wire [15 : 0] p_next_inc;
+output wire [15 : 0] output_port;
+output wire [15 : 0] p_i_address;
+output wire p_i_data_valid;
+output wire [15 : 0] p_c_i_address;
+output wire [15 : 0] p_c_i_data;
+output wire [15 : 0] p_A;
+output wire [15 : 0] p_B;
+output wire [15 : 0] p_ALUOp;
+output wire [5 : 0] p_addr;
+output wire [63 : 0] p_rf;
+output wire p_output_valid;
+output wire p_d_readM;
+output wire p_c_d_readM;
+output wire p_hit;
+output wire p_ls;
+output wire [255 : 0] p_data_bank;
 
   axi_core #(
     .READ_STAT_ADDR_Rx(3'B000),
@@ -152,6 +186,23 @@ output wire reset_n;
     .wvalid(wvalid),
     .clk(clk),
     .reset(reset),
-    .reset_n(reset_n)
+    .reset_n(reset_n),
+    .p_next_inc(p_next_inc),
+    .output_port(output_port),
+    .p_i_address(p_i_address),
+    .p_i_data_valid(p_i_data_valid),
+    .p_c_i_address(p_c_i_address),
+    .p_c_i_data(p_c_i_data),
+    .p_A(p_A),
+    .p_B(p_B),
+    .p_ALUOp(p_ALUOp),
+    .p_addr(p_addr),
+    .p_rf(p_rf),
+    .p_output_valid(p_output_valid),
+    .p_d_readM(p_d_readM),
+    .p_c_d_readM(p_c_d_readM),
+    .p_hit(p_hit),
+    .p_ls(p_ls),
+    .p_data_bank(p_data_bank)
   );
 endmodule

@@ -50,7 +50,14 @@ module datapath #(parameter WORD_SIZE = 16)(
         input d_MemRead,
         input isWWD,
         output [15:0] p_next_inc,
-        output [1:0] c_IF_valid
+        output [1:0] c_IF_valid,
+        // probing
+        output [15:0] p_A,
+        output [15:0] p_B,
+        output [15:0] p_ALU,
+        output [4:0] p_ALUOp,
+        output [5:0] p_addr,
+        output [63:0] p_rf
         
     );
     reg [WORD_SIZE-1:0] ALUOut;
@@ -177,7 +184,11 @@ module datapath #(parameter WORD_SIZE = 16)(
     assign rt = r_rt;
     assign output_valid = r_output_valid;
     
-    assign p_next_A = next_A;
+    assign p_A = A;
+    assign p_B = B;
+    assign p_ALU = ALU;
+    assign p_ALUOp = ID_ALUOperation;
+    
     assign p_next_inc = next_inc;
     assign c_IF_valid = IF_valid;
     
@@ -220,7 +231,9 @@ module datapath #(parameter WORD_SIZE = 16)(
         .addr3(in_addr3),
         .data1(next_A),
         .data2(next_B),
-        .data3(in_writeData)
+        .data3(in_writeData),
+        .p_addr(p_addr),
+        .p_rf(p_rf)
     );
     always @(*) begin // �޸� �� access
             //r_d_address = ALUOut;       

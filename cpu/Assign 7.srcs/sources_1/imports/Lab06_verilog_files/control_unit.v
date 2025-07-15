@@ -20,8 +20,6 @@ module control_unit(
     output RegWrite,
     output d_MemWrite,
     output d_MemRead,
-    //output i_ReadM,
-    //output i_WriteM,
     output isWWD
     );
     

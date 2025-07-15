@@ -27,7 +27,23 @@ module cpu(
         output [`WORD_SIZE-1:0] output_port, 
         output output_valid,
         output is_halted,      
-        output [15:0] p_next_inc
+        output [15:0] p_next_inc,
+        
+        // probing
+        output [15:0] p_c_i_address,
+        output [15:0] p_c_i_data,
+        output [15:0] p_A,
+        output [15:0] p_B,
+        output [15:0] p_ALUOp,
+        output [5:0] p_addr,
+        output [63:0] p_rf,
+        
+        output p_c_d_readM,
+        
+        output p_hit,
+        output p_ls,
+        output [16* `WORD_SIZE - 1: 0] p_data_bank
+        
 );
     // Datapath - control Unit
     wire [3:0] opcode;
@@ -65,6 +81,11 @@ module cpu(
     wire c_i_data_valid;
     wire c_d_data_valid;
     wire [1:0] IF_valid;
+    
+    assign p_c_i_address = c_i_address;
+    assign p_c_i_data = c_t_cpu_i_data;
+    assign p_c_d_readM = c_d_readM;
+    
     
     
  control_unit Control(
@@ -140,7 +161,13 @@ module cpu(
         
         .dataStall(dataStall),
         .p_next_inc(p_next_inc),
-        .c_IF_valid(IF_valid)
+        .c_IF_valid(IF_valid),
+        .p_A(p_A),
+        .p_B(p_B),
+        .p_ALU(p_ALU),
+        .p_ALUOp(p_ALUOp),
+        .p_addr(p_addr),
+        .p_rf(p_rf)
         );    
     datastall_unit 
         DS_UNIT(
@@ -190,6 +217,9 @@ module cpu(
             .t_cpu_data_valid(c_d_data_valid),
             .f_mem_data(in_d_data),   
             .t_mem_data(out_d_data),   
-            .mem_data_valid(d_data_valid)
+            .mem_data_valid(d_data_valid),
+            .p_hit(p_hit),
+            .p_ls(p_ls),
+            .p_data_bank(p_data_bank)
         );
 endmodule

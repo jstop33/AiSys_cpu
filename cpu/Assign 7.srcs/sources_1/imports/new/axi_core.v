@@ -43,7 +43,30 @@ module axi_core (
     
     input clk,
     input reset,
-    output reset_n
+    output reset_n,
+    
+    // for probing
+    output [15:0] p_next_inc,
+    output [15:0] output_port,
+    // for probing
+    output [15:0] p_i_address,
+    output p_i_data_valid,
+    // probing
+    output [15:0] p_c_i_address,
+    output [15:0] p_c_i_data,
+    output [15:0] p_A,
+    output [15:0] p_B,
+    output [15:0] p_ALUOp,
+    output [5:0] p_addr,
+    output [63:0] p_rf,
+    output p_output_valid,
+      
+    output p_d_readM,
+    output p_c_d_readM,
+      
+    output p_hit,
+    output p_ls,
+    output [16* `WORD_SIZE - 1: 0] p_data_bank
     
         );
     
@@ -63,7 +86,6 @@ module axi_core (
     
     reg [7:0] x_num_q;
     reg [7:0] next_x_num_q;
-    wire [15:0] output_port;
     wire [15:0] num_inst;
     wire output_valid;
     reg [15:0] last_p_next_inc;
@@ -92,7 +114,8 @@ module axi_core (
     reg next_w_mem_data_valid;
     reg [`WORD_SIZE*10 - 1:0] r_queue;
 
-    cpu_top CPU(clk, !reset, output_port, output_valid, num_inst, w_mem_data, w_mem_data_valid, p_next_inc);
+    cpu_top CPU(clk, !reset, output_port, output_valid, num_inst, w_mem_data, w_mem_data_valid, p_next_inc
+    ,p_i_address, p_i_data_valid, p_c_i_address, p_c_i_data, p_A, p_B,p_ALUOp, p_addr,p_rf,p_d_readM, p_c_d_readM, p_hit, p_ls, p_data_bank);
     
     
     
@@ -127,6 +150,7 @@ module axi_core (
     assign p_buffer_decrease = buffer_decrease;
     assign p_x_num_q = x_num_q;
     assign queue = r_queue;
+    
     
     always @(*) begin       
        r_queue [ 1*`WORD_SIZE - 1: 0*`WORD_SIZE] = x_data_reg[0];

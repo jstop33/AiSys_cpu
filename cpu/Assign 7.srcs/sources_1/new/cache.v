@@ -37,7 +37,11 @@ module cache(
     output t_cpu_data_valid,
     input [4*`WORD_SIZE - 1:0] f_mem_data,
     output [4*`WORD_SIZE - 1:0] t_mem_data,
-    input mem_data_valid
+    input mem_data_valid,
+    
+    output p_hit,
+    output p_ls,
+    output [16* `WORD_SIZE - 1: 0] p_data_bank
     );
     reg [15:0] addr_store [0:5];
     reg [15:0] data_store [0:5];
@@ -98,6 +102,10 @@ module cache(
     assign t_mem_Read = r_t_mem_Read;
     assign t_mem_Write = r_t_mem_Write;
     assign t_cpu_data_valid = r_t_cpu_data_valid;
+    
+    assign p_hit = hit;
+    assign p_ls = ls;
+    assign p_data_bank = {data_bank[3], data_bank[2], data_bank[1], data_bank[0]};
     
     
     // ���� �������� �۾��ϴ��� ����
@@ -204,11 +212,9 @@ module cache(
                 next_r_mem_data = data_bank[idx];
                 next_t_mem_Write = 1;
                 next_dirty = 0; 
-                next_t_mem_Read = 0;
-                
+                next_t_mem_Read = 0;               
             end
             else begin 
-                //next_r_mem_data = 64'bz;
                 next_t_mem_Write = 0;
                 next_t_mem_Read = 1;
                 
@@ -275,7 +281,7 @@ module cache(
                 data_bank[idx] <= next_data_bank;
                 r_t_mem_Write <= next_t_mem_Write;
                 r_t_mem_Read <= next_t_mem_Read;
-                dirty[idx] <= next_dirty; // �̹� ������ ������ -> dirty�� �ʿ����
+                dirty[idx] <= next_dirty; // 
                 tag_bank[idx] <= next_tag;
                 r_mem_data <= next_r_mem_data;
                 valid[idx] <= next_valid;   

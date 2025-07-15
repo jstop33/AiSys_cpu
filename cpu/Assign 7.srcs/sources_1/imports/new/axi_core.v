@@ -68,7 +68,12 @@ module axi_core (
     output [1:0] p_ls,
     output [16* `WORD_SIZE - 1: 0] p_data_bank,
     output [3:0] p_valid,
-    output [`WORD_SIZE-1:0] p_address   
+    output [`WORD_SIZE-1:0] p_address,
+    
+    output [`WORD_SIZE*10 - 1:0] queue,  
+    output [7:0] p_x_num_q,
+    output p_cpu_rx_valid,
+    output p_buffer_decrease
         );
     
     

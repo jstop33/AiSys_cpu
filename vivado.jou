@@ -3,8 +3,8 @@
 # SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
 # IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
 # SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
-# Start of session at: Mon Jul 14 13:04:50 2025
-# Process ID: 151210
+# Start of session at: Tue Jul 15 14:24:33 2025
+# Process ID: 270500
 # Current directory: /home/jstop33/Desktop/AiSys_cpu
 # Command line: vivado
 # Log file: /home/jstop33/Desktop/AiSys_cpu/vivado.log
@@ -14,87 +14,6 @@
 start_gui
 open_project {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.xpr}
 update_compile_order -fileset sources_1
-update_module_reference design_1_axi_core_0_2
-startgroup
-create_bd_cell -type ip -vlnv xilinx.com:ip:ila:6.2 ila_0
-endgroup
-set_property location {4 951 397} [get_bd_cells ila_0]
-set_property -dict [list \
-  CONFIG.C_MONITOR_TYPE {Native} \
-  CONFIG.C_NUM_OF_PROBES {11} \
-  CONFIG.C_PROBE10_WIDTH {64} \
-  CONFIG.C_PROBE9_WIDTH {5} \
-] [get_bd_cells ila_0]
-set_property location {3 948 547} [get_bd_cells ila_0]
-connect_bd_net [get_bd_pins axi_core_0/p_next_inc] [get_bd_pins ila_0/clk]
-connect_bd_net [get_bd_pins axi_core_0/output_port] [get_bd_pins ila_0/probe0]
-connect_bd_net [get_bd_pins axi_core_0/p_c_i_address] [get_bd_pins ila_0/probe1]
-undo
-connect_bd_net [get_bd_pins axi_core_0/p_i_address] [get_bd_pins ila_0/probe1]
-connect_bd_net [get_bd_pins axi_core_0/p_i_data_valid] [get_bd_pins ila_0/probe2]
-connect_bd_net [get_bd_pins axi_core_0/p_c_i_address] [get_bd_pins ila_0/probe3]
-connect_bd_net [get_bd_pins axi_core_0/c_i_data] [get_bd_pins ila_0/probe4]
-connect_bd_net [get_bd_pins axi_core_0/p_A] [get_bd_pins ila_0/probe5]
-connect_bd_net [get_bd_pins axi_core_0/p_B] [get_bd_pins ila_0/probe6]
-connect_bd_net [get_bd_pins axi_core_0/p_ALUOp] [get_bd_pins ila_0/probe7]
-connect_bd_net [get_bd_pins axi_core_0/p_addr] [get_bd_pins ila_0/probe8]
-connect_bd_net [get_bd_pins axi_core_0/p_rf] [get_bd_pins ila_0/probe9]
-undo
-undo
-undo
-undo
-undo
-undo
-undo
-undo
-undo
-undo
-undo
-connect_bd_net [get_bd_pins axi_core_0/p_next_inc] [get_bd_pins ila_0/probe0]
-connect_bd_net [get_bd_pins axi_core_0/output_port] [get_bd_pins ila_0/probe1]
-connect_bd_net [get_bd_pins axi_core_0/p_i_address] [get_bd_pins ila_0/probe2]
-connect_bd_net [get_bd_pins axi_core_0/p_i_data_valid] [get_bd_pins ila_0/probe3]
-connect_bd_net [get_bd_pins axi_core_0/p_c_i_address] [get_bd_pins ila_0/probe4]
-connect_bd_net [get_bd_pins axi_core_0/c_i_data] [get_bd_pins ila_0/probe5]
-connect_bd_net [get_bd_pins axi_core_0/p_A] [get_bd_pins ila_0/probe6]
-connect_bd_net [get_bd_pins axi_core_0/p_B] [get_bd_pins ila_0/probe7]
-connect_bd_net [get_bd_pins axi_core_0/p_ALUOp] [get_bd_pins ila_0/probe8]
-connect_bd_net [get_bd_pins axi_core_0/p_addr] [get_bd_pins ila_0/probe9]
-connect_bd_net [get_bd_pins axi_core_0/p_rf] [get_bd_pins ila_0/probe10]
-connect_bd_net [get_bd_ports clk_0] [get_bd_pins ila_0/clk]
-regenerate_bd_layout -routing
-validate_bd_design
-save_bd_design
-reset_run synth_1
-launch_runs synth_1 -jobs 20
-wait_on_run synth_1
-reset_run synth_1
-reset_run design_1_ila_1_0_synth_1
-reset_run design_1_axi_core_0_2_synth_1
-reset_run design_1_ila_0_0_synth_1
-startgroup
-set_property CONFIG.C_PROBE9_WIDTH {6} [get_bd_cells ila_0]
-endgroup
-validate_bd_design
-save_bd_design
-launch_runs synth_1 -jobs 20
-wait_on_run synth_1
-launch_runs impl_1 -jobs 20
-wait_on_run impl_1
-reset_run synth_1
-launch_runs synth_1 -jobs 20
-wait_on_run synth_1
-launch_runs impl_1 -jobs 20
-wait_on_run impl_1
-reset_run impl_1
-launch_runs impl_1 -jobs 20
-wait_on_run impl_1
-launch_runs synth_1 -jobs 20
-wait_on_run synth_1
-launch_runs impl_1 -jobs 20
-wait_on_run impl_1
-launch_runs impl_1 -to_step write_bitstream -jobs 20
-wait_on_run impl_1
 open_hw_manager
 connect_hw_server -allow_non_jtag
 open_hw_target
@@ -103,45 +22,88 @@ set_property PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl
 set_property FULL_PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
 current_hw_device [get_hw_devices xc7a100t_0]
 refresh_hw_device [lindex [get_hw_devices xc7a100t_0] 0]
-display_hw_ila_data [ get_hw_ila_data hw_ila_data_1 -of_objects [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_1"}]]
+display_hw_ila_data [ get_hw_ila_data hw_ila_data_1 -of_objects [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]]
+display_hw_ila_data [ get_hw_ila_data hw_ila_data_2 -of_objects [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_1"}]]
 set_property PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
 set_property FULL_PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
 set_property PROGRAM.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.bit} [get_hw_devices xc7a100t_0]
 program_hw_devices [get_hw_devices xc7a100t_0]
 refresh_hw_device [lindex [get_hw_devices xc7a100t_0] 0]
-display_hw_ila_data [ get_hw_ila_data hw_ila_data_2 -of_objects [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_1"}]]
-add_wave -into {hw_ila_data_1.wcfg} -radix hex { {design_1_i/axi_core_0_c_i_data} {design_1_i/axi_core_0_output_port} {design_1_i/axi_core_0_p_A} {design_1_i/axi_core_0_p_addr} {design_1_i/axi_core_0_p_ALUOp} {design_1_i/axi_core_0_p_B} {design_1_i/axi_core_0_p_c_i_address} {design_1_i/axi_core_0_p_i_address} {design_1_i/axi_core_0_p_i_data_valid} {design_1_i/axi_core_0_p_next_inc} {design_1_i/axi_core_0_p_rf} }
-set_property CONTROL.WINDOW_COUNT 64 [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
-set_property TRIGGER_COMPARE_VALUE eq16'bXXXX_XXXX_XXXX_XXXX [get_hw_probes design_1_i/axi_core_0_p_i_data_valid -of_objects [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]]
-save_wave_config {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.hw/hw_1/wave/hw_ila_data_1/hw_ila_data_1.wcfg}
+run_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
+wait_on_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
+display_hw_ila_data [upload_hw_ila_data [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]]
+set_property PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
+set_property FULL_PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
+set_property PROGRAM.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.bit} [get_hw_devices xc7a100t_0]
+program_hw_devices [get_hw_devices xc7a100t_0]
+refresh_hw_device [lindex [get_hw_devices xc7a100t_0] 0]
+run_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
+wait_on_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
+display_hw_ila_data [upload_hw_ila_data [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]]
 save_wave_config {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.hw/hw_1/wave/hw_ila_data_2/hw_ila_data_2.wcfg}
+save_wave_config {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.hw/hw_1/wave/hw_ila_data_1/hw_ila_data_1.wcfg}
 close_hw_manager
 update_module_reference design_1_axi_core_0_2
 startgroup
-set_property CONFIG.C_NUM_OF_PROBES {12} [get_bd_cells ila_0]
-delete_bd_objs [get_bd_nets axi_core_0_c_i_data]
+set_property CONFIG.C_NUM_OF_PROBES {23} [get_bd_cells ila_0]
 endgroup
-connect_bd_net [get_bd_pins axi_core_0/p_output_valid] [get_bd_pins ila_0/probe11]
 startgroup
-set_property CONFIG.C_PROBE3_WIDTH {1} [get_bd_cells ila_0]
+set_property -dict [list \
+  CONFIG.C_PROBE14_WIDTH {2} \
+  CONFIG.C_PROBE15_WIDTH {256} \
+  CONFIG.C_PROBE16_WIDTH {4} \
+  CONFIG.C_PROBE17_WIDTH {16} \
+  CONFIG.C_PROBE18_WIDTH {160} \
+  CONFIG.C_PROBE19_WIDTH {8} \
+] [get_bd_cells ila_0]
 endgroup
-connect_bd_net [get_bd_pins axi_core_0/p_c_i_data] [get_bd_pins ila_0/probe5]
 regenerate_bd_layout -routing
-validate_bd_design
-reset_run design_1_ila_0_0_synth_1
+startgroup
+set_property -dict [list \
+  CONFIG.C_PROBE14_WIDTH {1} \
+  CONFIG.C_PROBE15_WIDTH {2} \
+  CONFIG.C_PROBE16_WIDTH {256} \
+  CONFIG.C_PROBE17_WIDTH {4} \
+  CONFIG.C_PROBE18_WIDTH {16} \
+  CONFIG.C_PROBE19_WIDTH {160} \
+  CONFIG.C_PROBE20_WIDTH {8} \
+] [get_bd_cells ila_0]
+endgroup
+connect_bd_net [get_bd_pins axi_core_0/p_hit] [get_bd_pins ila_0/probe14]
+connect_bd_net [get_bd_pins axi_core_0/p_hit] [get_bd_pins ila_0/probe15]
+undo
+connect_bd_net [get_bd_pins axi_core_0/p_ls] [get_bd_pins ila_0/probe15]
+connect_bd_net [get_bd_pins axi_core_0/p_data_bank] [get_bd_pins ila_0/probe16]
+connect_bd_net [get_bd_pins axi_core_0/p_valid] [get_bd_pins ila_0/probe17]
+connect_bd_net [get_bd_pins axi_core_0/p_address] [get_bd_pins ila_0/probe18]
+connect_bd_net [get_bd_pins axi_core_0/queue] [get_bd_pins ila_0/probe19]
+connect_bd_net [get_bd_pins axi_core_0/p_cpu_rx_valid] [get_bd_pins ila_0/probe20]
+undo
+connect_bd_net [get_bd_pins axi_core_0/p_cpu_rx_valid] [get_bd_pins ila_0/probe20]
+undo
+connect_bd_net [get_bd_pins axi_core_0/p_cpu_rx_valid] [get_bd_pins ila_0/probe20]
+undo
+connect_bd_net [get_bd_pins axi_core_0/p_cpu_rx_valid] [get_bd_pins ila_0/probe20]
+undo
+connect_bd_net [get_bd_pins axi_core_0/p_x_num_q] [get_bd_pins ila_0/probe20]
+connect_bd_net [get_bd_pins axi_core_0/p_cpu_rx_valid] [get_bd_pins ila_0/probe21]
+connect_bd_net [get_bd_pins axi_core_0/p_buffer_decrease] [get_bd_pins ila_0/probe22]
 save_bd_design
-reset_run synth_1
-launch_runs synth_1 -jobs 20
-wait_on_run synth_1
-reset_run synth_1
-reset_run design_1_ila_0_0_synth_1
-reset_run design_1_axi_core_0_2_synth_1
 launch_runs synth_1 -jobs 20
 wait_on_run synth_1
 reset_run design_1_axi_core_0_2_synth_1
 reset_run synth_1
 launch_runs synth_1 -jobs 20
 wait_on_run synth_1
+launch_simulation
+open_wave_config {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sim_1/imports/cpu/cpu_TB_behav.wcfg}
+source uart_mem_tb.tcl
+reset_run design_1_axi_core_0_2_synth_1
+reset_run synth_1
+launch_runs synth_1 -jobs 20
+wait_on_run synth_1
+open_bd_design {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/bd/design_1/design_1.bd}
+open_bd_design {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/bd/design_1/design_1.bd}
 reset_run synth_1
 reset_run design_1_axi_core_0_2_synth_1
 launch_runs synth_1 -jobs 20
@@ -150,6 +112,7 @@ launch_runs impl_1 -jobs 20
 wait_on_run impl_1
 launch_runs impl_1 -to_step write_bitstream -jobs 20
 wait_on_run impl_1
+open_run impl_1
 open_hw_manager
 connect_hw_server -allow_non_jtag
 open_hw_target
@@ -165,102 +128,70 @@ program_hw_devices [get_hw_devices xc7a100t_0]
 refresh_hw_device [lindex [get_hw_devices xc7a100t_0] 0]
 display_hw_ila_data [ get_hw_ila_data hw_ila_data_1 -of_objects [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]]
 display_hw_ila_data [ get_hw_ila_data hw_ila_data_2 -of_objects [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_1"}]]
-add_wave -into {hw_ila_data_1.wcfg} -radix hex { {design_1_i/axi_core_0_p_output_valid} }
+run_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_1"}]
+wait_on_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_1"}]
+display_hw_ila_data [upload_hw_ila_data [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_1"}]]
+set_property PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
+set_property FULL_PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
+set_property PROGRAM.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.bit} [get_hw_devices xc7a100t_0]
+program_hw_devices [get_hw_devices xc7a100t_0]
+refresh_hw_device [lindex [get_hw_devices xc7a100t_0] 0]
 run_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
-wait_on_hw_ila -timeout 0 [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
+wait_on_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
 display_hw_ila_data [upload_hw_ila_data [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]]
+add_wave -into {hw_ila_data_1.wcfg} -radix hex { {design_1_i/axi_core_0_p_x_num_q} {design_1_i/axi_core_0_queue} }
+add_wave -into {hw_ila_data_1.wcfg} -radix hex { {design_1_i/axi_core_0_p_cpu_rx_valid} {design_1_i/axi_core_0_p_buffer_decrease} }
+save_wave_config {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.hw/hw_1/wave/hw_ila_data_2/hw_ila_data_2.wcfg}
 save_wave_config {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.hw/hw_1/wave/hw_ila_data_1/hw_ila_data_1.wcfg}
-set_property CONTROL.TRIGGER_POSITION 7 [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
+close_hw_manager
+open_hw_manager
+connect_hw_server -allow_non_jtag
+open_hw_target
+set_property PROGRAM.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.bit} [get_hw_devices xc7a100t_0]
 set_property PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
 set_property FULL_PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
-set_property PROGRAM.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.bit} [get_hw_devices xc7a100t_0]
-program_hw_devices [get_hw_devices xc7a100t_0]
+current_hw_device [get_hw_devices xc7a100t_0]
 refresh_hw_device [lindex [get_hw_devices xc7a100t_0] 0]
+display_hw_ila_data [ get_hw_ila_data hw_ila_data_1 -of_objects [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]]
 display_hw_ila_data [ get_hw_ila_data hw_ila_data_2 -of_objects [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_1"}]]
-run_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_1"}]
-set_property PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
-set_property FULL_PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
-set_property PROGRAM.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.bit} [get_hw_devices xc7a100t_0]
-program_hw_devices [get_hw_devices xc7a100t_0]
-refresh_hw_device [lindex [get_hw_devices xc7a100t_0] 0]
-run_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_1"}]
-wait_on_hw_ila -timeout 0 [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_1"}]
-display_hw_ila_data [upload_hw_ila_data [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_1"}]]
-set_property PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
-set_property FULL_PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
-set_property PROGRAM.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.bit} [get_hw_devices xc7a100t_0]
-program_hw_devices [get_hw_devices xc7a100t_0]
-refresh_hw_device [lindex [get_hw_devices xc7a100t_0] 0]
-run_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_1"}]
-wait_on_hw_ila -timeout 0 [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_1"}]
-display_hw_ila_data [upload_hw_ila_data [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_1"}]]
+run_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
+wait_on_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
+display_hw_ila_data [upload_hw_ila_data [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]]
 set_property PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
 set_property FULL_PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
 set_property PROGRAM.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.bit} [get_hw_devices xc7a100t_0]
 program_hw_devices [get_hw_devices xc7a100t_0]
 refresh_hw_device [lindex [get_hw_devices xc7a100t_0] 0]
 run_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
-wait_on_hw_ila -timeout 0 [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
-display_hw_ila_data [upload_hw_ila_data [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]]
-set_property CONTROL.TRIGGER_POSITION 7 [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_1"}]
-set_property CONTROL.WINDOW_COUNT 64 [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_1"}]
 set_property PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
 set_property FULL_PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
 set_property PROGRAM.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.bit} [get_hw_devices xc7a100t_0]
 program_hw_devices [get_hw_devices xc7a100t_0]
 refresh_hw_device [lindex [get_hw_devices xc7a100t_0] 0]
 run_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
-wait_on_hw_ila -timeout 0 [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
+wait_on_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
 display_hw_ila_data [upload_hw_ila_data [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]]
-update_module_reference design_1_axi_core_0_2
-update_module_reference design_1_axi_core_0_2
-update_module_reference design_1_axi_core_0_2
-startgroup
-set_property -dict [list \
-  CONFIG.C_NUM_OF_PROBES {16} \
-  CONFIG.C_PROBE15_WIDTH {256} \
-] [get_bd_cells ila_0]
-endgroup
-connect_bd_net [get_bd_pins axi_core_0/p_hit] [get_bd_pins ila_0/probe12]
-connect_bd_net [get_bd_pins axi_core_0/p_ls] [get_bd_pins ila_0/probe13]
-undo
-undo
-connect_bd_net [get_bd_pins axi_core_0/p_d_readM] [get_bd_pins ila_0/probe12]
-connect_bd_net [get_bd_pins axi_core_0/p_hit] [get_bd_pins ila_0/probe13]
-connect_bd_net [get_bd_pins axi_core_0/p_ls] [get_bd_pins ila_0/probe14]
-connect_bd_net [get_bd_pins axi_core_0/p_data_bank] [get_bd_pins ila_0/probe15]
-regenerate_bd_layout -routing
-validate_bd_design
-reset_run design_1_ila_0_0_synth_1
-save_bd_design
-launch_runs synth_1 -jobs 20
-wait_on_run synth_1
-reset_run synth_1
-launch_runs impl_1 -jobs 20
-wait_on_run impl_1
-reset_run synth_1
-update_module_reference design_1_axi_core_0_2
-startgroup
-set_property -dict [list \
-  CONFIG.C_NUM_OF_PROBES {17} \
-  CONFIG.C_PROBE15_WIDTH {1} \
-  CONFIG.C_PROBE16_WIDTH {256} \
-] [get_bd_cells ila_0]
-endgroup
-connect_bd_net [get_bd_pins axi_core_0/p_data_bank] [get_bd_pins ila_0/probe16]
-delete_bd_objs [get_bd_nets axi_core_0_p_data_bank]
-connect_bd_net [get_bd_pins axi_core_0/p_data_bank] [get_bd_pins ila_0/probe16]
-delete_bd_objs [get_bd_nets axi_core_0_p_ls]
-connect_bd_net [get_bd_pins axi_core_0/p_ls] [get_bd_pins ila_0/probe15]
-delete_bd_objs [get_bd_nets axi_core_0_p_hit]
-connect_bd_net [get_bd_pins axi_core_0/p_hit] [get_bd_pins ila_0/probe14]
-connect_bd_net [get_bd_pins axi_core_0/p_c_d_readM] [get_bd_pins ila_0/probe13]
-set_property location {3 671 423} [get_bd_cells ila_0]
-regenerate_bd_layout -routing
-validate_bd_design
-reset_run design_1_ila_0_0_synth_1
-save_bd_design
-launch_runs synth_1 -jobs 20
-wait_on_run synth_1
-launch_runs synth_1 -jobs 20
-wait_on_run synth_1
+set_property PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
+set_property FULL_PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
+set_property PROGRAM.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.bit} [get_hw_devices xc7a100t_0]
+program_hw_devices [get_hw_devices xc7a100t_0]
+refresh_hw_device [lindex [get_hw_devices xc7a100t_0] 0]
+run_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
+wait_on_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
+display_hw_ila_data [upload_hw_ila_data [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]]
+set_property PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
+set_property FULL_PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
+set_property PROGRAM.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.bit} [get_hw_devices xc7a100t_0]
+program_hw_devices [get_hw_devices xc7a100t_0]
+refresh_hw_device [lindex [get_hw_devices xc7a100t_0] 0]
+run_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
+wait_on_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
+display_hw_ila_data [upload_hw_ila_data [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]]
+set_property PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
+set_property FULL_PROBES.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.ltx} [get_hw_devices xc7a100t_0]
+set_property PROGRAM.FILE {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/impl_1/design_1_wrapper.bit} [get_hw_devices xc7a100t_0]
+program_hw_devices [get_hw_devices xc7a100t_0]
+refresh_hw_device [lindex [get_hw_devices xc7a100t_0] 0]
+run_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
+wait_on_hw_ila [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]
+display_hw_ila_data [upload_hw_ila_data [get_hw_ilas -of_objects [get_hw_devices xc7a100t_0] -filter {CELL_NAME=~"design_1_i/ila_0"}]]

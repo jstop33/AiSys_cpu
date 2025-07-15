@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Tue Jul 15 12:00:00 2025" VIVADOVERSION="2023.2">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Tue Jul 15 14:33:41 2025" VIVADOVERSION="2023.2">
 
   <SYSTEMINFO ARCH="artix7" BOARD="digilentinc.com:arty-a7-100:part0:1.1" DEVICE="7a100t" NAME="design_1" PACKAGE="csg324" SPEEDGRADE="-1"/>
 
@@ -127,6 +127,11 @@
             <CONNECTION INSTANCE="ila_0" PORT="probe18"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="O" NAME="p_buffer_decrease" SIGIS="undef" SIGNAME="axi_core_0_p_buffer_decrease">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ila_0" PORT="probe22"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="O" NAME="p_c_d_readM" SIGIS="undef" SIGNAME="axi_core_0_p_c_d_readM">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ila_0" PORT="probe13"/>
@@ -140,6 +145,11 @@
         <PORT DIR="O" LEFT="15" NAME="p_c_i_data" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_0_p_c_i_data">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ila_0" PORT="probe5"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="p_cpu_rx_valid" SIGIS="undef" SIGNAME="axi_core_0_p_cpu_rx_valid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ila_0" PORT="probe21"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="p_d_readM" SIGIS="undef" SIGNAME="axi_core_0_p_d_readM">
@@ -190,6 +200,16 @@
         <PORT DIR="O" LEFT="3" NAME="p_valid" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_0_p_valid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ila_0" PORT="probe17"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="7" NAME="p_x_num_q" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_0_p_x_num_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ila_0" PORT="probe20"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="159" NAME="queue" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_0_queue">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ila_0" PORT="probe19"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="31" NAME="rdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_0_rdata">
@@ -703,7 +723,7 @@
         <PARAMETER NAME="C_MU_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_NEXT_SLAVE" VALUE="0"/>
         <PARAMETER NAME="C_NUM_MONITOR_SLOTS" VALUE="1"/>
-        <PARAMETER NAME="C_NUM_OF_PROBES" VALUE="19"/>
+        <PARAMETER NAME="C_NUM_OF_PROBES" VALUE="23"/>
         <PARAMETER NAME="C_PIPE_IFACE" VALUE="1"/>
         <PARAMETER NAME="C_PROBE0_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE0_TYPE" VALUE="0"/>
@@ -1109,7 +1129,7 @@
         <PARAMETER NAME="C_PROBE199_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_PROBE19_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE19_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_PROBE19_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="C_PROBE19_WIDTH" VALUE="160"/>
         <PARAMETER NAME="C_PROBE1_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE1_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_PROBE1_WIDTH" VALUE="16"/>
@@ -1145,7 +1165,7 @@
         <PARAMETER NAME="C_PROBE209_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_PROBE20_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE20_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_PROBE20_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="C_PROBE20_WIDTH" VALUE="8"/>
         <PARAMETER NAME="C_PROBE210_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE210_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_PROBE210_WIDTH" VALUE="1"/>
@@ -3784,7 +3804,7 @@
         <PARAMETER NAME="C_SLOT_0_AXI_ARUSER_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_SLOT_0_AXI_AWUSER_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_SLOT_0_AXI_BUSER_WIDTH" VALUE="1"/>
-        <PARAMETER NAME="C_SLOT_0_AXI_ID_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="C_SLOT_0_AXI_ID_WIDTH" VALUE="160"/>
         <PARAMETER NAME="C_SLOT_0_AXI_PROTOCOL" VALUE="AXI4"/>
         <PARAMETER NAME="C_SLOT_0_AXI_RUSER_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_SLOT_0_AXI_WUSER_WIDTH" VALUE="1"/>
@@ -3909,6 +3929,26 @@
         <PORT DIR="I" LEFT="15" NAME="probe18" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_0_p_address">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_core_0" PORT="p_address"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="159" NAME="probe19" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_0_queue">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_core_0" PORT="queue"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="7" NAME="probe20" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_0_p_x_num_q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_core_0" PORT="p_x_num_q"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="probe21" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_0_p_cpu_rx_valid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_core_0" PORT="p_cpu_rx_valid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="probe22" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_0_p_buffer_decrease">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_core_0" PORT="p_buffer_decrease"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>

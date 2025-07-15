@@ -50,8 +50,8 @@ module datapath #(parameter WORD_SIZE = 16)(
         input d_MemRead,
         input isWWD,
         output [15:0] p_next_inc,
-        output [1:0] c_IF_valid,
-        // probing
+        
+        output c_IF_valid,
         output [15:0] p_A,
         output [15:0] p_B,
         output [15:0] p_ALU,

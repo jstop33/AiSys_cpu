@@ -22,9 +22,9 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100
 INFO: [Device 21-403] Loading part xc7a100tcsg324-1
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 138672
+INFO: [Synth 8-7075] Helper process launched with PID 277430
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2102.605 ; gain = 404.715 ; free physical = 173 ; free virtual = 5274
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2103.254 ; gain = 403.715 ; free physical = 5249 ; free virtual = 7736
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-6901] identifier 'rf' is used before its declaration [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/Lab06_verilog_files/RF.v:40]
 WARNING: [Synth 8-6901] identifier 'rf' is used before its declaration [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/Lab06_verilog_files/RF.v:40]
@@ -41,15 +41,11 @@ INFO: [Synth 8-11241] undeclared symbol 'p_in_addr', assumed default net type 'w
 INFO: [Synth 8-11241] undeclared symbol 'p_in_writeData', assumed default net type 'wire' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/Lab06_verilog_files/datapath.v:224]
 WARNING: [Synth 8-10940] macro 'WORD_SIZE' is redefined [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/Lab06_verilog_files/memory.v:4]
 WARNING: [Synth 8-10940] macro 'WORD_SIZE' is redefined [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/new/axi_core.v:22]
-INFO: [Synth 8-11241] undeclared symbol 'p_w_mem_data', assumed default net type 'wire' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/new/axi_core.v:145]
-INFO: [Synth 8-11241] undeclared symbol 'p_w_mem_data_valid', assumed default net type 'wire' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/new/axi_core.v:146]
-INFO: [Synth 8-11241] undeclared symbol 'p_state', assumed default net type 'wire' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/new/axi_core.v:147]
-INFO: [Synth 8-11241] undeclared symbol 'p_output_port', assumed default net type 'wire' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/new/axi_core.v:148]
-INFO: [Synth 8-11241] undeclared symbol 'p_num_inst', assumed default net type 'wire' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/new/axi_core.v:150]
-INFO: [Synth 8-11241] undeclared symbol 'p_cpu_rx_valid', assumed default net type 'wire' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/new/axi_core.v:151]
-INFO: [Synth 8-11241] undeclared symbol 'p_buffer_decrease', assumed default net type 'wire' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/new/axi_core.v:152]
-INFO: [Synth 8-11241] undeclared symbol 'p_x_num_q', assumed default net type 'wire' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/new/axi_core.v:153]
-INFO: [Synth 8-11241] undeclared symbol 'queue', assumed default net type 'wire' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/new/axi_core.v:154]
+INFO: [Synth 8-11241] undeclared symbol 'p_w_mem_data', assumed default net type 'wire' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/new/axi_core.v:150]
+INFO: [Synth 8-11241] undeclared symbol 'p_w_mem_data_valid', assumed default net type 'wire' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/new/axi_core.v:151]
+INFO: [Synth 8-11241] undeclared symbol 'p_state', assumed default net type 'wire' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/new/axi_core.v:152]
+INFO: [Synth 8-11241] undeclared symbol 'p_output_port', assumed default net type 'wire' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/new/axi_core.v:153]
+INFO: [Synth 8-11241] undeclared symbol 'p_num_inst', assumed default net type 'wire' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/new/axi_core.v:155]
 INFO: [Synth 8-6157] synthesizing module 'design_1_axi_core_0_2' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.gen/sources_1/bd/design_1/ip/design_1_axi_core_0_2/synth/design_1_axi_core_0_2.v:53]
 INFO: [Synth 8-6157] synthesizing module 'axi_core' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/new/axi_core.v:25]
 	Parameter READ_STAT_ADDR_Rx bound to: 3'b000 
@@ -78,6 +74,7 @@ INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33
 INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/Lab06_verilog_files/datapath.v:332]
 INFO: [Synth 8-155] case statement is not full and has no default [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/Lab06_verilog_files/datapath.v:352]
 INFO: [Synth 8-6155] done synthesizing module 'datapath' (0#1) [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/Lab06_verilog_files/datapath.v:3]
+WARNING: [Synth 8-689] width (2) of port connection 'c_IF_valid' does not match port width (1) of module 'datapath' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/Lab06_verilog_files/cpu.v:166]
 WARNING: [Synth 8-689] width (1) of port connection 'p_ALU' does not match port width (16) of module 'datapath' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/Lab06_verilog_files/cpu.v:169]
 WARNING: [Synth 8-689] width (16) of port connection 'p_ALUOp' does not match port width (5) of module 'datapath' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/Lab06_verilog_files/cpu.v:170]
 WARNING: [Synth 8-7071] port 'IR_Ready' of module 'datapath' is unconnected for instance 'DP' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/Lab06_verilog_files/cpu.v:115]
@@ -138,47 +135,47 @@ WARNING: [Synth 8-7129] Port rdata[10] in module axi_core is either unconnected 
 WARNING: [Synth 8-7129] Port rdata[9] in module axi_core is either unconnected or has no load
 WARNING: [Synth 8-7129] Port rdata[8] in module axi_core is either unconnected or has no load
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2285.543 ; gain = 587.652 ; free physical = 2346 ; free virtual = 7191
+Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2285.223 ; gain = 585.684 ; free physical = 6044 ; free virtual = 8534
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2285.543 ; gain = 587.652 ; free physical = 2340 ; free virtual = 7185
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2297.098 ; gain = 597.559 ; free physical = 6043 ; free virtual = 8534
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2285.543 ; gain = 587.652 ; free physical = 2339 ; free virtual = 7184
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2297.098 ; gain = 597.559 ; free physical = 6043 ; free virtual = 8534
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00.1 ; elapsed = 00:00:00.1 . Memory (MB): peak = 2285.543 ; gain = 0.000 ; free physical = 2322 ; free virtual = 7167
+Netlist sorting complete. Time (s): cpu = 00:00:00.1 ; elapsed = 00:00:00.1 . Memory (MB): peak = 2297.098 ; gain = 0.000 ; free physical = 6021 ; free virtual = 8512
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2437.020 ; gain = 0.000 ; free physical = 2181 ; free virtual = 7027
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2433.910 ; gain = 0.000 ; free physical = 6013 ; free virtual = 8513
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
 lscpu: bad usage
 Try 'lscpu --help' for more information.
-Constraint Validation Runtime : Time (s): cpu = 00:00:00.47 ; elapsed = 00:00:00.09 . Memory (MB): peak = 2437.055 ; gain = 0.000 ; free physical = 2175 ; free virtual = 7021
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.48 ; elapsed = 00:00:00.09 . Memory (MB): peak = 2433.945 ; gain = 0.000 ; free physical = 6012 ; free virtual = 8512
 INFO: [Designutils 20-5008] Incremental synthesis strategy off
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:09 ; elapsed = 00:00:08 . Memory (MB): peak = 2437.055 ; gain = 739.164 ; free physical = 2004 ; free virtual = 6849
+Finished Constraint Validation : Time (s): cpu = 00:00:09 ; elapsed = 00:00:08 . Memory (MB): peak = 2433.945 ; gain = 734.406 ; free physical = 6011 ; free virtual = 8512
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a100tcsg324-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:09 ; elapsed = 00:00:08 . Memory (MB): peak = 2437.055 ; gain = 739.164 ; free physical = 2004 ; free virtual = 6849
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:09 ; elapsed = 00:00:08 . Memory (MB): peak = 2433.945 ; gain = 734.406 ; free physical = 6011 ; free virtual = 8512
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:09 ; elapsed = 00:00:08 . Memory (MB): peak = 2437.055 ; gain = 739.164 ; free physical = 2004 ; free virtual = 6849
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:09 ; elapsed = 00:00:08 . Memory (MB): peak = 2433.945 ; gain = 734.406 ; free physical = 6011 ; free virtual = 8512
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'axi_core'
 WARNING: [Synth 8-327] inferring latch for variable 'r_ALUOperation_reg' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/Lab06_verilog_files/control_unit.v:44]
@@ -211,9 +208,9 @@ WARNING: [Synth 8-327] inferring latch for variable 'next_r_mem_data_reg' [/home
           READ_STAT_DATA |                              111 |                              111
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'axi_core'
-WARNING: [Synth 8-327] inferring latch for variable 'next_x_data_reg_reg[57]' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/new/axi_core.v:262]
+WARNING: [Synth 8-327] inferring latch for variable 'next_x_data_reg_reg[57]' [/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.srcs/sources_1/imports/new/axi_core.v:267]
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:15 ; elapsed = 00:00:14 . Memory (MB): peak = 2437.055 ; gain = 739.164 ; free physical = 1876 ; free virtual = 6725
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 2433.945 ; gain = 734.406 ; free physical = 6058 ; free virtual = 8560
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -410,9 +407,9 @@ INFO: [Synth 8-3886] merging instance 'DP/ID_immediate_reg[9]' (FDE) to 'DP/ID_r
 INFO: [Synth 8-3886] merging instance 'DP/ID_immediate_reg[7]' (FDE) to 'DP/ID_rd_reg[1]'
 INFO: [Synth 8-3886] merging instance 'DP/ID_immediate_reg[8]' (FDE) to 'DP/ID_rd_reg[1]'
 INFO: [Synth 8-3886] merging instance 'DP/ID_immediate_reg[6]' (FDE) to 'DP/ID_rd_reg[0]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\DP/IF_valid_reg[1] )
 INFO: [Synth 8-3333] propagating constant 0 across sequential element (\DP/r_i_WriteM_reg )
 INFO: [Synth 8-3333] propagating constant 1 across sequential element (\DP/r_i_ReadM_reg )
-INFO: [Synth 8-3333] propagating constant 0 across sequential element (\DP/IF_valid_reg[1] )
 INFO: [Synth 8-3886] merging instance 'D_CACHE/i_0/r_t_mem_address_reg[0]' (FDRE) to 'D_CACHE/i_0/r_t_mem_address_reg[1]'
 INFO: [Synth 8-3333] propagating constant 0 across sequential element (D_CACHE/i_0/\r_t_mem_address_reg[1] )
 INFO: [Synth 8-3886] merging instance 'I_CACHE/i_0/r_t_mem_address_reg[0]' (FDRE) to 'I_CACHE/i_0/r_t_mem_address_reg[1]'
@@ -569,7 +566,7 @@ WARNING: [Synth 8-3332] Sequential element (DP/branch_alu/r_C_reg[0]) is unused 
 WARNING: [Synth 8-3332] Sequential element (ls_reg[1]) is unused and will be removed from module cache__1.
 WARNING: [Synth 8-3332] Sequential element (data_reg[15]) is unused and will be removed from module cache__1.
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:26 ; elapsed = 00:00:43 . Memory (MB): peak = 2437.055 ; gain = 739.164 ; free physical = 166 ; free virtual = 1046
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:26 ; elapsed = 00:00:41 . Memory (MB): peak = 2433.945 ; gain = 734.406 ; free physical = 218 ; free virtual = 2501
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -591,7 +588,7 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:29 ; elapsed = 00:00:45 . Memory (MB): peak = 2437.055 ; gain = 739.164 ; free physical = 172 ; free virtual = 1047
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:29 ; elapsed = 00:00:44 . Memory (MB): peak = 2433.945 ; gain = 734.406 ; free physical = 398 ; free virtual = 2507
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
@@ -613,7 +610,7 @@ WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[2]) is unused
 WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[1]) is unused and will be removed from module cpu.
 WARNING: [Synth 8-3332] Sequential element (DP/next_r_num_inst_reg[0]) is unused and will be removed from module cpu.
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:29 ; elapsed = 00:00:46 . Memory (MB): peak = 2437.055 ; gain = 739.164 ; free physical = 1778 ; free virtual = 2707
+Finished Timing Optimization : Time (s): cpu = 00:00:29 ; elapsed = 00:00:44 . Memory (MB): peak = 2433.945 ; gain = 734.406 ; free physical = 398 ; free virtual = 2507
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -634,7 +631,7 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:31 ; elapsed = 00:00:49 . Memory (MB): peak = 2437.055 ; gain = 739.164 ; free physical = 1750 ; free virtual = 2694
+Finished Technology Mapping : Time (s): cpu = 00:00:31 ; elapsed = 00:00:48 . Memory (MB): peak = 2433.945 ; gain = 734.406 ; free physical = 389 ; free virtual = 2502
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -652,37 +649,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:37 ; elapsed = 00:00:55 . Memory (MB): peak = 2437.055 ; gain = 739.164 ; free physical = 1836 ; free virtual = 2868
+Finished IO Insertion : Time (s): cpu = 00:00:37 ; elapsed = 00:00:53 . Memory (MB): peak = 2433.945 ; gain = 734.406 ; free physical = 381 ; free virtual = 2494
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:37 ; elapsed = 00:00:55 . Memory (MB): peak = 2437.055 ; gain = 739.164 ; free physical = 1836 ; free virtual = 2868
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:37 ; elapsed = 00:00:53 . Memory (MB): peak = 2433.945 ; gain = 734.406 ; free physical = 381 ; free virtual = 2494
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:38 ; elapsed = 00:00:55 . Memory (MB): peak = 2437.055 ; gain = 739.164 ; free physical = 1831 ; free virtual = 2868
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:37 ; elapsed = 00:00:54 . Memory (MB): peak = 2433.945 ; gain = 734.406 ; free physical = 381 ; free virtual = 2494
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:38 ; elapsed = 00:00:56 . Memory (MB): peak = 2437.055 ; gain = 739.164 ; free physical = 1831 ; free virtual = 2868
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:38 ; elapsed = 00:00:54 . Memory (MB): peak = 2433.945 ; gain = 734.406 ; free physical = 381 ; free virtual = 2494
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:39 ; elapsed = 00:00:57 . Memory (MB): peak = 2437.055 ; gain = 739.164 ; free physical = 1830 ; free virtual = 2867
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:39 ; elapsed = 00:00:55 . Memory (MB): peak = 2433.945 ; gain = 734.406 ; free physical = 380 ; free virtual = 2493
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:39 ; elapsed = 00:00:57 . Memory (MB): peak = 2437.055 ; gain = 739.164 ; free physical = 1830 ; free virtual = 2867
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:39 ; elapsed = 00:00:56 . Memory (MB): peak = 2433.945 ; gain = 734.406 ; free physical = 380 ; free virtual = 2493
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -700,50 +697,50 @@ Report Cell Usage:
 +------+---------+------+
 |1     |CARRY4   |    38|
 |2     |LUT1     |    21|
-|3     |LUT2     |   162|
+|3     |LUT2     |   163|
 |4     |LUT3     |  1341|
-|5     |LUT4     |  1563|
+|5     |LUT4     |  1506|
 |6     |LUT5     |  5247|
 |7     |LUT6     | 11395|
 |8     |MUXF7    |  1568|
 |9     |MUXF8    |   784|
 |10    |RAM16X1S |    24|
 |11    |FDRE     |  6634|
-|12    |LD       |   288|
+|12    |LD       |   296|
 +------+---------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:39 ; elapsed = 00:00:57 . Memory (MB): peak = 2437.055 ; gain = 739.164 ; free physical = 1830 ; free virtual = 2867
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:39 ; elapsed = 00:00:56 . Memory (MB): peak = 2433.945 ; gain = 734.406 ; free physical = 380 ; free virtual = 2493
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 91 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:37 ; elapsed = 00:00:56 . Memory (MB): peak = 2437.055 ; gain = 587.652 ; free physical = 8104 ; free virtual = 9153
-Synthesis Optimization Complete : Time (s): cpu = 00:00:40 ; elapsed = 00:00:58 . Memory (MB): peak = 2437.055 ; gain = 739.164 ; free physical = 8107 ; free virtual = 9150
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:37 ; elapsed = 00:00:55 . Memory (MB): peak = 2433.945 ; gain = 597.559 ; free physical = 6664 ; free virtual = 8776
+Synthesis Optimization Complete : Time (s): cpu = 00:00:40 ; elapsed = 00:00:57 . Memory (MB): peak = 2433.945 ; gain = 734.406 ; free physical = 6671 ; free virtual = 8777
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00.13 ; elapsed = 00:00:00.13 . Memory (MB): peak = 2437.055 ; gain = 0.000 ; free physical = 8097 ; free virtual = 9153
-INFO: [Netlist 29-17] Analyzing 2702 Unisim elements for replacement
+Netlist sorting complete. Time (s): cpu = 00:00:00.14 ; elapsed = 00:00:00.13 . Memory (MB): peak = 2433.945 ; gain = 0.000 ; free physical = 6671 ; free virtual = 8777
+INFO: [Netlist 29-17] Analyzing 2710 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 2 inverter(s) to 19 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00 . Memory (MB): peak = 2461.031 ; gain = 0.000 ; free physical = 8096 ; free virtual = 9153
+Netlist sorting complete. Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2457.922 ; gain = 0.000 ; free physical = 6670 ; free virtual = 8776
 INFO: [Project 1-111] Unisim Transformation Summary:
-  A total of 312 instances were transformed.
-  LD => LDCE: 269 instances
+  A total of 320 instances were transformed.
+  LD => LDCE: 277 instances
   LD => LDCE (inverted pins: G): 19 instances
   RAM16X1S => RAM32X1S (RAMS32): 24 instances
 
 lscpu: bad usage
 Try 'lscpu --help' for more information.
-Synth Design complete | Checksum: 8f27b135
+Synth Design complete | Checksum: ff7cb10b
 INFO: [Common 17-83] Releasing license: Synthesis
-297 Infos, 139 Warnings, 0 Critical Warnings and 0 Errors encountered.
+293 Infos, 140 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:44 ; elapsed = 00:01:02 . Memory (MB): peak = 2461.066 ; gain = 1105.152 ; free physical = 8095 ; free virtual = 9153
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 7723.924; main = 1503.975; forked = 6338.369
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 13078.926; main = 2461.035; forked = 10665.914
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2485.043 ; gain = 0.000 ; free physical = 8095 ; free virtual = 9154
+synth_design: Time (s): cpu = 00:00:44 ; elapsed = 00:01:00 . Memory (MB): peak = 2457.957 ; gain = 1102.426 ; free physical = 6670 ; free virtual = 8776
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 8102.966; main = 1665.121; forked = 6590.749
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 13071.121; main = 2457.926; forked = 10661.219
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2481.934 ; gain = 0.000 ; free physical = 6670 ; free virtual = 8777
 INFO: [Common 17-1381] The checkpoint '/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/design_1_axi_core_0_2_synth_1/design_1_axi_core_0_2.dcp' has been generated.
-INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_axi_core_0_2, cache-ID = d22442d4c391af89
+INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_axi_core_0_2, cache-ID = c36ec97b1ddf8c13
 INFO: [Coretcl 2-1174] Renamed 11 cell refs.
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2485.043 ; gain = 0.000 ; free physical = 8070 ; free virtual = 9164
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2481.934 ; gain = 0.000 ; free physical = 6638 ; free virtual = 8778
 INFO: [Common 17-1381] The checkpoint '/home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/design_1_axi_core_0_2_synth_1/design_1_axi_core_0_2.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_utilization -file design_1_axi_core_0_2_utilization_synth.rpt -pb design_1_axi_core_0_2_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Tue Jul 15 12:01:18 2025...
+INFO: [Common 17-206] Exiting Vivado at Tue Jul 15 14:42:34 2025...

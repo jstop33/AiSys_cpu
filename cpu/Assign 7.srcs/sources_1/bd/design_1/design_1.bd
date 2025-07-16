@@ -434,11 +434,17 @@
         "xci_path": "ip/design_1_ila_0_0/design_1_ila_0_0.xci",
         "inst_hier_path": "ila_0",
         "parameters": {
+          "ALL_PROBE_SAME_MU": {
+            "value": "false"
+          },
           "C_MONITOR_TYPE": {
             "value": "Native"
           },
           "C_NUM_OF_PROBES": {
             "value": "23"
+          },
+          "C_PROBE10_MU_CNT": {
+            "value": "1"
           },
           "C_PROBE10_WIDTH": {
             "value": "64"
@@ -449,14 +455,26 @@
           "C_PROBE15_WIDTH": {
             "value": "2"
           },
+          "C_PROBE16_MU_CNT": {
+            "value": "1"
+          },
           "C_PROBE16_WIDTH": {
             "value": "256"
+          },
+          "C_PROBE17_MU_CNT": {
+            "value": "1"
           },
           "C_PROBE17_WIDTH": {
             "value": "4"
           },
+          "C_PROBE18_MU_CNT": {
+            "value": "1"
+          },
           "C_PROBE18_WIDTH": {
             "value": "16"
+          },
+          "C_PROBE19_MU_CNT": {
+            "value": "1"
           },
           "C_PROBE19_WIDTH": {
             "value": "160"
@@ -465,6 +483,9 @@
             "value": "8"
           },
           "C_PROBE3_WIDTH": {
+            "value": "1"
+          },
+          "C_PROBE9_MU_CNT": {
             "value": "1"
           },
           "C_PROBE9_WIDTH": {

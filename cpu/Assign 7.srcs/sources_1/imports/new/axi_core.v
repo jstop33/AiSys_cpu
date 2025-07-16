@@ -92,6 +92,8 @@ module axi_core (
     
     reg [7:0] x_num_q;
     reg [7:0] next_x_num_q;
+    reg [7:0] num_output;
+    reg [7:0] next_num_output;
     wire [15:0] num_inst;
     wire output_valid;
     reg [15:0] last_p_next_inc;
@@ -259,7 +261,8 @@ module axi_core (
         end
         endcase
         // buffer decrease edit
-       cpu_rx_valid = output_valid && (last_p_next_inc != p_next_inc);
+       cpu_rx_valid = output_valid && (last_p_next_inc != p_next_inc) && (num_output <= 8'd58);
+       next_num_output = num_output + cpu_rx_valid;
        next_x_num_q = x_num_q + cpu_rx_valid - buffer_decrease;
        
        if(buffer_decrease && cpu_rx_valid) begin 
@@ -374,6 +377,7 @@ module axi_core (
             concat <= 0;
             w_mem_data_valid = 0;    
             num_of_read <= 16'h0;
+            num_output <= 8'd0;
         end
         else begin 
             state <= next_state;
@@ -386,6 +390,7 @@ module axi_core (
             w_mem_data_valid <= next_w_mem_data_valid;
             concat <= next_concat;
             num_of_read <= next_num_of_read;
+            num_output <= next_num_output;
         end  
     end
      

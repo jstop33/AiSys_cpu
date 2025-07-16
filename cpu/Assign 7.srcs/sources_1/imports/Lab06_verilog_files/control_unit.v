@@ -66,7 +66,7 @@ always @(*) begin // next stage�� �ʿ��� control signal
         r_ctrl_is_halted = 0;
         r_PCSource = 2'b00;
     end
-    else begin        
+    else begin    
         if (opcode == 4'd15) begin 
             if(func_code == `FUNC_JRL) begin 
                 r_RegDest = 2'b10;// $2

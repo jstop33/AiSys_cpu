@@ -402,6 +402,12 @@
           },
           "p_buffer_decrease": {
             "direction": "O"
+          },
+          "p_branch": {
+            "direction": "O"
+          },
+          "p_ctrl_is_halted": {
+            "direction": "O"
           }
         },
         "addressing": {
@@ -441,7 +447,7 @@
             "value": "Native"
           },
           "C_NUM_OF_PROBES": {
-            "value": "23"
+            "value": "25"
           },
           "C_PROBE10_MU_CNT": {
             "value": "1"
@@ -540,6 +546,12 @@
           "ila_0/probe18"
         ]
       },
+      "axi_core_0_p_branch": {
+        "ports": [
+          "axi_core_0/p_branch",
+          "ila_0/probe23"
+        ]
+      },
       "axi_core_0_p_buffer_decrease": {
         "ports": [
           "axi_core_0/p_buffer_decrease",
@@ -568,6 +580,12 @@
         "ports": [
           "axi_core_0/p_cpu_rx_valid",
           "ila_0/probe21"
+        ]
+      },
+      "axi_core_0_p_ctrl_is_halted": {
+        "ports": [
+          "axi_core_0/p_ctrl_is_halted",
+          "ila_0/probe24"
         ]
       },
       "axi_core_0_p_d_readM": {

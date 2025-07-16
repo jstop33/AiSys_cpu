@@ -7,7 +7,7 @@ module datapath #(parameter WORD_SIZE = 16)(
         output [WORD_SIZE-1:0] num_inst,
         output [WORD_SIZE-1:0]  output_port,
         output output_valid,
-        output IR_Ready,
+
         output [3:0] opcode,
         output [5:0] func_code,
         output d_ReadM,
@@ -51,10 +51,9 @@ module datapath #(parameter WORD_SIZE = 16)(
         input isWWD,
         output [15:0] p_next_inc,
         
-        output c_IF_valid,
+        output [1:0] c_IF_valid,
         output [15:0] p_A,
         output [15:0] p_B,
-        output [15:0] p_ALU,
         output [4:0] p_ALUOp,
         output [5:0] p_addr,
         output [63:0] p_rf
@@ -253,7 +252,7 @@ module datapath #(parameter WORD_SIZE = 16)(
     
     always @(*) begin 
         next_IF_pc = pc + 1;
-        if( !i_data_valid ) begin 
+        if( !i_data_valid) begin 
             next_IF_pc = pc;
         end
     end

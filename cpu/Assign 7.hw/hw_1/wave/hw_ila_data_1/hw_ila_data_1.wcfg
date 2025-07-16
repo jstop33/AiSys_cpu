@@ -9,15 +9,15 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="12"></ZoomStartTime>
-      <ZoomEndTime time="28"></ZoomEndTime>
-      <Cursor1Time time="39"></Cursor1Time>
+      <ZoomStartTime time="107"></ZoomStartTime>
+      <ZoomEndTime time="166"></ZoomEndTime>
+      <Cursor1Time time="158"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="306"></NameColumnWidth>
-      <ValueColumnWidth column_width="255"></ValueColumnWidth>
+      <ValueColumnWidth column_width="239"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="20" />
+   <WVObjectSize size="22" />
    <wave_markers>
    </wave_markers>
    <wvobject type="array" fp_name="design_1_i/axi_core_0_p_A">
@@ -170,6 +170,20 @@
       <obj_property name="DisplayName">FullPathName</obj_property>
       <obj_property name="ElementShortName">design_1_i/axi_core_0_p_buffer_decrease</obj_property>
       <obj_property name="ObjectShortName">axi_core_0_p_buffer_decrease</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="design_1_i/axi_core_0_p_ctrl_is_halted">
+      <obj_property name="DisplayName">FullPathName</obj_property>
+      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_ctrl_is_halted</obj_property>
+      <obj_property name="ObjectShortName">axi_core_0_p_ctrl_is_halted</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="design_1_i/axi_core_0_p_branch">
+      <obj_property name="DisplayName">FullPathName</obj_property>
+      <obj_property name="ElementShortName">design_1_i/axi_core_0_p_branch</obj_property>
+      <obj_property name="ObjectShortName">axi_core_0_p_branch</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
    </wvobject>

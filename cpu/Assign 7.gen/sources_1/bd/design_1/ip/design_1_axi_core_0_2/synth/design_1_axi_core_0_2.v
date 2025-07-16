@@ -98,7 +98,9 @@ module design_1_axi_core_0_2 (
   queue,
   p_x_num_q,
   p_cpu_rx_valid,
-  p_buffer_decrease
+  p_buffer_decrease,
+  p_branch,
+  p_ctrl_is_halted
 );
 
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm ARADDR" *)
@@ -169,6 +171,8 @@ output wire [159 : 0] queue;
 output wire [7 : 0] p_x_num_q;
 output wire p_cpu_rx_valid;
 output wire p_buffer_decrease;
+output wire p_branch;
+output wire p_ctrl_is_halted;
 
   axi_core #(
     .READ_STAT_ADDR_Rx(3'B000),
@@ -222,6 +226,8 @@ output wire p_buffer_decrease;
     .queue(queue),
     .p_x_num_q(p_x_num_q),
     .p_cpu_rx_valid(p_cpu_rx_valid),
-    .p_buffer_decrease(p_buffer_decrease)
+    .p_buffer_decrease(p_buffer_decrease),
+    .p_branch(p_branch),
+    .p_ctrl_is_halted(p_ctrl_is_halted)
   );
 endmodule

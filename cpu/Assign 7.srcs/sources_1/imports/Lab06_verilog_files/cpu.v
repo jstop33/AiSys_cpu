@@ -44,15 +44,16 @@ module cpu(
         output [1:0] p_ls,
         output [16* `WORD_SIZE - 1: 0] p_data_bank,
         output [3:0] p_valid,
-        output [`WORD_SIZE-1:0] p_address
-        
+        output [`WORD_SIZE-1:0] p_address,
+        output p_branch,
+        output p_ctrl_is_halted
 );
     // Datapath - control Unit
     wire [3:0] opcode;
     wire [5:0] func_code;
     wire isWWD;
     wire [1:0] PCSource;
-    wire IR_Ready;
+
     wire [4:0] ALUOp;
     wire ALUSrc;
     wire [1:0] RegDest;
@@ -87,6 +88,8 @@ module cpu(
     assign p_c_i_address = c_i_address;
     assign p_c_i_data = c_t_cpu_i_data;
     assign p_c_d_readM = c_d_readM;
+    assign p_branch = branch;
+    assign p_ctrl_is_halted = ctrl_is_halted;
     
     
     
@@ -166,7 +169,6 @@ module cpu(
         .c_IF_valid(IF_valid),
         .p_A(p_A),
         .p_B(p_B),
-        .p_ALU(p_ALU),
         .p_ALUOp(p_ALUOp),
         .p_addr(p_addr),
         .p_rf(p_rf)

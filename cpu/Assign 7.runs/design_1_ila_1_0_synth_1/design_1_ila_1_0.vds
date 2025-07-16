@@ -3,8 +3,8 @@
 # SW Build 4029153 on Fri Oct 13 20:13:54 MDT 2023
 # IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
 # SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
-# Start of session at: Tue Jul 15 22:13:29 2025
-# Process ID: 167634
+# Start of session at: Wed Jul 16 14:34:28 2025
+# Process ID: 108893
 # Current directory: /home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/design_1_ila_1_0_synth_1
 # Command line: vivado -log design_1_ila_1_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_ila_1_0.tcl
 # Log file: /home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/design_1_ila_1_0_synth_1/design_1_ila_1_0.vds
@@ -20,4 +20,4 @@ INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/AiSys_
 INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.cache/ip/2023.2/2/a/2a3f415dde0e0747/design_1_ila_1_0_sim_netlist.vhdl to /home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/design_1_ila_1_0_synth_1/design_1_ila_1_0_sim_netlist.vhdl.
 INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.cache/ip/2023.2/2/a/2a3f415dde0e0747/design_1_ila_1_0_sim_netlist.v to /home/jstop33/Desktop/AiSys_cpu/cpu/Assign 7.runs/design_1_ila_1_0_synth_1/design_1_ila_1_0_sim_netlist.v.
 INFO: [IP_Flow 19-4838] Using cached IP synthesis design for IP design_1_ila_1_0, cache-ID = 2a3f415dde0e0747.
-INFO: [Common 17-206] Exiting Vivado at Tue Jul 15 22:13:36 2025...
+INFO: [Common 17-206] Exiting Vivado at Wed Jul 16 14:34:35 2025...

@@ -95,9 +95,9 @@ module cache(
     
     reg r_t_cpu_data_valid;
     
-    parameter [1:0] LOAD = 2'b00;
-    parameter [1:0] STORE = 2'b01;
-    parameter [1:0] IDLE = 2'b10;
+    parameter LOAD = 2'b00;
+    parameter STORE = 2'b01;
+    parameter IDLE = 2'b10;
     
     assign tag = address [15:4];
     assign idx = address [3:2];
@@ -260,7 +260,7 @@ module cache(
                 next_valid = 1;
                 next_t_mem_Write = 0;
                 next_t_mem_Read = 0;
-                if(ls == IDLE) begin 
+                if(ls == LOAD) begin 
                     next_block = 0;                   
                 end
             end

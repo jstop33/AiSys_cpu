@@ -96,7 +96,9 @@
         "queue": [ { "direction": "out", "size_left": "159", "size_right": "0" } ],
         "p_x_num_q": [ { "direction": "out", "size_left": "7", "size_right": "0" } ],
         "p_cpu_rx_valid": [ { "direction": "out" } ],
-        "p_buffer_decrease": [ { "direction": "out" } ]
+        "p_buffer_decrease": [ { "direction": "out" } ],
+        "p_branch": [ { "direction": "out" } ],
+        "p_ctrl_is_halted": [ { "direction": "out" } ]
       },
       "interfaces": {
         "interface_aximm": {

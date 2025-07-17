@@ -9,13 +9,13 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="107"></ZoomStartTime>
-      <ZoomEndTime time="166"></ZoomEndTime>
-      <Cursor1Time time="158"></Cursor1Time>
+      <ZoomStartTime time="127"></ZoomStartTime>
+      <ZoomEndTime time="230"></ZoomEndTime>
+      <Cursor1Time time="221"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="306"></NameColumnWidth>
-      <ValueColumnWidth column_width="239"></ValueColumnWidth>
+      <ValueColumnWidth column_width="235"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="22" />
    <wave_markers>

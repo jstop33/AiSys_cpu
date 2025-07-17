@@ -395,6 +395,7 @@ module datapath #(parameter WORD_SIZE = 16)(
             
             r_i_ReadM <= 1;
             r_i_WriteM <= 0;
+            inc <= 16'b0;
        end     
        else begin 
            // IF

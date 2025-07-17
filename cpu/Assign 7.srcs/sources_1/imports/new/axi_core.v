@@ -88,6 +88,8 @@ module axi_core (
     reg [15:0] next_num_of_read;
     reg concat;
     reg next_concat;
+    reg Tx_concat;
+    reg next_Tx_concat;
     reg [15:0] w_mem_data;
     reg w_mem_data_valid;
     reg [15:0] next_w_mem_data;
@@ -126,6 +128,7 @@ module axi_core (
         next_w_mem_data = w_mem_data;
         next_w_mem_data_valid = 0;
         next_concat = concat;
+        next_Tx_concat = Tx_concat;
         case(state) 
         READ_STAT_ADDR_Rx: begin 
             if(arready) begin 
@@ -184,8 +187,15 @@ module axi_core (
         TRANSMITTING: begin 
             if(bvalid) begin 
                 if(bresp == 2'b00 ) begin
-                    next_state = READ_STAT_ADDR;            
-                     buffer_decrease = 1;        
+                    if(Tx_concat) begin 
+                        next_state = READ_STAT_ADDR;            
+                        buffer_decrease = 1;     
+                        next_Tx_concat = 0;
+                    end
+                    else begin 
+                        next_state = READ_STAT_ADDR;      
+                        next_Tx_concat = 1;
+                    end   
                 end
             end
         end
@@ -236,8 +246,13 @@ module axi_core (
       
     
    // output decode
-   always @(*) begin // output decode     
-      r_wdata = {16'b0, x_data_reg[0]};
+   always @(*) begin // output decode 
+      if(Tx_concat) begin    
+          r_wdata = {24'b0, x_data_reg[0][15:8]};
+      end
+      else begin 
+          r_wdata = {24'b0, x_data_reg[0][7:0]};
+      end
       r_awaddr = 32'h4060_0004;
       r_araddr = 32'h4060_0008;     
       r_wstrb = 4'b1111;    
@@ -323,6 +338,7 @@ module axi_core (
             w_mem_data_valid = 0;    
             num_of_read <= 16'h0;
             num_output <= 8'd0;
+            Tx_concat <= 0;
         end
         else begin 
             state <= next_state;
@@ -336,6 +352,7 @@ module axi_core (
             concat <= next_concat;
             num_of_read <= next_num_of_read;
             num_output <= next_num_output;
+            Tx_concat <= next_Tx_concat;
         end  
     end
      

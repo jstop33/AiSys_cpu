@@ -2,7 +2,7 @@
 //Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-//Date        : Thu Jul 17 12:08:28 2025
+//Date        : Thu Jul 17 16:56:31 2025
 //Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -10,7 +10,7 @@
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=3,numReposBlks=3,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,da_clkrst_cnt=1,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
+(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=2,numReposBlks=2,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,da_clkrst_cnt=1,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
 module design_1
    (clk_0,
     reset_0,
@@ -91,25 +91,4 @@ module design_1
         .s_axi_wstrb(axi_core_0_interface_aximm_WSTRB),
         .s_axi_wvalid(axi_core_0_interface_aximm_WVALID),
         .tx(axi_uartlite_0_tx));
-  design_1_ila_1_0 ila_1
-       (.clk(clk_0_1),
-        .probe0(axi_core_0_interface_aximm_WREADY),
-        .probe1(axi_core_0_interface_aximm_AWADDR),
-        .probe10(axi_core_0_interface_aximm_RDATA),
-        .probe11(axi_core_0_interface_aximm_AWVALID),
-        .probe12(axi_core_0_interface_aximm_AWREADY),
-        .probe13(axi_core_0_interface_aximm_RRESP),
-        .probe14(axi_core_0_interface_aximm_WDATA),
-        .probe15(axi_core_0_interface_aximm_WSTRB),
-        .probe16(axi_core_0_interface_aximm_RVALID),
-        .probe17({1'b0,1'b0,1'b0}),
-        .probe18({1'b0,1'b0,1'b0}),
-        .probe2(axi_core_0_interface_aximm_BRESP),
-        .probe3(axi_core_0_interface_aximm_BVALID),
-        .probe4(axi_core_0_interface_aximm_BREADY),
-        .probe5(axi_core_0_interface_aximm_ARADDR),
-        .probe6(axi_core_0_interface_aximm_RREADY),
-        .probe7(axi_core_0_interface_aximm_WVALID),
-        .probe8(axi_core_0_interface_aximm_ARVALID),
-        .probe9(axi_core_0_interface_aximm_ARREADY));
 endmodule

@@ -12,8 +12,7 @@
     },
     "design_tree": {
       "axi_core_0": "",
-      "axi_uartlite_0": "",
-      "ila_1": ""
+      "axi_uartlite_0": ""
     },
     "ports": {
       "clk_0": {
@@ -317,21 +316,13 @@
         "xci_name": "design_1_axi_uartlite_0_0",
         "xci_path": "ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0.xci",
         "inst_hier_path": "axi_uartlite_0"
-      },
-      "ila_1": {
-        "vlnv": "xilinx.com:ip:ila:6.2",
-        "ip_revision": "14",
-        "xci_name": "design_1_ila_1_0",
-        "xci_path": "ip/design_1_ila_1_0/design_1_ila_1_0.xci",
-        "inst_hier_path": "ila_1"
       }
     },
     "interface_nets": {
       "axi_core_0_interface_aximm": {
         "interface_ports": [
           "axi_core_0/interface_aximm",
-          "axi_uartlite_0/S_AXI",
-          "ila_1/SLOT_0_AXI"
+          "axi_uartlite_0/S_AXI"
         ]
       }
     },
@@ -352,7 +343,6 @@
         "ports": [
           "clk_0",
           "axi_uartlite_0/s_axi_aclk",
-          "ila_1/clk",
           "axi_core_0/clk"
         ]
       },

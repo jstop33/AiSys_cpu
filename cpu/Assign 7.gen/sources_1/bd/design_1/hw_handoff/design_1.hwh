@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Thu Jul 17 11:13:10 2025" VIVADOVERSION="2023.2">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Thu Jul 17 11:33:16 2025" VIVADOVERSION="2023.2">
 
   <SYSTEMINFO ARCH="artix7" BOARD="digilentinc.com:arty-a7-100:part0:1.1" DEVICE="7a100t" NAME="design_1" PACKAGE="csg324" SPEEDGRADE="-1"/>
 
@@ -127,11 +127,6 @@
             <CONNECTION INSTANCE="ila_0" PORT="probe18"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="p_branch" SIGIS="undef" SIGNAME="axi_core_0_p_branch">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="ila_0" PORT="probe23"/>
-          </CONNECTIONS>
-        </PORT>
         <PORT DIR="O" NAME="p_buffer_decrease" SIGIS="undef" SIGNAME="axi_core_0_p_buffer_decrease">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ila_0" PORT="probe22"/>
@@ -159,7 +154,7 @@
         </PORT>
         <PORT DIR="O" NAME="p_ctrl_is_halted" SIGIS="undef" SIGNAME="axi_core_0_p_ctrl_is_halted">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ila_0" PORT="probe24"/>
+            <CONNECTION INSTANCE="ila_0" PORT="probe23"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="p_d_readM" SIGIS="undef" SIGNAME="axi_core_0_p_d_readM">
@@ -733,7 +728,7 @@
         <PARAMETER NAME="C_MU_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_NEXT_SLAVE" VALUE="0"/>
         <PARAMETER NAME="C_NUM_MONITOR_SLOTS" VALUE="1"/>
-        <PARAMETER NAME="C_NUM_OF_PROBES" VALUE="25"/>
+        <PARAMETER NAME="C_NUM_OF_PROBES" VALUE="24"/>
         <PARAMETER NAME="C_PIPE_IFACE" VALUE="1"/>
         <PARAMETER NAME="C_PROBE0_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE0_TYPE" VALUE="0"/>
@@ -3961,12 +3956,7 @@
             <CONNECTION INSTANCE="axi_core_0" PORT="p_buffer_decrease"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="0" NAME="probe23" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_0_p_branch">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="axi_core_0" PORT="p_branch"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="0" NAME="probe24" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_0_p_ctrl_is_halted">
+        <PORT DIR="I" LEFT="0" NAME="probe23" RIGHT="0" SIGIS="undef" SIGNAME="axi_core_0_p_ctrl_is_halted">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_core_0" PORT="p_ctrl_is_halted"/>
           </CONNECTIONS>

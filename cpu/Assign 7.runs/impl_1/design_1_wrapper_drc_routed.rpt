@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-| Date         : Thu Jul 17 11:17:12 2025
+| Date         : Thu Jul 17 11:39:36 2025
 | Host         : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 | Command      : report_drc -file design_1_wrapper_drc_routed.rpt -pb design_1_wrapper_drc_routed.pb -rpx design_1_wrapper_drc_routed.rpx
 | Design       : design_1_wrapper
@@ -24,13 +24,13 @@ Table of Contents
       Design limits: <entire design considered>
            Ruledeck: default
              Max violations: <unlimited>
-             Violations found: 15
+             Violations found: 14
 +-----------+----------+-----------------------------------------------------+------------+
 | Rule      | Severity | Description                                         | Violations |
 +-----------+----------+-----------------------------------------------------+------------+
 | CFGBVS-1  | Warning  | Missing CFGBVS and CONFIG_VOLTAGE Design Properties | 1          |
 | PDCN-1569 | Warning  | LUT equation term check                             | 3          |
-| PDRC-153  | Warning  | Gated clock check                                   | 10         |
+| PDRC-153  | Warning  | Gated clock check                                   | 9          |
 | RTSTAT-10 | Warning  | No routable loads                                   | 1          |
 +-----------+----------+-----------------------------------------------------+------------+
 
@@ -51,65 +51,60 @@ Related violations: <none>
 
 PDCN-1569#1 Warning
 LUT equation term check  
-Used physical LUT pin 'A1' of cell dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/temp_curid[31]_i_1 (pin dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/temp_curid[31]_i_1/I0) is not included in the LUT equation: 'O5=(A3*A5)+(A3*(~A5)*(~A4))+((~A3))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Used physical LUT pin 'A1' of cell dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/temp_curid[31]_i_1 (pin dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/temp_curid[31]_i_1/I1) is not included in the LUT equation: 'O5=(A3*A4)+(A3*(~A4)*(~A2))+((~A3))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
 Related violations: <none>
 
 PDCN-1569#2 Warning
 LUT equation term check  
-Used physical LUT pin 'A2' of cell dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/temp_curid[31]_i_1 (pin dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/temp_curid[31]_i_1/I1) is not included in the LUT equation: 'O5=(A3*A5)+(A3*(~A5)*(~A4))+((~A3))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Used physical LUT pin 'A2' of cell dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.id_state[0]_i_1 (pin dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.id_state[0]_i_1/I0) is not included in the LUT equation: 'O6=(A6+~A6)*((A4))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
 Related violations: <none>
 
 PDCN-1569#3 Warning
 LUT equation term check  
-Used physical LUT pin 'A2' of cell dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.id_state[0]_i_1 (pin dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.id_state[0]_i_1/I0) is not included in the LUT equation: 'O6=(A6+~A6)*((A5))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Used physical LUT pin 'A5' of cell dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/temp_curid[31]_i_1 (pin dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/temp_curid[31]_i_1/I0) is not included in the LUT equation: 'O5=(A3*A4)+(A3*(~A4)*(~A2))+((~A3))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
 Related violations: <none>
 
 PDRC-153#1 Warning
 Gated clock check  
-Net design_1_i/axi_core_0/inst/CPU/UUT/Control/IF_valid_reg[0] is a gated clock net sourced by a combinational pin design_1_i/axi_core_0/inst/CPU/UUT/Control/r_bool_reg_i_2/O, cell design_1_i/axi_core_0/inst/CPU/UUT/Control/r_bool_reg_i_2. This is not good design practice and will likely impact performance. For SLICE registers, for example, use the CE pin to control the loading of data.
+Net design_1_i/axi_core_0/inst/CPU/UUT/DP/next_EX_w_addr_reg[1]_i_2_n_0 is a gated clock net sourced by a combinational pin design_1_i/axi_core_0/inst/CPU/UUT/DP/next_EX_w_addr_reg[1]_i_2/O, cell design_1_i/axi_core_0/inst/CPU/UUT/DP/next_EX_w_addr_reg[1]_i_2. This is not good design practice and will likely impact performance. For SLICE registers, for example, use the CE pin to control the loading of data.
 Related violations: <none>
 
 PDRC-153#2 Warning
 Gated clock check  
-Net design_1_i/axi_core_0/inst/CPU/UUT/DP/next_EX_w_addr_reg[1]_i_2_n_0 is a gated clock net sourced by a combinational pin design_1_i/axi_core_0/inst/CPU/UUT/DP/next_EX_w_addr_reg[1]_i_2/O, cell design_1_i/axi_core_0/inst/CPU/UUT/DP/next_EX_w_addr_reg[1]_i_2. This is not good design practice and will likely impact performance. For SLICE registers, for example, use the CE pin to control the loading of data.
+Net design_1_i/axi_core_0/inst/CPU/UUT/DP/next_inc is a gated clock net sourced by a combinational pin design_1_i/axi_core_0/inst/CPU/UUT/DP/next_inc_reg[15]_i_2/O, cell design_1_i/axi_core_0/inst/CPU/UUT/DP/next_inc_reg[15]_i_2. This is not good design practice and will likely impact performance. For SLICE registers, for example, use the CE pin to control the loading of data.
 Related violations: <none>
 
 PDRC-153#3 Warning
 Gated clock check  
-Net design_1_i/axi_core_0/inst/CPU/UUT/DP/next_inc is a gated clock net sourced by a combinational pin design_1_i/axi_core_0/inst/CPU/UUT/DP/next_inc_reg[15]_i_2/O, cell design_1_i/axi_core_0/inst/CPU/UUT/DP/next_inc_reg[15]_i_2. This is not good design practice and will likely impact performance. For SLICE registers, for example, use the CE pin to control the loading of data.
+Net design_1_i/axi_core_0/inst/CPU/UUT/DP/r_d_address0 is a gated clock net sourced by a combinational pin design_1_i/axi_core_0/inst/CPU/UUT/DP/r_d_address_reg[15]_i_1/O, cell design_1_i/axi_core_0/inst/CPU/UUT/DP/r_d_address_reg[15]_i_1. This is not good design practice and will likely impact performance. For SLICE registers, for example, use the CE pin to control the loading of data.
 Related violations: <none>
 
 PDRC-153#4 Warning
 Gated clock check  
-Net design_1_i/axi_core_0/inst/CPU/UUT/DP/r_d_address0 is a gated clock net sourced by a combinational pin design_1_i/axi_core_0/inst/CPU/UUT/DP/r_d_address_reg[15]_i_1/O, cell design_1_i/axi_core_0/inst/CPU/UUT/DP/r_d_address_reg[15]_i_1. This is not good design practice and will likely impact performance. For SLICE registers, for example, use the CE pin to control the loading of data.
+Net design_1_i/axi_core_0/inst/CPU/UUT/DP/r_output_port_reg[15]_i_1_n_0 is a gated clock net sourced by a combinational pin design_1_i/axi_core_0/inst/CPU/UUT/DP/r_output_port_reg[15]_i_1/O, cell design_1_i/axi_core_0/inst/CPU/UUT/DP/r_output_port_reg[15]_i_1. This is not good design practice and will likely impact performance. For SLICE registers, for example, use the CE pin to control the loading of data.
 Related violations: <none>
 
 PDRC-153#5 Warning
 Gated clock check  
-Net design_1_i/axi_core_0/inst/CPU/UUT/DP/r_output_port_reg[15]_i_1_n_0 is a gated clock net sourced by a combinational pin design_1_i/axi_core_0/inst/CPU/UUT/DP/r_output_port_reg[15]_i_1/O, cell design_1_i/axi_core_0/inst/CPU/UUT/DP/r_output_port_reg[15]_i_1. This is not good design practice and will likely impact performance. For SLICE registers, for example, use the CE pin to control the loading of data.
+Net design_1_i/axi_core_0/inst/CPU/UUT/DP/x_num_q_reg[4][0] is a gated clock net sourced by a combinational pin design_1_i/axi_core_0/inst/CPU/UUT/DP/next_x_data_reg_reg[57][15]_i_2/O, cell design_1_i/axi_core_0/inst/CPU/UUT/DP/next_x_data_reg_reg[57][15]_i_2. This is not good design practice and will likely impact performance. For SLICE registers, for example, use the CE pin to control the loading of data.
 Related violations: <none>
 
 PDRC-153#6 Warning
 Gated clock check  
-Net design_1_i/axi_core_0/inst/CPU/UUT/DP/x_num_q_reg[4][0] is a gated clock net sourced by a combinational pin design_1_i/axi_core_0/inst/CPU/UUT/DP/next_x_data_reg_reg[57][15]_i_2/O, cell design_1_i/axi_core_0/inst/CPU/UUT/DP/next_x_data_reg_reg[57][15]_i_2. This is not good design practice and will likely impact performance. For SLICE registers, for example, use the CE pin to control the loading of data.
+Net design_1_i/axi_core_0/inst/CPU/UUT/i___43_n_0 is a gated clock net sourced by a combinational pin design_1_i/axi_core_0/inst/CPU/UUT/i___43/O, cell design_1_i/axi_core_0/inst/CPU/UUT/i___43. This is not good design practice and will likely impact performance. For SLICE registers, for example, use the CE pin to control the loading of data.
 Related violations: <none>
 
 PDRC-153#7 Warning
 Gated clock check  
-Net design_1_i/axi_core_0/inst/CPU/UUT/i___40_n_0 is a gated clock net sourced by a combinational pin design_1_i/axi_core_0/inst/CPU/UUT/i___40/O, cell design_1_i/axi_core_0/inst/CPU/UUT/i___40. This is not good design practice and will likely impact performance. For SLICE registers, for example, use the CE pin to control the loading of data.
+Net design_1_i/axi_core_0/inst/CPU/UUT/i___6_n_0 is a gated clock net sourced by a combinational pin design_1_i/axi_core_0/inst/CPU/UUT/i___6/O, cell design_1_i/axi_core_0/inst/CPU/UUT/i___6. This is not good design practice and will likely impact performance. For SLICE registers, for example, use the CE pin to control the loading of data.
 Related violations: <none>
 
 PDRC-153#8 Warning
 Gated clock check  
-Net design_1_i/axi_core_0/inst/CPU/UUT/i___6_n_0 is a gated clock net sourced by a combinational pin design_1_i/axi_core_0/inst/CPU/UUT/i___6/O, cell design_1_i/axi_core_0/inst/CPU/UUT/i___6. This is not good design practice and will likely impact performance. For SLICE registers, for example, use the CE pin to control the loading of data.
-Related violations: <none>
-
-PDRC-153#9 Warning
-Gated clock check  
 Net design_1_i/axi_core_0/inst/CPU/UUT/i___8_n_0 is a gated clock net sourced by a combinational pin design_1_i/axi_core_0/inst/CPU/UUT/i___8/O, cell design_1_i/axi_core_0/inst/CPU/UUT/i___8. This is not good design practice and will likely impact performance. For SLICE registers, for example, use the CE pin to control the loading of data.
 Related violations: <none>
 
-PDRC-153#10 Warning
+PDRC-153#9 Warning
 Gated clock check  
 Net design_1_i/axi_core_0/inst/CPU/UUT/in_writeData_reg[15]_i_2_n_0 is a gated clock net sourced by a combinational pin design_1_i/axi_core_0/inst/CPU/UUT/in_writeData_reg[15]_i_2/O, cell design_1_i/axi_core_0/inst/CPU/UUT/in_writeData_reg[15]_i_2. This is not good design practice and will likely impact performance. For SLICE registers, for example, use the CE pin to control the loading of data.
 Related violations: <none>

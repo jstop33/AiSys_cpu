@@ -74,7 +74,6 @@ module axi_core (
     output [7:0] p_x_num_q,
     output p_cpu_rx_valid,
     output p_buffer_decrease,
-    output p_branch,
     output p_ctrl_is_halted
         );
     
@@ -126,7 +125,7 @@ module axi_core (
 
     cpu_top CPU(clk, !reset, output_port, output_valid, num_inst, w_mem_data, w_mem_data_valid, p_next_inc
     ,p_i_address, p_i_data_valid, p_c_i_address, p_c_i_data, p_A, p_B,p_ALUOp, p_addr,p_rf,p_d_readM, p_c_d_readM, p_hit, p_ls, p_data_bank
-    , p_valid, p_address, p_branch, p_ctrl_is_halted);
+    , p_valid, p_address, p_ctrl_is_halted);
     
     
     

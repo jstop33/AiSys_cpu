@@ -2,7 +2,7 @@
 //Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-//Date        : Thu Jul 17 11:13:09 2025
+//Date        : Thu Jul 17 11:33:16 2025
 //Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -44,7 +44,6 @@ module design_1
   wire [15:0]axi_core_0_p_B;
   wire [5:0]axi_core_0_p_addr;
   wire [15:0]axi_core_0_p_address;
-  wire axi_core_0_p_branch;
   wire axi_core_0_p_buffer_decrease;
   wire axi_core_0_p_c_d_readM;
   wire [15:0]axi_core_0_p_c_i_address;
@@ -90,7 +89,6 @@ module design_1
         .p_B(axi_core_0_p_B),
         .p_addr(axi_core_0_p_addr),
         .p_address(axi_core_0_p_address),
-        .p_branch(axi_core_0_p_branch),
         .p_buffer_decrease(axi_core_0_p_buffer_decrease),
         .p_c_d_readM(axi_core_0_p_c_d_readM),
         .p_c_i_address(axi_core_0_p_c_i_address),
@@ -159,8 +157,7 @@ module design_1
         .probe20(axi_core_0_p_x_num_q),
         .probe21(axi_core_0_p_cpu_rx_valid),
         .probe22(axi_core_0_p_buffer_decrease),
-        .probe23(axi_core_0_p_branch),
-        .probe24(axi_core_0_p_ctrl_is_halted),
+        .probe23(axi_core_0_p_ctrl_is_halted),
         .probe3(axi_core_0_p_i_data_valid),
         .probe4(axi_core_0_p_c_i_address),
         .probe5(axi_core_0_p_c_i_data),

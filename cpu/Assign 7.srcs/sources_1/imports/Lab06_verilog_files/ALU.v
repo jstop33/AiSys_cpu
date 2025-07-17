@@ -20,6 +20,7 @@ output Cout
    assign C = r_C[15:0];
     always @(*) begin
         r_Cout = 0;  
+        r_bool = 1;
         case (OP)
         `OP_ADD : begin
             r_C = A + B + Cin;

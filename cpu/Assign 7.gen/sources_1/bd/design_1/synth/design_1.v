@@ -2,7 +2,7 @@
 //Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-//Date        : Thu Jul 17 11:33:16 2025
+//Date        : Thu Jul 17 12:08:28 2025
 //Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -10,7 +10,7 @@
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=4,numReposBlks=4,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,da_clkrst_cnt=1,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
+(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=3,numReposBlks=3,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,da_clkrst_cnt=1,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
 module design_1
    (clk_0,
     reset_0,
@@ -38,30 +38,6 @@ module design_1
   wire axi_core_0_interface_aximm_WREADY;
   wire [3:0]axi_core_0_interface_aximm_WSTRB;
   wire axi_core_0_interface_aximm_WVALID;
-  wire [15:0]axi_core_0_output_port;
-  wire [15:0]axi_core_0_p_A;
-  wire [15:0]axi_core_0_p_ALUOp;
-  wire [15:0]axi_core_0_p_B;
-  wire [5:0]axi_core_0_p_addr;
-  wire [15:0]axi_core_0_p_address;
-  wire axi_core_0_p_buffer_decrease;
-  wire axi_core_0_p_c_d_readM;
-  wire [15:0]axi_core_0_p_c_i_address;
-  wire [15:0]axi_core_0_p_c_i_data;
-  wire axi_core_0_p_cpu_rx_valid;
-  wire axi_core_0_p_ctrl_is_halted;
-  wire axi_core_0_p_d_readM;
-  wire [255:0]axi_core_0_p_data_bank;
-  wire axi_core_0_p_hit;
-  wire [15:0]axi_core_0_p_i_address;
-  wire axi_core_0_p_i_data_valid;
-  wire [1:0]axi_core_0_p_ls;
-  wire [15:0]axi_core_0_p_next_inc;
-  wire axi_core_0_p_output_valid;
-  wire [63:0]axi_core_0_p_rf;
-  wire [3:0]axi_core_0_p_valid;
-  wire [7:0]axi_core_0_p_x_num_q;
-  wire [159:0]axi_core_0_queue;
   wire axi_core_0_reset_n;
   wire axi_uartlite_0_tx;
   wire clk_0_1;
@@ -83,30 +59,6 @@ module design_1
         .bresp(axi_core_0_interface_aximm_BRESP),
         .bvalid(axi_core_0_interface_aximm_BVALID),
         .clk(clk_0_1),
-        .output_port(axi_core_0_output_port),
-        .p_A(axi_core_0_p_A),
-        .p_ALUOp(axi_core_0_p_ALUOp),
-        .p_B(axi_core_0_p_B),
-        .p_addr(axi_core_0_p_addr),
-        .p_address(axi_core_0_p_address),
-        .p_buffer_decrease(axi_core_0_p_buffer_decrease),
-        .p_c_d_readM(axi_core_0_p_c_d_readM),
-        .p_c_i_address(axi_core_0_p_c_i_address),
-        .p_c_i_data(axi_core_0_p_c_i_data),
-        .p_cpu_rx_valid(axi_core_0_p_cpu_rx_valid),
-        .p_ctrl_is_halted(axi_core_0_p_ctrl_is_halted),
-        .p_d_readM(axi_core_0_p_d_readM),
-        .p_data_bank(axi_core_0_p_data_bank),
-        .p_hit(axi_core_0_p_hit),
-        .p_i_address(axi_core_0_p_i_address),
-        .p_i_data_valid(axi_core_0_p_i_data_valid),
-        .p_ls(axi_core_0_p_ls),
-        .p_next_inc(axi_core_0_p_next_inc),
-        .p_output_valid(axi_core_0_p_output_valid),
-        .p_rf(axi_core_0_p_rf),
-        .p_valid(axi_core_0_p_valid),
-        .p_x_num_q(axi_core_0_p_x_num_q),
-        .queue(axi_core_0_queue),
         .rdata(axi_core_0_interface_aximm_RDATA),
         .reset(reset_0_1),
         .reset_n(axi_core_0_reset_n),
@@ -139,32 +91,6 @@ module design_1
         .s_axi_wstrb(axi_core_0_interface_aximm_WSTRB),
         .s_axi_wvalid(axi_core_0_interface_aximm_WVALID),
         .tx(axi_uartlite_0_tx));
-  design_1_ila_0_0 ila_0
-       (.clk(clk_0_1),
-        .probe0(axi_core_0_p_next_inc),
-        .probe1(axi_core_0_output_port),
-        .probe10(axi_core_0_p_rf),
-        .probe11(axi_core_0_p_output_valid),
-        .probe12(axi_core_0_p_d_readM),
-        .probe13(axi_core_0_p_c_d_readM),
-        .probe14(axi_core_0_p_hit),
-        .probe15(axi_core_0_p_ls),
-        .probe16(axi_core_0_p_data_bank),
-        .probe17(axi_core_0_p_valid),
-        .probe18(axi_core_0_p_address),
-        .probe19(axi_core_0_queue),
-        .probe2(axi_core_0_p_i_address),
-        .probe20(axi_core_0_p_x_num_q),
-        .probe21(axi_core_0_p_cpu_rx_valid),
-        .probe22(axi_core_0_p_buffer_decrease),
-        .probe23(axi_core_0_p_ctrl_is_halted),
-        .probe3(axi_core_0_p_i_data_valid),
-        .probe4(axi_core_0_p_c_i_address),
-        .probe5(axi_core_0_p_c_i_data),
-        .probe6(axi_core_0_p_A),
-        .probe7(axi_core_0_p_B),
-        .probe8(axi_core_0_p_ALUOp),
-        .probe9(axi_core_0_p_addr));
   design_1_ila_1_0 ila_1
        (.clk(clk_0_1),
         .probe0(axi_core_0_interface_aximm_WREADY),

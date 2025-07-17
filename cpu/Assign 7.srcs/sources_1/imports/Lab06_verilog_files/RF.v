@@ -29,15 +29,8 @@ module RF(
     input[1:0] addr3,
     output[15:0] data1,
     output [15:0] data2,
-    input[15:0] data3,
-    
-    // probing 
-    output [5:0] p_addr,
-    output [63:0] p_rf 
+    input[15:0] data3
     );
-    
-    assign p_addr = {addr3, addr2, addr1};
-    assign p_rf = {rf[3] , rf[2], rf[1], rf[0]};
     
     reg [15:0] r_data1;
     reg [15:0] r_data2;

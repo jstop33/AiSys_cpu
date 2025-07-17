@@ -13,8 +13,7 @@
     "design_tree": {
       "axi_core_0": "",
       "axi_uartlite_0": "",
-      "ila_1": "",
-      "ila_0": ""
+      "ila_1": ""
     },
     "ports": {
       "clk_0": {
@@ -301,110 +300,6 @@
           "reset_n": {
             "type": "rst",
             "direction": "O"
-          },
-          "p_next_inc": {
-            "direction": "O",
-            "left": "15",
-            "right": "0"
-          },
-          "output_port": {
-            "direction": "O",
-            "left": "15",
-            "right": "0"
-          },
-          "p_i_address": {
-            "direction": "O",
-            "left": "15",
-            "right": "0"
-          },
-          "p_i_data_valid": {
-            "direction": "O"
-          },
-          "p_c_i_address": {
-            "direction": "O",
-            "left": "15",
-            "right": "0"
-          },
-          "p_c_i_data": {
-            "direction": "O",
-            "left": "15",
-            "right": "0"
-          },
-          "p_A": {
-            "direction": "O",
-            "left": "15",
-            "right": "0"
-          },
-          "p_B": {
-            "direction": "O",
-            "left": "15",
-            "right": "0"
-          },
-          "p_ALUOp": {
-            "direction": "O",
-            "left": "15",
-            "right": "0"
-          },
-          "p_addr": {
-            "direction": "O",
-            "left": "5",
-            "right": "0"
-          },
-          "p_rf": {
-            "direction": "O",
-            "left": "63",
-            "right": "0"
-          },
-          "p_output_valid": {
-            "direction": "O"
-          },
-          "p_d_readM": {
-            "direction": "O"
-          },
-          "p_c_d_readM": {
-            "direction": "O"
-          },
-          "p_hit": {
-            "direction": "O"
-          },
-          "p_ls": {
-            "direction": "O",
-            "left": "1",
-            "right": "0"
-          },
-          "p_data_bank": {
-            "direction": "O",
-            "left": "255",
-            "right": "0"
-          },
-          "p_valid": {
-            "direction": "O",
-            "left": "3",
-            "right": "0"
-          },
-          "p_address": {
-            "direction": "O",
-            "left": "15",
-            "right": "0"
-          },
-          "queue": {
-            "direction": "O",
-            "left": "159",
-            "right": "0"
-          },
-          "p_x_num_q": {
-            "direction": "O",
-            "left": "7",
-            "right": "0"
-          },
-          "p_cpu_rx_valid": {
-            "direction": "O"
-          },
-          "p_buffer_decrease": {
-            "direction": "O"
-          },
-          "p_ctrl_is_halted": {
-            "direction": "O"
           }
         },
         "addressing": {
@@ -429,72 +324,6 @@
         "xci_name": "design_1_ila_1_0",
         "xci_path": "ip/design_1_ila_1_0/design_1_ila_1_0.xci",
         "inst_hier_path": "ila_1"
-      },
-      "ila_0": {
-        "vlnv": "xilinx.com:ip:ila:6.2",
-        "ip_revision": "14",
-        "xci_name": "design_1_ila_0_0",
-        "xci_path": "ip/design_1_ila_0_0/design_1_ila_0_0.xci",
-        "inst_hier_path": "ila_0",
-        "parameters": {
-          "ALL_PROBE_SAME_MU": {
-            "value": "false"
-          },
-          "C_MONITOR_TYPE": {
-            "value": "Native"
-          },
-          "C_NUM_OF_PROBES": {
-            "value": "24"
-          },
-          "C_PROBE10_MU_CNT": {
-            "value": "1"
-          },
-          "C_PROBE10_WIDTH": {
-            "value": "64"
-          },
-          "C_PROBE14_WIDTH": {
-            "value": "1"
-          },
-          "C_PROBE15_WIDTH": {
-            "value": "2"
-          },
-          "C_PROBE16_MU_CNT": {
-            "value": "1"
-          },
-          "C_PROBE16_WIDTH": {
-            "value": "256"
-          },
-          "C_PROBE17_MU_CNT": {
-            "value": "1"
-          },
-          "C_PROBE17_WIDTH": {
-            "value": "4"
-          },
-          "C_PROBE18_MU_CNT": {
-            "value": "1"
-          },
-          "C_PROBE18_WIDTH": {
-            "value": "16"
-          },
-          "C_PROBE19_MU_CNT": {
-            "value": "1"
-          },
-          "C_PROBE19_WIDTH": {
-            "value": "160"
-          },
-          "C_PROBE20_WIDTH": {
-            "value": "8"
-          },
-          "C_PROBE3_WIDTH": {
-            "value": "1"
-          },
-          "C_PROBE9_MU_CNT": {
-            "value": "1"
-          },
-          "C_PROBE9_WIDTH": {
-            "value": "6"
-          }
-        }
       }
     },
     "interface_nets": {
@@ -507,150 +336,6 @@
       }
     },
     "nets": {
-      "axi_core_0_output_port": {
-        "ports": [
-          "axi_core_0/output_port",
-          "ila_0/probe1"
-        ]
-      },
-      "axi_core_0_p_A": {
-        "ports": [
-          "axi_core_0/p_A",
-          "ila_0/probe6"
-        ]
-      },
-      "axi_core_0_p_ALUOp": {
-        "ports": [
-          "axi_core_0/p_ALUOp",
-          "ila_0/probe8"
-        ]
-      },
-      "axi_core_0_p_B": {
-        "ports": [
-          "axi_core_0/p_B",
-          "ila_0/probe7"
-        ]
-      },
-      "axi_core_0_p_addr": {
-        "ports": [
-          "axi_core_0/p_addr",
-          "ila_0/probe9"
-        ]
-      },
-      "axi_core_0_p_address": {
-        "ports": [
-          "axi_core_0/p_address",
-          "ila_0/probe18"
-        ]
-      },
-      "axi_core_0_p_buffer_decrease": {
-        "ports": [
-          "axi_core_0/p_buffer_decrease",
-          "ila_0/probe22"
-        ]
-      },
-      "axi_core_0_p_c_d_readM": {
-        "ports": [
-          "axi_core_0/p_c_d_readM",
-          "ila_0/probe13"
-        ]
-      },
-      "axi_core_0_p_c_i_address": {
-        "ports": [
-          "axi_core_0/p_c_i_address",
-          "ila_0/probe4"
-        ]
-      },
-      "axi_core_0_p_c_i_data": {
-        "ports": [
-          "axi_core_0/p_c_i_data",
-          "ila_0/probe5"
-        ]
-      },
-      "axi_core_0_p_cpu_rx_valid": {
-        "ports": [
-          "axi_core_0/p_cpu_rx_valid",
-          "ila_0/probe21"
-        ]
-      },
-      "axi_core_0_p_ctrl_is_halted": {
-        "ports": [
-          "axi_core_0/p_ctrl_is_halted",
-          "ila_0/probe23"
-        ]
-      },
-      "axi_core_0_p_d_readM": {
-        "ports": [
-          "axi_core_0/p_d_readM",
-          "ila_0/probe12"
-        ]
-      },
-      "axi_core_0_p_data_bank": {
-        "ports": [
-          "axi_core_0/p_data_bank",
-          "ila_0/probe16"
-        ]
-      },
-      "axi_core_0_p_hit": {
-        "ports": [
-          "axi_core_0/p_hit",
-          "ila_0/probe14"
-        ]
-      },
-      "axi_core_0_p_i_address": {
-        "ports": [
-          "axi_core_0/p_i_address",
-          "ila_0/probe2"
-        ]
-      },
-      "axi_core_0_p_i_data_valid": {
-        "ports": [
-          "axi_core_0/p_i_data_valid",
-          "ila_0/probe3"
-        ]
-      },
-      "axi_core_0_p_ls": {
-        "ports": [
-          "axi_core_0/p_ls",
-          "ila_0/probe15"
-        ]
-      },
-      "axi_core_0_p_next_inc": {
-        "ports": [
-          "axi_core_0/p_next_inc",
-          "ila_0/probe0"
-        ]
-      },
-      "axi_core_0_p_output_valid": {
-        "ports": [
-          "axi_core_0/p_output_valid",
-          "ila_0/probe11"
-        ]
-      },
-      "axi_core_0_p_rf": {
-        "ports": [
-          "axi_core_0/p_rf",
-          "ila_0/probe10"
-        ]
-      },
-      "axi_core_0_p_valid": {
-        "ports": [
-          "axi_core_0/p_valid",
-          "ila_0/probe17"
-        ]
-      },
-      "axi_core_0_p_x_num_q": {
-        "ports": [
-          "axi_core_0/p_x_num_q",
-          "ila_0/probe20"
-        ]
-      },
-      "axi_core_0_queue": {
-        "ports": [
-          "axi_core_0/queue",
-          "ila_0/probe19"
-        ]
-      },
       "axi_core_0_reset_n": {
         "ports": [
           "axi_core_0/reset_n",
@@ -668,7 +353,6 @@
           "clk_0",
           "axi_uartlite_0/s_axi_aclk",
           "ila_1/clk",
-          "ila_0/clk",
           "axi_core_0/clk"
         ]
       },

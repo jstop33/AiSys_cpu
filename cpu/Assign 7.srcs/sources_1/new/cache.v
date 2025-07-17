@@ -37,13 +37,7 @@ module cache(
     output t_cpu_data_valid,
     input [4*`WORD_SIZE - 1:0] f_mem_data,
     output [4*`WORD_SIZE - 1:0] t_mem_data,
-    input mem_data_valid,
-    
-    output p_hit,
-    output [1:0] p_ls,
-    output [16* `WORD_SIZE - 1: 0] p_data_bank,
-    output [3:0] p_valid,
-    output [`WORD_SIZE - 1:0] p_address
+    input mem_data_valid
     );
     reg [15:0] addr_store [0:5];
     reg [15:0] data_store [0:5];
@@ -108,13 +102,7 @@ module cache(
     assign t_mem_Read = r_t_mem_Read;
     assign t_mem_Write = r_t_mem_Write;
     assign t_cpu_data_valid = r_t_cpu_data_valid;
-    
-    assign p_hit = hit;
-    assign p_ls = ls;
-    assign p_data_bank = {data_bank[3], data_bank[2], data_bank[1], data_bank[0]};
-    assign p_valid = {valid[3], valid[2], valid[1], valid[0]};
-    assign p_address = address;
-    
+
     
     always @(*) begin 
         

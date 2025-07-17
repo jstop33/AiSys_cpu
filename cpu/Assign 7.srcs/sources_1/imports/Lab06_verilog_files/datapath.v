@@ -51,12 +51,7 @@ module datapath #(parameter WORD_SIZE = 16)(
         input isWWD,
         output [15:0] p_next_inc,
         
-        output [1:0] c_IF_valid,
-        output [15:0] p_A,
-        output [15:0] p_B,
-        output [4:0] p_ALUOp,
-        output [5:0] p_addr,
-        output [63:0] p_rf
+        output [1:0] c_IF_valid
         
     );
     reg [WORD_SIZE-1:0] ALUOut;
@@ -182,12 +177,7 @@ module datapath #(parameter WORD_SIZE = 16)(
     assign rs = r_rs;
     assign rt = r_rt;
     assign output_valid = r_output_valid;
-    
-    assign p_A = A;
-    assign p_B = B;
-    assign p_ALU = ALU;
-    assign p_ALUOp = ID_ALUOperation;
-    
+
     assign p_next_inc = next_inc;
     assign c_IF_valid = IF_valid;
     
@@ -197,7 +187,7 @@ module datapath #(parameter WORD_SIZE = 16)(
     ALU alu(
         .A(ALU_input1),
         .B(ALU_input2), 
-        .Cin(16'b0),
+        .Cin(0),
         .OP(ID_ALUOperation),
         .C(ALU),
         .Cout(ALU_Cout),
@@ -206,7 +196,7 @@ module datapath #(parameter WORD_SIZE = 16)(
     ALU branch_alu(
         .A(next_A),
         .B(next_B), 
-        .Cin(16'b0),
+        .Cin(0),
         .OP(ALUOperation),
         .C(ALUOut_branch),
         .Cout(ALU_Cout_branch),
@@ -219,8 +209,7 @@ module datapath #(parameter WORD_SIZE = 16)(
     reg [WORD_SIZE-1:0] in_writeData;
     reg [1:0] AS_WB_valid;
     reg [1:0] AS_WB_RegWrite;
-    assign p_in_addr = {in_addr3, in_addr2, in_addr1};
-    assign p_in_writeData = in_writeData;
+
     RF rf (
         .write(in_RegWrite), // drop�� �Բ� ����
         .clk(clk),
@@ -230,9 +219,7 @@ module datapath #(parameter WORD_SIZE = 16)(
         .addr3(in_addr3),
         .data1(next_A),
         .data2(next_B),
-        .data3(in_writeData),
-        .p_addr(p_addr),
-        .p_rf(p_rf)
+        .data3(in_writeData)
     );
     always @(*) begin // �޸� �� access
             //r_d_address = ALUOut;       

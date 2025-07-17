@@ -43,38 +43,7 @@ module axi_core (
     
     input clk,
     input reset,
-    output reset_n,
-    
-    // for probing
-    output [15:0] p_next_inc,
-    output [15:0] output_port,
-    // for probing
-    output [15:0] p_i_address,
-    output p_i_data_valid,
-    // probing
-    output [15:0] p_c_i_address,
-    output [15:0] p_c_i_data,
-    output [15:0] p_A,
-    output [15:0] p_B,
-    output [15:0] p_ALUOp,
-    output [5:0] p_addr,
-    output [63:0] p_rf,
-    output p_output_valid,
-      
-    output p_d_readM,
-    output p_c_d_readM,
-      
-    output p_hit,
-    output [1:0] p_ls,
-    output [16* `WORD_SIZE - 1: 0] p_data_bank,
-    output [3:0] p_valid,
-    output [`WORD_SIZE-1:0] p_address,
-    
-    output [`WORD_SIZE*10 - 1:0] queue,  
-    output [7:0] p_x_num_q,
-    output p_cpu_rx_valid,
-    output p_buffer_decrease,
-    output p_ctrl_is_halted
+    output reset_n
         );
     
     
@@ -96,6 +65,8 @@ module axi_core (
     reg [7:0] num_output;
     reg [7:0] next_num_output;
     wire [15:0] num_inst;
+    wire [`WORD_SIZE- 1:0] output_port;
+    wire [`WORD_SIZE- 1:0] p_next_inc;
     wire output_valid;
     reg [15:0] last_p_next_inc;
     integer i;
@@ -123,9 +94,7 @@ module axi_core (
     reg next_w_mem_data_valid;
     reg [`WORD_SIZE*10 - 1:0] r_queue;
 
-    cpu_top CPU(clk, !reset, output_port, output_valid, num_inst, w_mem_data, w_mem_data_valid, p_next_inc
-    ,p_i_address, p_i_data_valid, p_c_i_address, p_c_i_data, p_A, p_B,p_ALUOp, p_addr,p_rf,p_d_readM, p_c_d_readM, p_hit, p_ls, p_data_bank
-    , p_valid, p_address, p_ctrl_is_halted);
+    cpu_top CPU(clk, !reset, output_port, output_valid, num_inst, w_mem_data, w_mem_data_valid, p_next_inc);
     
     
     
@@ -149,31 +118,6 @@ module axi_core (
     assign wstrb = r_wstrb;
     assign araddr = r_araddr;
     assign rready = r_rready;
-    
-    assign p_w_mem_data = w_mem_data;
-    assign p_w_mem_data_valid = w_mem_data_valid;
-    assign p_state = state;
-    assign p_output_port = output_port;
-    assign p_output_valid = output_valid;
-    assign p_num_inst = num_inst;
-    assign p_cpu_rx_valid = cpu_rx_valid;
-    assign p_buffer_decrease = buffer_decrease;
-    assign p_x_num_q = x_num_q;
-    assign queue = r_queue;
-    
-    
-    always @(*) begin       
-       r_queue [ 1*`WORD_SIZE - 1: 0*`WORD_SIZE] = x_data_reg[0];
-       r_queue [ 2*`WORD_SIZE - 1: 1*`WORD_SIZE] = x_data_reg[1];
-       r_queue [ 3*`WORD_SIZE - 1: 2*`WORD_SIZE] = x_data_reg[2];
-       r_queue [ 4*`WORD_SIZE - 1: 3*`WORD_SIZE] = x_data_reg[3];
-       r_queue [ 5*`WORD_SIZE - 1: 4*`WORD_SIZE] = x_data_reg[4];
-       r_queue [ 6*`WORD_SIZE - 1: 5*`WORD_SIZE] = x_data_reg[5];
-       r_queue [ 7*`WORD_SIZE - 1: 6*`WORD_SIZE] = x_data_reg[6];
-       r_queue [ 8*`WORD_SIZE - 1: 7*`WORD_SIZE] = x_data_reg[7];
-       r_queue [ 9*`WORD_SIZE - 1: 8*`WORD_SIZE] = x_data_reg[8];
-       r_queue [ 10*`WORD_SIZE - 1: 9*`WORD_SIZE] = x_data_reg[9];
-    end 
     
     always @(*) begin // next_state and buffer for next edge
         buffer_decrease = 0;

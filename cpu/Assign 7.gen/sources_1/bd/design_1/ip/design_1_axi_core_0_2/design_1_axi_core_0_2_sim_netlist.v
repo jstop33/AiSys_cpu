@@ -2,10 +2,10 @@
 // Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-// Date        : Wed Jul 16 14:35:39 2025
+// Date        : Wed Jul 16 14:35:35 2025
 // Host        : fpgatest running 64-bit Ubuntu 20.04.6 LTS
-// Command     : write_verilog -force -mode funcsim {/home/jstop33/Desktop/AiSys_cpu/cpu/Assign
-//               7.gen/sources_1/bd/design_1/ip/design_1_axi_core_0_2/design_1_axi_core_0_2_sim_netlist.v}
+// Command     : write_verilog -force -mode funcsim -rename_top design_1_axi_core_0_2 -prefix
+//               design_1_axi_core_0_2_ design_1_axi_core_0_2_sim_netlist.v
 // Design      : design_1_axi_core_0_2
 // Purpose     : This verilog netlist is a functional simulation representation of the design and should not be modified
 //               or synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -13,299 +13,6 @@
 // --------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CHECK_LICENSE_TYPE = "design_1_axi_core_0_2,axi_core,{}" *) (* DowngradeIPIdentifiedWarnings = "yes" *) (* IP_DEFINITION_SOURCE = "module_ref" *) 
-(* X_CORE_INFO = "axi_core,Vivado 2023.2" *) 
-(* NotValidForBitStream *)
-module design_1_axi_core_0_2
-   (araddr,
-    arready,
-    arvalid,
-    awaddr,
-    awready,
-    awvalid,
-    bready,
-    bresp,
-    bvalid,
-    rdata,
-    rready,
-    rresp,
-    rvalid,
-    wdata,
-    wready,
-    wstrb,
-    wvalid,
-    clk,
-    reset,
-    reset_n,
-    p_next_inc,
-    output_port,
-    p_i_address,
-    p_i_data_valid,
-    p_c_i_address,
-    p_c_i_data,
-    p_A,
-    p_B,
-    p_ALUOp,
-    p_addr,
-    p_rf,
-    p_output_valid,
-    p_d_readM,
-    p_c_d_readM,
-    p_hit,
-    p_ls,
-    p_data_bank,
-    p_valid,
-    p_address,
-    queue,
-    p_x_num_q,
-    p_cpu_rx_valid,
-    p_buffer_decrease,
-    p_branch,
-    p_ctrl_is_halted);
-  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm ARADDR" *) output [31:0]araddr;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm ARREADY" *) input arready;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm ARVALID" *) output arvalid;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm AWADDR" *) output [31:0]awaddr;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm AWREADY" *) input awready;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm AWVALID" *) output awvalid;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm BREADY" *) output bready;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm BRESP" *) input [1:0]bresp;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm BVALID" *) input bvalid;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm RDATA" *) input [31:0]rdata;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm RREADY" *) output rready;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm RRESP" *) input [1:0]rresp;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm RVALID" *) input rvalid;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm WDATA" *) output [31:0]wdata;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm WREADY" *) input wready;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm WSTRB" *) output [3:0]wstrb;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm WVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME interface_aximm, DATA_WIDTH 32, PROTOCOL AXI4LITE, FREQ_HZ 100000000, ID_WIDTH 0, ADDR_WIDTH 32, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 0, HAS_CACHE 0, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 1, NUM_WRITE_OUTSTANDING 1, MAX_BURST_LENGTH 1, PHASE 0.0, CLK_DOMAIN design_1_clk_0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *) output wvalid;
-  (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_BUSIF interface_aximm, ASSOCIATED_RESET reset, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_clk_0, INSERT_VIP 0" *) input clk;
-  (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 reset RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME reset, POLARITY ACTIVE_LOW, INSERT_VIP 0" *) input reset;
-  (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 reset_n RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME reset_n, POLARITY ACTIVE_LOW, INSERT_VIP 0" *) output reset_n;
-  output [15:0]p_next_inc;
-  output [15:0]output_port;
-  output [15:0]p_i_address;
-  output p_i_data_valid;
-  output [15:0]p_c_i_address;
-  output [15:0]p_c_i_data;
-  output [15:0]p_A;
-  output [15:0]p_B;
-  output [15:0]p_ALUOp;
-  output [5:0]p_addr;
-  output [63:0]p_rf;
-  output p_output_valid;
-  output p_d_readM;
-  output p_c_d_readM;
-  output p_hit;
-  output [1:0]p_ls;
-  output [255:0]p_data_bank;
-  output [3:0]p_valid;
-  output [15:0]p_address;
-  output [159:0]queue;
-  output [7:0]p_x_num_q;
-  output p_cpu_rx_valid;
-  output p_buffer_decrease;
-  output p_branch;
-  output p_ctrl_is_halted;
-
-  wire \<const0> ;
-  wire \<const1> ;
-  wire [3:3]\^araddr ;
-  wire arready;
-  wire arvalid;
-  wire awready;
-  wire awvalid;
-  wire [1:0]bresp;
-  wire bvalid;
-  wire clk;
-  wire [15:0]output_port;
-  wire [15:0]p_A;
-  wire [4:0]\^p_ALUOp ;
-  wire [15:0]p_B;
-  wire [5:0]p_addr;
-  wire [15:0]p_address;
-  wire p_branch;
-  wire p_buffer_decrease;
-  wire p_c_d_readM;
-  wire [15:0]p_c_i_address;
-  wire [15:0]p_c_i_data;
-  wire p_cpu_rx_valid;
-  wire p_ctrl_is_halted;
-  wire p_d_readM;
-  wire [255:0]p_data_bank;
-  wire p_hit;
-  wire [15:2]\^p_i_address ;
-  wire p_i_data_valid;
-  wire [1:0]p_ls;
-  wire [15:0]p_next_inc;
-  wire p_output_valid;
-  wire [63:0]p_rf;
-  wire [3:0]p_valid;
-  wire [7:0]p_x_num_q;
-  wire [159:16]\^queue ;
-  wire [31:0]rdata;
-  wire reset;
-  wire reset_n;
-  wire rready;
-  wire [1:0]rresp;
-  wire rvalid;
-  wire [15:0]\^wdata ;
-  wire wready;
-  wire wvalid;
-
-  assign araddr[31] = \<const0> ;
-  assign araddr[30] = \<const1> ;
-  assign araddr[29] = \<const0> ;
-  assign araddr[28] = \<const0> ;
-  assign araddr[27] = \<const0> ;
-  assign araddr[26] = \<const0> ;
-  assign araddr[25] = \<const0> ;
-  assign araddr[24] = \<const0> ;
-  assign araddr[23] = \<const0> ;
-  assign araddr[22] = \<const1> ;
-  assign araddr[21] = \<const1> ;
-  assign araddr[20] = \<const0> ;
-  assign araddr[19] = \<const0> ;
-  assign araddr[18] = \<const0> ;
-  assign araddr[17] = \<const0> ;
-  assign araddr[16] = \<const0> ;
-  assign araddr[15] = \<const0> ;
-  assign araddr[14] = \<const0> ;
-  assign araddr[13] = \<const0> ;
-  assign araddr[12] = \<const0> ;
-  assign araddr[11] = \<const0> ;
-  assign araddr[10] = \<const0> ;
-  assign araddr[9] = \<const0> ;
-  assign araddr[8] = \<const0> ;
-  assign araddr[7] = \<const0> ;
-  assign araddr[6] = \<const0> ;
-  assign araddr[5] = \<const0> ;
-  assign araddr[4] = \<const0> ;
-  assign araddr[3] = \^araddr [3];
-  assign araddr[2] = \<const0> ;
-  assign araddr[1] = \<const0> ;
-  assign araddr[0] = \<const0> ;
-  assign awaddr[31] = \<const0> ;
-  assign awaddr[30] = \<const1> ;
-  assign awaddr[29] = \<const0> ;
-  assign awaddr[28] = \<const0> ;
-  assign awaddr[27] = \<const0> ;
-  assign awaddr[26] = \<const0> ;
-  assign awaddr[25] = \<const0> ;
-  assign awaddr[24] = \<const0> ;
-  assign awaddr[23] = \<const0> ;
-  assign awaddr[22] = \<const1> ;
-  assign awaddr[21] = \<const1> ;
-  assign awaddr[20] = \<const0> ;
-  assign awaddr[19] = \<const0> ;
-  assign awaddr[18] = \<const0> ;
-  assign awaddr[17] = \<const0> ;
-  assign awaddr[16] = \<const0> ;
-  assign awaddr[15] = \<const0> ;
-  assign awaddr[14] = \<const0> ;
-  assign awaddr[13] = \<const0> ;
-  assign awaddr[12] = \<const0> ;
-  assign awaddr[11] = \<const0> ;
-  assign awaddr[10] = \<const0> ;
-  assign awaddr[9] = \<const0> ;
-  assign awaddr[8] = \<const0> ;
-  assign awaddr[7] = \<const0> ;
-  assign awaddr[6] = \<const0> ;
-  assign awaddr[5] = \<const0> ;
-  assign awaddr[4] = \<const0> ;
-  assign awaddr[3] = \<const0> ;
-  assign awaddr[2] = \<const1> ;
-  assign awaddr[1] = \<const0> ;
-  assign awaddr[0] = \<const0> ;
-  assign bready = awvalid;
-  assign p_ALUOp[15] = \<const0> ;
-  assign p_ALUOp[14] = \<const0> ;
-  assign p_ALUOp[13] = \<const0> ;
-  assign p_ALUOp[12] = \<const0> ;
-  assign p_ALUOp[11] = \<const0> ;
-  assign p_ALUOp[10] = \<const0> ;
-  assign p_ALUOp[9] = \<const0> ;
-  assign p_ALUOp[8] = \<const0> ;
-  assign p_ALUOp[7] = \<const0> ;
-  assign p_ALUOp[6] = \<const0> ;
-  assign p_ALUOp[5] = \<const0> ;
-  assign p_ALUOp[4:0] = \^p_ALUOp [4:0];
-  assign p_i_address[15:2] = \^p_i_address [15:2];
-  assign p_i_address[1] = \<const0> ;
-  assign p_i_address[0] = \<const0> ;
-  assign queue[159:16] = \^queue [159:16];
-  assign queue[15:0] = \^wdata [15:0];
-  assign wdata[31] = \<const0> ;
-  assign wdata[30] = \<const0> ;
-  assign wdata[29] = \<const0> ;
-  assign wdata[28] = \<const0> ;
-  assign wdata[27] = \<const0> ;
-  assign wdata[26] = \<const0> ;
-  assign wdata[25] = \<const0> ;
-  assign wdata[24] = \<const0> ;
-  assign wdata[23] = \<const0> ;
-  assign wdata[22] = \<const0> ;
-  assign wdata[21] = \<const0> ;
-  assign wdata[20] = \<const0> ;
-  assign wdata[19] = \<const0> ;
-  assign wdata[18] = \<const0> ;
-  assign wdata[17] = \<const0> ;
-  assign wdata[16] = \<const0> ;
-  assign wdata[15:0] = \^wdata [15:0];
-  assign wstrb[3] = \<const1> ;
-  assign wstrb[2] = \<const1> ;
-  assign wstrb[1] = \<const1> ;
-  assign wstrb[0] = \<const1> ;
-  GND GND
-       (.G(\<const0> ));
-  VCC VCC
-       (.P(\<const1> ));
-  design_1_axi_core_0_2_axi_core inst
-       (.E(reset_n),
-        .araddr(\^araddr ),
-        .arready(arready),
-        .arvalid(arvalid),
-        .awready(awready),
-        .awvalid(awvalid),
-        .bresp(bresp),
-        .bvalid(bvalid),
-        .clk(clk),
-        .output_port(output_port),
-        .output_valid(p_output_valid),
-        .p_A(p_A),
-        .p_ALUOp(\^p_ALUOp ),
-        .p_B(p_B),
-        .p_addr(p_addr),
-        .p_address(p_address),
-        .p_branch(p_branch),
-        .p_buffer_decrease(p_buffer_decrease),
-        .p_c_d_readM(p_c_d_readM),
-        .p_c_i_address(p_c_i_address),
-        .p_c_i_data(p_c_i_data),
-        .p_cpu_rx_valid(p_cpu_rx_valid),
-        .p_ctrl_is_halted(p_ctrl_is_halted),
-        .p_d_readM(p_d_readM),
-        .p_data_bank(p_data_bank),
-        .p_hit(p_hit),
-        .p_i_address(\^p_i_address [3:2]),
-        .p_i_data_valid(p_i_data_valid),
-        .p_ls(p_ls),
-        .p_next_inc(p_next_inc),
-        .p_rf(p_rf),
-        .p_valid(p_valid),
-        .p_x_num_q(p_x_num_q),
-        .queue({\^queue ,\^wdata }),
-        .rdata(rdata[7:0]),
-        .reset(reset),
-        .rready(rready),
-        .rresp(rresp),
-        .rvalid(rvalid),
-        .t_mem_address(\^p_i_address [15:4]),
-        .wready(wready),
-        .wvalid(wvalid));
-endmodule
-
-(* ORIG_REF_NAME = "ALU" *) 
 module design_1_axi_core_0_2_ALU
    (r_C0,
     \ID_ALUOperation_reg[3] ,
@@ -2228,7 +1935,6 @@ module design_1_axi_core_0_2_ALU_1
         .Q(p_branch));
 endmodule
 
-(* ORIG_REF_NAME = "Memory" *) 
 module design_1_axi_core_0_2_Memory
    (p_i_data_valid,
     mem_ready,
@@ -153680,7 +153386,6 @@ module design_1_axi_core_0_2_Memory
         .O(E));
 endmodule
 
-(* ORIG_REF_NAME = "RF" *) 
 module design_1_axi_core_0_2_RF
    (r_bool,
     next_A,
@@ -154593,7 +154298,6 @@ module design_1_axi_core_0_2_RF
         .R(SR));
 endmodule
 
-(* ORIG_REF_NAME = "axi_core" *) 
 module design_1_axi_core_0_2_axi_core
    (t_mem_address,
     p_d_readM,
@@ -162945,7 +162649,6 @@ module design_1_axi_core_0_2_axi_core
         .R(reset));
 endmodule
 
-(* ORIG_REF_NAME = "cache" *) 
 module design_1_axi_core_0_2_cache
    (r_t_mem_Read_reg_0,
     p_valid,
@@ -276342,7 +276045,6 @@ module design_1_axi_core_0_2_cache_0
         .R(SR));
 endmodule
 
-(* ORIG_REF_NAME = "control_unit" *) 
 module design_1_axi_core_0_2_control_unit
    (ALUSrc,
     whichtoReg,
@@ -276479,7 +276181,6 @@ module design_1_axi_core_0_2_control_unit
         .Q(whichtoReg));
 endmodule
 
-(* ORIG_REF_NAME = "cpu" *) 
 module design_1_axi_core_0_2_cpu
    (p_branch,
     \MEM_valid_reg[1] ,
@@ -300927,7 +300628,6 @@ module design_1_axi_core_0_2_cpu
         .S(r_C0[8:5]));
 endmodule
 
-(* ORIG_REF_NAME = "cpu_top" *) 
 module design_1_axi_core_0_2_cpu_top
    (p_i_address,
     p_d_readM,
@@ -318299,7 +317999,6 @@ module design_1_axi_core_0_2_cpu_top
         .\x_num_q_reg[7] (\x_num_q_reg[7] ));
 endmodule
 
-(* ORIG_REF_NAME = "datapath" *) 
 module design_1_axi_core_0_2_datapath
    (p_branch,
     \MEM_valid_reg[1]_0 ,
@@ -331938,6 +331637,298 @@ module design_1_axi_core_0_2_datapath
         .DI({1'b0,\x_data_reg_reg[35][0]_0 [5:3]}),
         .O(\x_num_q_reg[5] [7:4]),
         .S(\x_num_q_reg[7] ));
+endmodule
+
+(* CHECK_LICENSE_TYPE = "design_1_axi_core_0_2,axi_core,{}" *) (* DowngradeIPIdentifiedWarnings = "yes" *) (* IP_DEFINITION_SOURCE = "module_ref" *) 
+(* X_CORE_INFO = "axi_core,Vivado 2023.2" *) 
+(* NotValidForBitStream *)
+module design_1_axi_core_0_2
+   (araddr,
+    arready,
+    arvalid,
+    awaddr,
+    awready,
+    awvalid,
+    bready,
+    bresp,
+    bvalid,
+    rdata,
+    rready,
+    rresp,
+    rvalid,
+    wdata,
+    wready,
+    wstrb,
+    wvalid,
+    clk,
+    reset,
+    reset_n,
+    p_next_inc,
+    output_port,
+    p_i_address,
+    p_i_data_valid,
+    p_c_i_address,
+    p_c_i_data,
+    p_A,
+    p_B,
+    p_ALUOp,
+    p_addr,
+    p_rf,
+    p_output_valid,
+    p_d_readM,
+    p_c_d_readM,
+    p_hit,
+    p_ls,
+    p_data_bank,
+    p_valid,
+    p_address,
+    queue,
+    p_x_num_q,
+    p_cpu_rx_valid,
+    p_buffer_decrease,
+    p_branch,
+    p_ctrl_is_halted);
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm ARADDR" *) output [31:0]araddr;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm ARREADY" *) input arready;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm ARVALID" *) output arvalid;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm AWADDR" *) output [31:0]awaddr;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm AWREADY" *) input awready;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm AWVALID" *) output awvalid;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm BREADY" *) output bready;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm BRESP" *) input [1:0]bresp;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm BVALID" *) input bvalid;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm RDATA" *) input [31:0]rdata;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm RREADY" *) output rready;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm RRESP" *) input [1:0]rresp;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm RVALID" *) input rvalid;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm WDATA" *) output [31:0]wdata;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm WREADY" *) input wready;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm WSTRB" *) output [3:0]wstrb;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 interface_aximm WVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME interface_aximm, DATA_WIDTH 32, PROTOCOL AXI4LITE, FREQ_HZ 100000000, ID_WIDTH 0, ADDR_WIDTH 32, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 0, HAS_CACHE 0, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 1, NUM_WRITE_OUTSTANDING 1, MAX_BURST_LENGTH 1, PHASE 0.0, CLK_DOMAIN design_1_clk_0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *) output wvalid;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_BUSIF interface_aximm, ASSOCIATED_RESET reset, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_clk_0, INSERT_VIP 0" *) input clk;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 reset RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME reset, POLARITY ACTIVE_LOW, INSERT_VIP 0" *) input reset;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 reset_n RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME reset_n, POLARITY ACTIVE_LOW, INSERT_VIP 0" *) output reset_n;
+  output [15:0]p_next_inc;
+  output [15:0]output_port;
+  output [15:0]p_i_address;
+  output p_i_data_valid;
+  output [15:0]p_c_i_address;
+  output [15:0]p_c_i_data;
+  output [15:0]p_A;
+  output [15:0]p_B;
+  output [15:0]p_ALUOp;
+  output [5:0]p_addr;
+  output [63:0]p_rf;
+  output p_output_valid;
+  output p_d_readM;
+  output p_c_d_readM;
+  output p_hit;
+  output [1:0]p_ls;
+  output [255:0]p_data_bank;
+  output [3:0]p_valid;
+  output [15:0]p_address;
+  output [159:0]queue;
+  output [7:0]p_x_num_q;
+  output p_cpu_rx_valid;
+  output p_buffer_decrease;
+  output p_branch;
+  output p_ctrl_is_halted;
+
+  wire \<const0> ;
+  wire \<const1> ;
+  wire [3:3]\^araddr ;
+  wire arready;
+  wire arvalid;
+  wire awready;
+  wire awvalid;
+  wire [1:0]bresp;
+  wire bvalid;
+  wire clk;
+  wire [15:0]output_port;
+  wire [15:0]p_A;
+  wire [4:0]\^p_ALUOp ;
+  wire [15:0]p_B;
+  wire [5:0]p_addr;
+  wire [15:0]p_address;
+  wire p_branch;
+  wire p_buffer_decrease;
+  wire p_c_d_readM;
+  wire [15:0]p_c_i_address;
+  wire [15:0]p_c_i_data;
+  wire p_cpu_rx_valid;
+  wire p_ctrl_is_halted;
+  wire p_d_readM;
+  wire [255:0]p_data_bank;
+  wire p_hit;
+  wire [15:2]\^p_i_address ;
+  wire p_i_data_valid;
+  wire [1:0]p_ls;
+  wire [15:0]p_next_inc;
+  wire p_output_valid;
+  wire [63:0]p_rf;
+  wire [3:0]p_valid;
+  wire [7:0]p_x_num_q;
+  wire [159:16]\^queue ;
+  wire [31:0]rdata;
+  wire reset;
+  wire reset_n;
+  wire rready;
+  wire [1:0]rresp;
+  wire rvalid;
+  wire [15:0]\^wdata ;
+  wire wready;
+  wire wvalid;
+
+  assign araddr[31] = \<const0> ;
+  assign araddr[30] = \<const1> ;
+  assign araddr[29] = \<const0> ;
+  assign araddr[28] = \<const0> ;
+  assign araddr[27] = \<const0> ;
+  assign araddr[26] = \<const0> ;
+  assign araddr[25] = \<const0> ;
+  assign araddr[24] = \<const0> ;
+  assign araddr[23] = \<const0> ;
+  assign araddr[22] = \<const1> ;
+  assign araddr[21] = \<const1> ;
+  assign araddr[20] = \<const0> ;
+  assign araddr[19] = \<const0> ;
+  assign araddr[18] = \<const0> ;
+  assign araddr[17] = \<const0> ;
+  assign araddr[16] = \<const0> ;
+  assign araddr[15] = \<const0> ;
+  assign araddr[14] = \<const0> ;
+  assign araddr[13] = \<const0> ;
+  assign araddr[12] = \<const0> ;
+  assign araddr[11] = \<const0> ;
+  assign araddr[10] = \<const0> ;
+  assign araddr[9] = \<const0> ;
+  assign araddr[8] = \<const0> ;
+  assign araddr[7] = \<const0> ;
+  assign araddr[6] = \<const0> ;
+  assign araddr[5] = \<const0> ;
+  assign araddr[4] = \<const0> ;
+  assign araddr[3] = \^araddr [3];
+  assign araddr[2] = \<const0> ;
+  assign araddr[1] = \<const0> ;
+  assign araddr[0] = \<const0> ;
+  assign awaddr[31] = \<const0> ;
+  assign awaddr[30] = \<const1> ;
+  assign awaddr[29] = \<const0> ;
+  assign awaddr[28] = \<const0> ;
+  assign awaddr[27] = \<const0> ;
+  assign awaddr[26] = \<const0> ;
+  assign awaddr[25] = \<const0> ;
+  assign awaddr[24] = \<const0> ;
+  assign awaddr[23] = \<const0> ;
+  assign awaddr[22] = \<const1> ;
+  assign awaddr[21] = \<const1> ;
+  assign awaddr[20] = \<const0> ;
+  assign awaddr[19] = \<const0> ;
+  assign awaddr[18] = \<const0> ;
+  assign awaddr[17] = \<const0> ;
+  assign awaddr[16] = \<const0> ;
+  assign awaddr[15] = \<const0> ;
+  assign awaddr[14] = \<const0> ;
+  assign awaddr[13] = \<const0> ;
+  assign awaddr[12] = \<const0> ;
+  assign awaddr[11] = \<const0> ;
+  assign awaddr[10] = \<const0> ;
+  assign awaddr[9] = \<const0> ;
+  assign awaddr[8] = \<const0> ;
+  assign awaddr[7] = \<const0> ;
+  assign awaddr[6] = \<const0> ;
+  assign awaddr[5] = \<const0> ;
+  assign awaddr[4] = \<const0> ;
+  assign awaddr[3] = \<const0> ;
+  assign awaddr[2] = \<const1> ;
+  assign awaddr[1] = \<const0> ;
+  assign awaddr[0] = \<const0> ;
+  assign bready = awvalid;
+  assign p_ALUOp[15] = \<const0> ;
+  assign p_ALUOp[14] = \<const0> ;
+  assign p_ALUOp[13] = \<const0> ;
+  assign p_ALUOp[12] = \<const0> ;
+  assign p_ALUOp[11] = \<const0> ;
+  assign p_ALUOp[10] = \<const0> ;
+  assign p_ALUOp[9] = \<const0> ;
+  assign p_ALUOp[8] = \<const0> ;
+  assign p_ALUOp[7] = \<const0> ;
+  assign p_ALUOp[6] = \<const0> ;
+  assign p_ALUOp[5] = \<const0> ;
+  assign p_ALUOp[4:0] = \^p_ALUOp [4:0];
+  assign p_i_address[15:2] = \^p_i_address [15:2];
+  assign p_i_address[1] = \<const0> ;
+  assign p_i_address[0] = \<const0> ;
+  assign queue[159:16] = \^queue [159:16];
+  assign queue[15:0] = \^wdata [15:0];
+  assign wdata[31] = \<const0> ;
+  assign wdata[30] = \<const0> ;
+  assign wdata[29] = \<const0> ;
+  assign wdata[28] = \<const0> ;
+  assign wdata[27] = \<const0> ;
+  assign wdata[26] = \<const0> ;
+  assign wdata[25] = \<const0> ;
+  assign wdata[24] = \<const0> ;
+  assign wdata[23] = \<const0> ;
+  assign wdata[22] = \<const0> ;
+  assign wdata[21] = \<const0> ;
+  assign wdata[20] = \<const0> ;
+  assign wdata[19] = \<const0> ;
+  assign wdata[18] = \<const0> ;
+  assign wdata[17] = \<const0> ;
+  assign wdata[16] = \<const0> ;
+  assign wdata[15:0] = \^wdata [15:0];
+  assign wstrb[3] = \<const1> ;
+  assign wstrb[2] = \<const1> ;
+  assign wstrb[1] = \<const1> ;
+  assign wstrb[0] = \<const1> ;
+  GND GND
+       (.G(\<const0> ));
+  VCC VCC
+       (.P(\<const1> ));
+  design_1_axi_core_0_2_axi_core inst
+       (.E(reset_n),
+        .araddr(\^araddr ),
+        .arready(arready),
+        .arvalid(arvalid),
+        .awready(awready),
+        .awvalid(awvalid),
+        .bresp(bresp),
+        .bvalid(bvalid),
+        .clk(clk),
+        .output_port(output_port),
+        .output_valid(p_output_valid),
+        .p_A(p_A),
+        .p_ALUOp(\^p_ALUOp ),
+        .p_B(p_B),
+        .p_addr(p_addr),
+        .p_address(p_address),
+        .p_branch(p_branch),
+        .p_buffer_decrease(p_buffer_decrease),
+        .p_c_d_readM(p_c_d_readM),
+        .p_c_i_address(p_c_i_address),
+        .p_c_i_data(p_c_i_data),
+        .p_cpu_rx_valid(p_cpu_rx_valid),
+        .p_ctrl_is_halted(p_ctrl_is_halted),
+        .p_d_readM(p_d_readM),
+        .p_data_bank(p_data_bank),
+        .p_hit(p_hit),
+        .p_i_address(\^p_i_address [3:2]),
+        .p_i_data_valid(p_i_data_valid),
+        .p_ls(p_ls),
+        .p_next_inc(p_next_inc),
+        .p_rf(p_rf),
+        .p_valid(p_valid),
+        .p_x_num_q(p_x_num_q),
+        .queue({\^queue ,\^wdata }),
+        .rdata(rdata[7:0]),
+        .reset(reset),
+        .rready(rready),
+        .rresp(rresp),
+        .rvalid(rvalid),
+        .t_mem_address(\^p_i_address [15:4]),
+        .wready(wready),
+        .wvalid(wvalid));
 endmodule
 `ifndef GLBL
 `define GLBL

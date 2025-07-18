@@ -216,7 +216,8 @@ module axi_core (
         end
         endcase
         // buffer decrease edit
-       cpu_rx_valid = output_valid && (last_p_next_inc != p_next_inc) && (num_output <= 8'd58);
+       //cpu_rx_valid = output_valid && (last_p_next_inc != p_next_inc) && (num_output <= 8'd58);
+       cpu_rx_valid = output_valid && (last_p_next_inc != p_next_inc);
        next_num_output = num_output + cpu_rx_valid;
        next_x_num_q = x_num_q + cpu_rx_valid - buffer_decrease;
        

@@ -386,76 +386,78 @@ module datapath #(parameter WORD_SIZE = 16)(
        end     
        else begin 
            // IF
-           if((d_ReadM != 1 )|| (d_data_valid)) begin               
-               if(!dataStall) begin
-                   IF_valid <= next_IF_valid;
-                   IR <= next_IR;
-                   IF_pc <= next_IF_pc;
-                   pc <= next_pc;
+           if(!is_halted) begin
+               if((d_ReadM != 1 )|| (d_data_valid)) begin               
+                   if(!dataStall) begin
+                       IF_valid <= next_IF_valid;
+                       IR <= next_IR;
+                       IF_pc <= next_IF_pc;
+                       pc <= next_pc;
+                       
+                       A <= next_A;
+                       B <= next_B;
+                       ID_pc <= IF_pc;
+                       ID_rt <= IR[9:8];
+                       ID_rd <= IR[7:6];
+                       ID_immediate <= next_ID_immediate;
+                       // ID - EX control signal
+                       ID_RegDest <= RegDest;
+                       ID_ALUOperation <= ALUOperation;
+                       ID_ALUSrc <= ALUSrc;
+                       // ID - MEM control signal
+                       ID_d_MemWrite <= next_ID_d_MemWrite;
+                       ID_d_MemRead <= d_MemRead;
+                       // ID  - WB control signal 
+                       ID_whichtoReg <= whichtoReg;
+                       ID_RegWrite <= next_ID_RegWrite;
+                       ID_valid <= next_ID_valid;
+                       ID_is_halted <= ctrl_is_halted;
+                   end    
+                   else begin 
+                       ID_valid <= 2'b00;
+                       ID_d_MemWrite <= 0;
+                       ID_d_MemRead <= 0;
+                       ID_RegWrite <= 0;
+                       ID_is_halted <= 0;
+                   end   
+                   // valid 
+                   EX_valid <= ID_valid;
+                   MEM_valid <= EX_valid;  
+                   // halted
+                   EX_is_halted <= ID_is_halted;
+                   MEM_is_halted <= EX_is_halted;
+                   //EX
                    
-                   A <= next_A;
-                   B <= next_B;
-                   ID_pc <= IF_pc;
-                   ID_rt <= IR[9:8];
-                   ID_rd <= IR[7:6];
-                   ID_immediate <= next_ID_immediate;
-                   // ID - EX control signal
-                   ID_RegDest <= RegDest;
-                   ID_ALUOperation <= ALUOperation;
-                   ID_ALUSrc <= ALUSrc;
-                   // ID - MEM control signal
-                   ID_d_MemWrite <= next_ID_d_MemWrite;
-                   ID_d_MemRead <= d_MemRead;
-                   // ID  - WB control signal 
-                   ID_whichtoReg <= whichtoReg;
-                   ID_RegWrite <= next_ID_RegWrite;
-                   ID_valid <= next_ID_valid;
-                   ID_is_halted <= ctrl_is_halted;
-               end    
+                   EX_pc <= ID_pc;
+                   ALUOut <= ALU;
+                   EX_rs_data <= A;
+                   EX_rt_data <= B;
+                   EX_w_addr <= next_EX_w_addr;
+                   //control signal
+                   EX_d_MemWrite <= ID_d_MemWrite;
+                   EX_d_MemRead <= ID_d_MemRead;
+                   //
+                   
+                   EX_whichtoReg <= ID_whichtoReg;
+                   EX_RegWrite <= ID_RegWrite;
+                   // MEM
+                   MEM_rs_data <= EX_rs_data;
+                   MEM_pc <= EX_pc;
+                   MEM_ALUOut <= ALUOut;
+                   MEM_ReadData <= next_MEM_ReadData;
+                   MEM_whichtoReg <= EX_whichtoReg;
+                   MEM_w_addr <= EX_w_addr;
+                   MEM_RegWrite <= EX_RegWrite;
+                   //         
+               end
                else begin 
-                   ID_valid <= 2'b00;
-                   ID_d_MemWrite <= 0;
-                   ID_d_MemRead <= 0;
-                   ID_RegWrite <= 0;
-                   ID_is_halted <= 0;
-               end   
-               // valid 
-               EX_valid <= ID_valid;
-               MEM_valid <= EX_valid;  
-               // halted
-               EX_is_halted <= ID_is_halted;
-               MEM_is_halted <= EX_is_halted;
-               //EX
-               
-               EX_pc <= ID_pc;
-               ALUOut <= ALU;
-               EX_rs_data <= A;
-               EX_rt_data <= B;
-               EX_w_addr <= next_EX_w_addr;
-               //control signal
-               EX_d_MemWrite <= ID_d_MemWrite;
-               EX_d_MemRead <= ID_d_MemRead;
-               //
-               
-               EX_whichtoReg <= ID_whichtoReg;
-               EX_RegWrite <= ID_RegWrite;
-               // MEM
-               MEM_rs_data <= EX_rs_data;
-               MEM_pc <= EX_pc;
-               MEM_ALUOut <= ALUOut;
-               MEM_ReadData <= next_MEM_ReadData;
-               MEM_whichtoReg <= EX_whichtoReg;
-               MEM_w_addr <= EX_w_addr;
-               MEM_RegWrite <= EX_RegWrite;
-               //         
-           end
-           else begin 
-               MEM_valid <= 2'b00;
-               MEM_RegWrite <= 0;
-           end 
-           // 
-           r_num_inst <= next_r_num_inst;
-           inc <= next_inc;
-       end    
+                   MEM_valid <= 2'b00;
+                   MEM_RegWrite <= 0;
+               end 
+               // 
+               r_num_inst <= next_r_num_inst;
+               inc <= next_inc;
+           end    
+       end
     end
 endmodule

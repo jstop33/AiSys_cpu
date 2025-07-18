@@ -7,5 +7,7 @@
 # of Vivado)
 ################################################################################
 create_clock -name clk_0 -period 10 [get_ports clk_0]
+create_clock -name clk_ref_i -period 10 [get_ports clk_ref_i]
+create_clock -name sys_clk_i -period 10 [get_ports sys_clk_i]
 
 ################################################################################
